@@ -75,6 +75,7 @@ dev_dependencies:
   drift_dev: ^2.31.0
   freezed: ^3.2.5
   json_serializable: ^6.13.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -110,3 +111,14 @@ flutter:
         - asset: assets/fonts/NotoSerifSC-Regular.ttf
         - asset: assets/fonts/NotoSerifSC-SemiBold.ttf
           weight: 600
+
+# Logo app: sinh lại bằng `python tool/gen_icon.py` rồi
+# `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#E5484D"
+  adaptive_icon_foreground: assets/icon/icon_foreground.png
+  remove_alpha_ios: true
+  min_sdk_android: 21
