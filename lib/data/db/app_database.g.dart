@@ -3526,6 +3526,1260 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
+class $CustomDecksTable extends CustomDecks
+    with TableInfo<$CustomDecksTable, CustomDeckRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CustomDecksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _orderMeta = const VerificationMeta('order');
+  @override
+  late final GeneratedColumn<int> order = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    description,
+    order,
+    version,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'custom_decks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CustomDeckRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _orderMeta,
+        order.isAcceptableOrUnknown(data['sort_order']!, _orderMeta),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CustomDeckRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CustomDeckRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      order: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+    );
+  }
+
+  @override
+  $CustomDecksTable createAlias(String alias) {
+    return $CustomDecksTable(attachedDatabase, alias);
+  }
+}
+
+class CustomDeckRow extends DataClass implements Insertable<CustomDeckRow> {
+  final String id;
+  final String title;
+  final String description;
+  final int order;
+  final int version;
+  const CustomDeckRow({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.order,
+    required this.version,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['title'] = Variable<String>(title);
+    map['description'] = Variable<String>(description);
+    map['sort_order'] = Variable<int>(order);
+    map['version'] = Variable<int>(version);
+    return map;
+  }
+
+  CustomDecksCompanion toCompanion(bool nullToAbsent) {
+    return CustomDecksCompanion(
+      id: Value(id),
+      title: Value(title),
+      description: Value(description),
+      order: Value(order),
+      version: Value(version),
+    );
+  }
+
+  factory CustomDeckRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CustomDeckRow(
+      id: serializer.fromJson<String>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      description: serializer.fromJson<String>(json['description']),
+      order: serializer.fromJson<int>(json['order']),
+      version: serializer.fromJson<int>(json['version']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'title': serializer.toJson<String>(title),
+      'description': serializer.toJson<String>(description),
+      'order': serializer.toJson<int>(order),
+      'version': serializer.toJson<int>(version),
+    };
+  }
+
+  CustomDeckRow copyWith({
+    String? id,
+    String? title,
+    String? description,
+    int? order,
+    int? version,
+  }) => CustomDeckRow(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    description: description ?? this.description,
+    order: order ?? this.order,
+    version: version ?? this.version,
+  );
+  CustomDeckRow copyWithCompanion(CustomDecksCompanion data) {
+    return CustomDeckRow(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      order: data.order.present ? data.order.value : this.order,
+      version: data.version.present ? data.version.value : this.version,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomDeckRow(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('order: $order, ')
+          ..write('version: $version')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, description, order, version);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CustomDeckRow &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.description == this.description &&
+          other.order == this.order &&
+          other.version == this.version);
+}
+
+class CustomDecksCompanion extends UpdateCompanion<CustomDeckRow> {
+  final Value<String> id;
+  final Value<String> title;
+  final Value<String> description;
+  final Value<int> order;
+  final Value<int> version;
+  final Value<int> rowid;
+  const CustomDecksCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.description = const Value.absent(),
+    this.order = const Value.absent(),
+    this.version = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CustomDecksCompanion.insert({
+    required String id,
+    required String title,
+    this.description = const Value.absent(),
+    this.order = const Value.absent(),
+    this.version = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title);
+  static Insertable<CustomDeckRow> custom({
+    Expression<String>? id,
+    Expression<String>? title,
+    Expression<String>? description,
+    Expression<int>? order,
+    Expression<int>? version,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (description != null) 'description': description,
+      if (order != null) 'sort_order': order,
+      if (version != null) 'version': version,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CustomDecksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? title,
+    Value<String>? description,
+    Value<int>? order,
+    Value<int>? version,
+    Value<int>? rowid,
+  }) {
+    return CustomDecksCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      order: order ?? this.order,
+      version: version ?? this.version,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (order.present) {
+      map['sort_order'] = Variable<int>(order.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomDecksCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('description: $description, ')
+          ..write('order: $order, ')
+          ..write('version: $version, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CustomWordsTable extends CustomWords
+    with TableInfo<$CustomWordsTable, CustomWordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CustomWordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _deckIdMeta = const VerificationMeta('deckId');
+  @override
+  late final GeneratedColumn<String> deckId = GeneratedColumn<String>(
+    'deck_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _orderMeta = const VerificationMeta('order');
+  @override
+  late final GeneratedColumn<int> order = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hanziMeta = const VerificationMeta('hanzi');
+  @override
+  late final GeneratedColumn<String> hanzi = GeneratedColumn<String>(
+    'hanzi',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pinyinMeta = const VerificationMeta('pinyin');
+  @override
+  late final GeneratedColumn<String> pinyin = GeneratedColumn<String>(
+    'pinyin',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _meaningViMeta = const VerificationMeta(
+    'meaningVi',
+  );
+  @override
+  late final GeneratedColumn<String> meaningVi = GeneratedColumn<String>(
+    'meaning_vi',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hanVietMeta = const VerificationMeta(
+    'hanViet',
+  );
+  @override
+  late final GeneratedColumn<String> hanViet = GeneratedColumn<String>(
+    'han_viet',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    deckId,
+    id,
+    order,
+    hanzi,
+    pinyin,
+    meaningVi,
+    hanViet,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'custom_words';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CustomWordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('deck_id')) {
+      context.handle(
+        _deckIdMeta,
+        deckId.isAcceptableOrUnknown(data['deck_id']!, _deckIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deckIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _orderMeta,
+        order.isAcceptableOrUnknown(data['sort_order']!, _orderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_orderMeta);
+    }
+    if (data.containsKey('hanzi')) {
+      context.handle(
+        _hanziMeta,
+        hanzi.isAcceptableOrUnknown(data['hanzi']!, _hanziMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_hanziMeta);
+    }
+    if (data.containsKey('pinyin')) {
+      context.handle(
+        _pinyinMeta,
+        pinyin.isAcceptableOrUnknown(data['pinyin']!, _pinyinMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pinyinMeta);
+    }
+    if (data.containsKey('meaning_vi')) {
+      context.handle(
+        _meaningViMeta,
+        meaningVi.isAcceptableOrUnknown(data['meaning_vi']!, _meaningViMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_meaningViMeta);
+    }
+    if (data.containsKey('han_viet')) {
+      context.handle(
+        _hanVietMeta,
+        hanViet.isAcceptableOrUnknown(data['han_viet']!, _hanVietMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {deckId, id};
+  @override
+  CustomWordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CustomWordRow(
+      deckId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deck_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      order: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      hanzi: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hanzi'],
+      )!,
+      pinyin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pinyin'],
+      )!,
+      meaningVi: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meaning_vi'],
+      )!,
+      hanViet: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}han_viet'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+    );
+  }
+
+  @override
+  $CustomWordsTable createAlias(String alias) {
+    return $CustomWordsTable(attachedDatabase, alias);
+  }
+}
+
+class CustomWordRow extends DataClass implements Insertable<CustomWordRow> {
+  final String deckId;
+  final String id;
+  final int order;
+  final String hanzi;
+
+  /// Pinyin có dấu, tách âm tiết bằng dấu cách.
+  final String pinyin;
+  final String meaningVi;
+  final String hanViet;
+  final String note;
+  const CustomWordRow({
+    required this.deckId,
+    required this.id,
+    required this.order,
+    required this.hanzi,
+    required this.pinyin,
+    required this.meaningVi,
+    required this.hanViet,
+    required this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['deck_id'] = Variable<String>(deckId);
+    map['id'] = Variable<String>(id);
+    map['sort_order'] = Variable<int>(order);
+    map['hanzi'] = Variable<String>(hanzi);
+    map['pinyin'] = Variable<String>(pinyin);
+    map['meaning_vi'] = Variable<String>(meaningVi);
+    map['han_viet'] = Variable<String>(hanViet);
+    map['note'] = Variable<String>(note);
+    return map;
+  }
+
+  CustomWordsCompanion toCompanion(bool nullToAbsent) {
+    return CustomWordsCompanion(
+      deckId: Value(deckId),
+      id: Value(id),
+      order: Value(order),
+      hanzi: Value(hanzi),
+      pinyin: Value(pinyin),
+      meaningVi: Value(meaningVi),
+      hanViet: Value(hanViet),
+      note: Value(note),
+    );
+  }
+
+  factory CustomWordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CustomWordRow(
+      deckId: serializer.fromJson<String>(json['deckId']),
+      id: serializer.fromJson<String>(json['id']),
+      order: serializer.fromJson<int>(json['order']),
+      hanzi: serializer.fromJson<String>(json['hanzi']),
+      pinyin: serializer.fromJson<String>(json['pinyin']),
+      meaningVi: serializer.fromJson<String>(json['meaningVi']),
+      hanViet: serializer.fromJson<String>(json['hanViet']),
+      note: serializer.fromJson<String>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'deckId': serializer.toJson<String>(deckId),
+      'id': serializer.toJson<String>(id),
+      'order': serializer.toJson<int>(order),
+      'hanzi': serializer.toJson<String>(hanzi),
+      'pinyin': serializer.toJson<String>(pinyin),
+      'meaningVi': serializer.toJson<String>(meaningVi),
+      'hanViet': serializer.toJson<String>(hanViet),
+      'note': serializer.toJson<String>(note),
+    };
+  }
+
+  CustomWordRow copyWith({
+    String? deckId,
+    String? id,
+    int? order,
+    String? hanzi,
+    String? pinyin,
+    String? meaningVi,
+    String? hanViet,
+    String? note,
+  }) => CustomWordRow(
+    deckId: deckId ?? this.deckId,
+    id: id ?? this.id,
+    order: order ?? this.order,
+    hanzi: hanzi ?? this.hanzi,
+    pinyin: pinyin ?? this.pinyin,
+    meaningVi: meaningVi ?? this.meaningVi,
+    hanViet: hanViet ?? this.hanViet,
+    note: note ?? this.note,
+  );
+  CustomWordRow copyWithCompanion(CustomWordsCompanion data) {
+    return CustomWordRow(
+      deckId: data.deckId.present ? data.deckId.value : this.deckId,
+      id: data.id.present ? data.id.value : this.id,
+      order: data.order.present ? data.order.value : this.order,
+      hanzi: data.hanzi.present ? data.hanzi.value : this.hanzi,
+      pinyin: data.pinyin.present ? data.pinyin.value : this.pinyin,
+      meaningVi: data.meaningVi.present ? data.meaningVi.value : this.meaningVi,
+      hanViet: data.hanViet.present ? data.hanViet.value : this.hanViet,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomWordRow(')
+          ..write('deckId: $deckId, ')
+          ..write('id: $id, ')
+          ..write('order: $order, ')
+          ..write('hanzi: $hanzi, ')
+          ..write('pinyin: $pinyin, ')
+          ..write('meaningVi: $meaningVi, ')
+          ..write('hanViet: $hanViet, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(deckId, id, order, hanzi, pinyin, meaningVi, hanViet, note);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CustomWordRow &&
+          other.deckId == this.deckId &&
+          other.id == this.id &&
+          other.order == this.order &&
+          other.hanzi == this.hanzi &&
+          other.pinyin == this.pinyin &&
+          other.meaningVi == this.meaningVi &&
+          other.hanViet == this.hanViet &&
+          other.note == this.note);
+}
+
+class CustomWordsCompanion extends UpdateCompanion<CustomWordRow> {
+  final Value<String> deckId;
+  final Value<String> id;
+  final Value<int> order;
+  final Value<String> hanzi;
+  final Value<String> pinyin;
+  final Value<String> meaningVi;
+  final Value<String> hanViet;
+  final Value<String> note;
+  final Value<int> rowid;
+  const CustomWordsCompanion({
+    this.deckId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.order = const Value.absent(),
+    this.hanzi = const Value.absent(),
+    this.pinyin = const Value.absent(),
+    this.meaningVi = const Value.absent(),
+    this.hanViet = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CustomWordsCompanion.insert({
+    required String deckId,
+    required String id,
+    required int order,
+    required String hanzi,
+    required String pinyin,
+    required String meaningVi,
+    this.hanViet = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : deckId = Value(deckId),
+       id = Value(id),
+       order = Value(order),
+       hanzi = Value(hanzi),
+       pinyin = Value(pinyin),
+       meaningVi = Value(meaningVi);
+  static Insertable<CustomWordRow> custom({
+    Expression<String>? deckId,
+    Expression<String>? id,
+    Expression<int>? order,
+    Expression<String>? hanzi,
+    Expression<String>? pinyin,
+    Expression<String>? meaningVi,
+    Expression<String>? hanViet,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (deckId != null) 'deck_id': deckId,
+      if (id != null) 'id': id,
+      if (order != null) 'sort_order': order,
+      if (hanzi != null) 'hanzi': hanzi,
+      if (pinyin != null) 'pinyin': pinyin,
+      if (meaningVi != null) 'meaning_vi': meaningVi,
+      if (hanViet != null) 'han_viet': hanViet,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CustomWordsCompanion copyWith({
+    Value<String>? deckId,
+    Value<String>? id,
+    Value<int>? order,
+    Value<String>? hanzi,
+    Value<String>? pinyin,
+    Value<String>? meaningVi,
+    Value<String>? hanViet,
+    Value<String>? note,
+    Value<int>? rowid,
+  }) {
+    return CustomWordsCompanion(
+      deckId: deckId ?? this.deckId,
+      id: id ?? this.id,
+      order: order ?? this.order,
+      hanzi: hanzi ?? this.hanzi,
+      pinyin: pinyin ?? this.pinyin,
+      meaningVi: meaningVi ?? this.meaningVi,
+      hanViet: hanViet ?? this.hanViet,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (deckId.present) {
+      map['deck_id'] = Variable<String>(deckId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (order.present) {
+      map['sort_order'] = Variable<int>(order.value);
+    }
+    if (hanzi.present) {
+      map['hanzi'] = Variable<String>(hanzi.value);
+    }
+    if (pinyin.present) {
+      map['pinyin'] = Variable<String>(pinyin.value);
+    }
+    if (meaningVi.present) {
+      map['meaning_vi'] = Variable<String>(meaningVi.value);
+    }
+    if (hanViet.present) {
+      map['han_viet'] = Variable<String>(hanViet.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomWordsCompanion(')
+          ..write('deckId: $deckId, ')
+          ..write('id: $id, ')
+          ..write('order: $order, ')
+          ..write('hanzi: $hanzi, ')
+          ..write('pinyin: $pinyin, ')
+          ..write('meaningVi: $meaningVi, ')
+          ..write('hanViet: $hanViet, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CustomWordStatsTable extends CustomWordStats
+    with TableInfo<$CustomWordStatsTable, CustomWordStatRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CustomWordStatsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _deckIdMeta = const VerificationMeta('deckId');
+  @override
+  late final GeneratedColumn<String> deckId = GeneratedColumn<String>(
+    'deck_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _wordIdMeta = const VerificationMeta('wordId');
+  @override
+  late final GeneratedColumn<String> wordId = GeneratedColumn<String>(
+    'word_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctMeta = const VerificationMeta(
+    'correct',
+  );
+  @override
+  late final GeneratedColumn<int> correct = GeneratedColumn<int>(
+    'correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _wrongMeta = const VerificationMeta('wrong');
+  @override
+  late final GeneratedColumn<int> wrong = GeneratedColumn<int>(
+    'wrong',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _streakMeta = const VerificationMeta('streak');
+  @override
+  late final GeneratedColumn<int> streak = GeneratedColumn<int>(
+    'streak',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastSeenMeta = const VerificationMeta(
+    'lastSeen',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSeen = GeneratedColumn<DateTime>(
+    'last_seen',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    deckId,
+    wordId,
+    correct,
+    wrong,
+    streak,
+    lastSeen,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'custom_word_stats';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CustomWordStatRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('deck_id')) {
+      context.handle(
+        _deckIdMeta,
+        deckId.isAcceptableOrUnknown(data['deck_id']!, _deckIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deckIdMeta);
+    }
+    if (data.containsKey('word_id')) {
+      context.handle(
+        _wordIdMeta,
+        wordId.isAcceptableOrUnknown(data['word_id']!, _wordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_wordIdMeta);
+    }
+    if (data.containsKey('correct')) {
+      context.handle(
+        _correctMeta,
+        correct.isAcceptableOrUnknown(data['correct']!, _correctMeta),
+      );
+    }
+    if (data.containsKey('wrong')) {
+      context.handle(
+        _wrongMeta,
+        wrong.isAcceptableOrUnknown(data['wrong']!, _wrongMeta),
+      );
+    }
+    if (data.containsKey('streak')) {
+      context.handle(
+        _streakMeta,
+        streak.isAcceptableOrUnknown(data['streak']!, _streakMeta),
+      );
+    }
+    if (data.containsKey('last_seen')) {
+      context.handle(
+        _lastSeenMeta,
+        lastSeen.isAcceptableOrUnknown(data['last_seen']!, _lastSeenMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {deckId, wordId};
+  @override
+  CustomWordStatRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CustomWordStatRow(
+      deckId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deck_id'],
+      )!,
+      wordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}word_id'],
+      )!,
+      correct: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}correct'],
+      )!,
+      wrong: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}wrong'],
+      )!,
+      streak: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}streak'],
+      )!,
+      lastSeen: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_seen'],
+      ),
+    );
+  }
+
+  @override
+  $CustomWordStatsTable createAlias(String alias) {
+    return $CustomWordStatsTable(attachedDatabase, alias);
+  }
+}
+
+class CustomWordStatRow extends DataClass
+    implements Insertable<CustomWordStatRow> {
+  final String deckId;
+  final String wordId;
+  final int correct;
+  final int wrong;
+
+  /// Số lần đúng liên tiếp gần nhất (về 0 khi sai).
+  final int streak;
+  final DateTime? lastSeen;
+  const CustomWordStatRow({
+    required this.deckId,
+    required this.wordId,
+    required this.correct,
+    required this.wrong,
+    required this.streak,
+    this.lastSeen,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['deck_id'] = Variable<String>(deckId);
+    map['word_id'] = Variable<String>(wordId);
+    map['correct'] = Variable<int>(correct);
+    map['wrong'] = Variable<int>(wrong);
+    map['streak'] = Variable<int>(streak);
+    if (!nullToAbsent || lastSeen != null) {
+      map['last_seen'] = Variable<DateTime>(lastSeen);
+    }
+    return map;
+  }
+
+  CustomWordStatsCompanion toCompanion(bool nullToAbsent) {
+    return CustomWordStatsCompanion(
+      deckId: Value(deckId),
+      wordId: Value(wordId),
+      correct: Value(correct),
+      wrong: Value(wrong),
+      streak: Value(streak),
+      lastSeen: lastSeen == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSeen),
+    );
+  }
+
+  factory CustomWordStatRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CustomWordStatRow(
+      deckId: serializer.fromJson<String>(json['deckId']),
+      wordId: serializer.fromJson<String>(json['wordId']),
+      correct: serializer.fromJson<int>(json['correct']),
+      wrong: serializer.fromJson<int>(json['wrong']),
+      streak: serializer.fromJson<int>(json['streak']),
+      lastSeen: serializer.fromJson<DateTime?>(json['lastSeen']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'deckId': serializer.toJson<String>(deckId),
+      'wordId': serializer.toJson<String>(wordId),
+      'correct': serializer.toJson<int>(correct),
+      'wrong': serializer.toJson<int>(wrong),
+      'streak': serializer.toJson<int>(streak),
+      'lastSeen': serializer.toJson<DateTime?>(lastSeen),
+    };
+  }
+
+  CustomWordStatRow copyWith({
+    String? deckId,
+    String? wordId,
+    int? correct,
+    int? wrong,
+    int? streak,
+    Value<DateTime?> lastSeen = const Value.absent(),
+  }) => CustomWordStatRow(
+    deckId: deckId ?? this.deckId,
+    wordId: wordId ?? this.wordId,
+    correct: correct ?? this.correct,
+    wrong: wrong ?? this.wrong,
+    streak: streak ?? this.streak,
+    lastSeen: lastSeen.present ? lastSeen.value : this.lastSeen,
+  );
+  CustomWordStatRow copyWithCompanion(CustomWordStatsCompanion data) {
+    return CustomWordStatRow(
+      deckId: data.deckId.present ? data.deckId.value : this.deckId,
+      wordId: data.wordId.present ? data.wordId.value : this.wordId,
+      correct: data.correct.present ? data.correct.value : this.correct,
+      wrong: data.wrong.present ? data.wrong.value : this.wrong,
+      streak: data.streak.present ? data.streak.value : this.streak,
+      lastSeen: data.lastSeen.present ? data.lastSeen.value : this.lastSeen,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomWordStatRow(')
+          ..write('deckId: $deckId, ')
+          ..write('wordId: $wordId, ')
+          ..write('correct: $correct, ')
+          ..write('wrong: $wrong, ')
+          ..write('streak: $streak, ')
+          ..write('lastSeen: $lastSeen')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(deckId, wordId, correct, wrong, streak, lastSeen);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CustomWordStatRow &&
+          other.deckId == this.deckId &&
+          other.wordId == this.wordId &&
+          other.correct == this.correct &&
+          other.wrong == this.wrong &&
+          other.streak == this.streak &&
+          other.lastSeen == this.lastSeen);
+}
+
+class CustomWordStatsCompanion extends UpdateCompanion<CustomWordStatRow> {
+  final Value<String> deckId;
+  final Value<String> wordId;
+  final Value<int> correct;
+  final Value<int> wrong;
+  final Value<int> streak;
+  final Value<DateTime?> lastSeen;
+  final Value<int> rowid;
+  const CustomWordStatsCompanion({
+    this.deckId = const Value.absent(),
+    this.wordId = const Value.absent(),
+    this.correct = const Value.absent(),
+    this.wrong = const Value.absent(),
+    this.streak = const Value.absent(),
+    this.lastSeen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CustomWordStatsCompanion.insert({
+    required String deckId,
+    required String wordId,
+    this.correct = const Value.absent(),
+    this.wrong = const Value.absent(),
+    this.streak = const Value.absent(),
+    this.lastSeen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : deckId = Value(deckId),
+       wordId = Value(wordId);
+  static Insertable<CustomWordStatRow> custom({
+    Expression<String>? deckId,
+    Expression<String>? wordId,
+    Expression<int>? correct,
+    Expression<int>? wrong,
+    Expression<int>? streak,
+    Expression<DateTime>? lastSeen,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (deckId != null) 'deck_id': deckId,
+      if (wordId != null) 'word_id': wordId,
+      if (correct != null) 'correct': correct,
+      if (wrong != null) 'wrong': wrong,
+      if (streak != null) 'streak': streak,
+      if (lastSeen != null) 'last_seen': lastSeen,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CustomWordStatsCompanion copyWith({
+    Value<String>? deckId,
+    Value<String>? wordId,
+    Value<int>? correct,
+    Value<int>? wrong,
+    Value<int>? streak,
+    Value<DateTime?>? lastSeen,
+    Value<int>? rowid,
+  }) {
+    return CustomWordStatsCompanion(
+      deckId: deckId ?? this.deckId,
+      wordId: wordId ?? this.wordId,
+      correct: correct ?? this.correct,
+      wrong: wrong ?? this.wrong,
+      streak: streak ?? this.streak,
+      lastSeen: lastSeen ?? this.lastSeen,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (deckId.present) {
+      map['deck_id'] = Variable<String>(deckId.value);
+    }
+    if (wordId.present) {
+      map['word_id'] = Variable<String>(wordId.value);
+    }
+    if (correct.present) {
+      map['correct'] = Variable<int>(correct.value);
+    }
+    if (wrong.present) {
+      map['wrong'] = Variable<int>(wrong.value);
+    }
+    if (streak.present) {
+      map['streak'] = Variable<int>(streak.value);
+    }
+    if (lastSeen.present) {
+      map['last_seen'] = Variable<DateTime>(lastSeen.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomWordStatsCompanion(')
+          ..write('deckId: $deckId, ')
+          ..write('wordId: $wordId, ')
+          ..write('correct: $correct, ')
+          ..write('wrong: $wrong, ')
+          ..write('streak: $streak, ')
+          ..write('lastSeen: $lastSeen, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3540,6 +4794,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LessonProgressTable lessonProgress = $LessonProgressTable(this);
   late final $DailyStatsTable dailyStats = $DailyStatsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final $CustomDecksTable customDecks = $CustomDecksTable(this);
+  late final $CustomWordsTable customWords = $CustomWordsTable(this);
+  late final $CustomWordStatsTable customWordStats = $CustomWordStatsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3554,6 +4813,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     lessonProgress,
     dailyStats,
     settings,
+    customDecks,
+    customWords,
+    customWordStats,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5694,6 +6956,690 @@ typedef $$SettingsTableProcessedTableManager =
       SettingRow,
       PrefetchHooks Function()
     >;
+typedef $$CustomDecksTableCreateCompanionBuilder =
+    CustomDecksCompanion Function({
+      required String id,
+      required String title,
+      Value<String> description,
+      Value<int> order,
+      Value<int> version,
+      Value<int> rowid,
+    });
+typedef $$CustomDecksTableUpdateCompanionBuilder =
+    CustomDecksCompanion Function({
+      Value<String> id,
+      Value<String> title,
+      Value<String> description,
+      Value<int> order,
+      Value<int> version,
+      Value<int> rowid,
+    });
+
+class $$CustomDecksTableFilterComposer
+    extends Composer<_$AppDatabase, $CustomDecksTable> {
+  $$CustomDecksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get order => $composableBuilder(
+    column: $table.order,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CustomDecksTableOrderingComposer
+    extends Composer<_$AppDatabase, $CustomDecksTable> {
+  $$CustomDecksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get order => $composableBuilder(
+    column: $table.order,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CustomDecksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CustomDecksTable> {
+  $$CustomDecksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get order =>
+      $composableBuilder(column: $table.order, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+}
+
+class $$CustomDecksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CustomDecksTable,
+          CustomDeckRow,
+          $$CustomDecksTableFilterComposer,
+          $$CustomDecksTableOrderingComposer,
+          $$CustomDecksTableAnnotationComposer,
+          $$CustomDecksTableCreateCompanionBuilder,
+          $$CustomDecksTableUpdateCompanionBuilder,
+          (
+            CustomDeckRow,
+            BaseReferences<_$AppDatabase, $CustomDecksTable, CustomDeckRow>,
+          ),
+          CustomDeckRow,
+          PrefetchHooks Function()
+        > {
+  $$CustomDecksTableTableManager(_$AppDatabase db, $CustomDecksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CustomDecksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CustomDecksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CustomDecksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<int> order = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomDecksCompanion(
+                id: id,
+                title: title,
+                description: description,
+                order: order,
+                version: version,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String title,
+                Value<String> description = const Value.absent(),
+                Value<int> order = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomDecksCompanion.insert(
+                id: id,
+                title: title,
+                description: description,
+                order: order,
+                version: version,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CustomDecksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CustomDecksTable,
+      CustomDeckRow,
+      $$CustomDecksTableFilterComposer,
+      $$CustomDecksTableOrderingComposer,
+      $$CustomDecksTableAnnotationComposer,
+      $$CustomDecksTableCreateCompanionBuilder,
+      $$CustomDecksTableUpdateCompanionBuilder,
+      (
+        CustomDeckRow,
+        BaseReferences<_$AppDatabase, $CustomDecksTable, CustomDeckRow>,
+      ),
+      CustomDeckRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CustomWordsTableCreateCompanionBuilder =
+    CustomWordsCompanion Function({
+      required String deckId,
+      required String id,
+      required int order,
+      required String hanzi,
+      required String pinyin,
+      required String meaningVi,
+      Value<String> hanViet,
+      Value<String> note,
+      Value<int> rowid,
+    });
+typedef $$CustomWordsTableUpdateCompanionBuilder =
+    CustomWordsCompanion Function({
+      Value<String> deckId,
+      Value<String> id,
+      Value<int> order,
+      Value<String> hanzi,
+      Value<String> pinyin,
+      Value<String> meaningVi,
+      Value<String> hanViet,
+      Value<String> note,
+      Value<int> rowid,
+    });
+
+class $$CustomWordsTableFilterComposer
+    extends Composer<_$AppDatabase, $CustomWordsTable> {
+  $$CustomWordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get deckId => $composableBuilder(
+    column: $table.deckId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get order => $composableBuilder(
+    column: $table.order,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hanzi => $composableBuilder(
+    column: $table.hanzi,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pinyin => $composableBuilder(
+    column: $table.pinyin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get meaningVi => $composableBuilder(
+    column: $table.meaningVi,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hanViet => $composableBuilder(
+    column: $table.hanViet,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CustomWordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CustomWordsTable> {
+  $$CustomWordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get deckId => $composableBuilder(
+    column: $table.deckId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get order => $composableBuilder(
+    column: $table.order,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hanzi => $composableBuilder(
+    column: $table.hanzi,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pinyin => $composableBuilder(
+    column: $table.pinyin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get meaningVi => $composableBuilder(
+    column: $table.meaningVi,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hanViet => $composableBuilder(
+    column: $table.hanViet,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CustomWordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CustomWordsTable> {
+  $$CustomWordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get deckId =>
+      $composableBuilder(column: $table.deckId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get order =>
+      $composableBuilder(column: $table.order, builder: (column) => column);
+
+  GeneratedColumn<String> get hanzi =>
+      $composableBuilder(column: $table.hanzi, builder: (column) => column);
+
+  GeneratedColumn<String> get pinyin =>
+      $composableBuilder(column: $table.pinyin, builder: (column) => column);
+
+  GeneratedColumn<String> get meaningVi =>
+      $composableBuilder(column: $table.meaningVi, builder: (column) => column);
+
+  GeneratedColumn<String> get hanViet =>
+      $composableBuilder(column: $table.hanViet, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+}
+
+class $$CustomWordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CustomWordsTable,
+          CustomWordRow,
+          $$CustomWordsTableFilterComposer,
+          $$CustomWordsTableOrderingComposer,
+          $$CustomWordsTableAnnotationComposer,
+          $$CustomWordsTableCreateCompanionBuilder,
+          $$CustomWordsTableUpdateCompanionBuilder,
+          (
+            CustomWordRow,
+            BaseReferences<_$AppDatabase, $CustomWordsTable, CustomWordRow>,
+          ),
+          CustomWordRow,
+          PrefetchHooks Function()
+        > {
+  $$CustomWordsTableTableManager(_$AppDatabase db, $CustomWordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CustomWordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CustomWordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CustomWordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> deckId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<int> order = const Value.absent(),
+                Value<String> hanzi = const Value.absent(),
+                Value<String> pinyin = const Value.absent(),
+                Value<String> meaningVi = const Value.absent(),
+                Value<String> hanViet = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomWordsCompanion(
+                deckId: deckId,
+                id: id,
+                order: order,
+                hanzi: hanzi,
+                pinyin: pinyin,
+                meaningVi: meaningVi,
+                hanViet: hanViet,
+                note: note,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String deckId,
+                required String id,
+                required int order,
+                required String hanzi,
+                required String pinyin,
+                required String meaningVi,
+                Value<String> hanViet = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomWordsCompanion.insert(
+                deckId: deckId,
+                id: id,
+                order: order,
+                hanzi: hanzi,
+                pinyin: pinyin,
+                meaningVi: meaningVi,
+                hanViet: hanViet,
+                note: note,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CustomWordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CustomWordsTable,
+      CustomWordRow,
+      $$CustomWordsTableFilterComposer,
+      $$CustomWordsTableOrderingComposer,
+      $$CustomWordsTableAnnotationComposer,
+      $$CustomWordsTableCreateCompanionBuilder,
+      $$CustomWordsTableUpdateCompanionBuilder,
+      (
+        CustomWordRow,
+        BaseReferences<_$AppDatabase, $CustomWordsTable, CustomWordRow>,
+      ),
+      CustomWordRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CustomWordStatsTableCreateCompanionBuilder =
+    CustomWordStatsCompanion Function({
+      required String deckId,
+      required String wordId,
+      Value<int> correct,
+      Value<int> wrong,
+      Value<int> streak,
+      Value<DateTime?> lastSeen,
+      Value<int> rowid,
+    });
+typedef $$CustomWordStatsTableUpdateCompanionBuilder =
+    CustomWordStatsCompanion Function({
+      Value<String> deckId,
+      Value<String> wordId,
+      Value<int> correct,
+      Value<int> wrong,
+      Value<int> streak,
+      Value<DateTime?> lastSeen,
+      Value<int> rowid,
+    });
+
+class $$CustomWordStatsTableFilterComposer
+    extends Composer<_$AppDatabase, $CustomWordStatsTable> {
+  $$CustomWordStatsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get deckId => $composableBuilder(
+    column: $table.deckId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get wordId => $composableBuilder(
+    column: $table.wordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get wrong => $composableBuilder(
+    column: $table.wrong,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get streak => $composableBuilder(
+    column: $table.streak,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSeen => $composableBuilder(
+    column: $table.lastSeen,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CustomWordStatsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CustomWordStatsTable> {
+  $$CustomWordStatsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get deckId => $composableBuilder(
+    column: $table.deckId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get wordId => $composableBuilder(
+    column: $table.wordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get wrong => $composableBuilder(
+    column: $table.wrong,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get streak => $composableBuilder(
+    column: $table.streak,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSeen => $composableBuilder(
+    column: $table.lastSeen,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CustomWordStatsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CustomWordStatsTable> {
+  $$CustomWordStatsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get deckId =>
+      $composableBuilder(column: $table.deckId, builder: (column) => column);
+
+  GeneratedColumn<String> get wordId =>
+      $composableBuilder(column: $table.wordId, builder: (column) => column);
+
+  GeneratedColumn<int> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => column);
+
+  GeneratedColumn<int> get wrong =>
+      $composableBuilder(column: $table.wrong, builder: (column) => column);
+
+  GeneratedColumn<int> get streak =>
+      $composableBuilder(column: $table.streak, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastSeen =>
+      $composableBuilder(column: $table.lastSeen, builder: (column) => column);
+}
+
+class $$CustomWordStatsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CustomWordStatsTable,
+          CustomWordStatRow,
+          $$CustomWordStatsTableFilterComposer,
+          $$CustomWordStatsTableOrderingComposer,
+          $$CustomWordStatsTableAnnotationComposer,
+          $$CustomWordStatsTableCreateCompanionBuilder,
+          $$CustomWordStatsTableUpdateCompanionBuilder,
+          (
+            CustomWordStatRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CustomWordStatsTable,
+              CustomWordStatRow
+            >,
+          ),
+          CustomWordStatRow,
+          PrefetchHooks Function()
+        > {
+  $$CustomWordStatsTableTableManager(
+    _$AppDatabase db,
+    $CustomWordStatsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CustomWordStatsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CustomWordStatsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CustomWordStatsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> deckId = const Value.absent(),
+                Value<String> wordId = const Value.absent(),
+                Value<int> correct = const Value.absent(),
+                Value<int> wrong = const Value.absent(),
+                Value<int> streak = const Value.absent(),
+                Value<DateTime?> lastSeen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomWordStatsCompanion(
+                deckId: deckId,
+                wordId: wordId,
+                correct: correct,
+                wrong: wrong,
+                streak: streak,
+                lastSeen: lastSeen,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String deckId,
+                required String wordId,
+                Value<int> correct = const Value.absent(),
+                Value<int> wrong = const Value.absent(),
+                Value<int> streak = const Value.absent(),
+                Value<DateTime?> lastSeen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomWordStatsCompanion.insert(
+                deckId: deckId,
+                wordId: wordId,
+                correct: correct,
+                wrong: wrong,
+                streak: streak,
+                lastSeen: lastSeen,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CustomWordStatsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CustomWordStatsTable,
+      CustomWordStatRow,
+      $$CustomWordStatsTableFilterComposer,
+      $$CustomWordStatsTableOrderingComposer,
+      $$CustomWordStatsTableAnnotationComposer,
+      $$CustomWordStatsTableCreateCompanionBuilder,
+      $$CustomWordStatsTableUpdateCompanionBuilder,
+      (
+        CustomWordStatRow,
+        BaseReferences<_$AppDatabase, $CustomWordStatsTable, CustomWordStatRow>,
+      ),
+      CustomWordStatRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5716,4 +7662,10 @@ class $AppDatabaseManager {
       $$DailyStatsTableTableManager(_db, _db.dailyStats);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
+  $$CustomDecksTableTableManager get customDecks =>
+      $$CustomDecksTableTableManager(_db, _db.customDecks);
+  $$CustomWordsTableTableManager get customWords =>
+      $$CustomWordsTableTableManager(_db, _db.customWords);
+  $$CustomWordStatsTableTableManager get customWordStats =>
+      $$CustomWordStatsTableTableManager(_db, _db.customWordStats);
 }

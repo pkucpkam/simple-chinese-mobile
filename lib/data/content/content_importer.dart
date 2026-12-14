@@ -39,15 +39,22 @@ class ContentImporter {
     final report = ImportReport();
     for (final pack in await _source.listPacks()) {
       for (final kind in ContentKind.values) {
-        final raw = await _source.read(pack, kind);
-        if (raw == null) continue;
-
-        final file = ContentFile.fromJson(jsonDecode(raw) as Map<String, dynamic>);
         final key = '$pack/${kind.name}';
         final stored = await (_db.select(_db.contentVersions)
               ..where((t) => t.source.equals(key)))
             .getSingleOrNull();
 
+        // Nguồn từ xa báo trước phiên bản → khỏi tải file nếu đã mới nhất.
+        final peek = await _source.peekVersion(pack, kind);
+        if (peek != null && stored != null && stored.version >= peek) {
+          report.upToDate.add(key);
+          continue;
+        }
+
+        final raw = await _source.read(pack, kind);
+        if (raw == null) continue;
+
+        final file = ContentFile.fromJson(jsonDecode(raw) as Map<String, dynamic>);
         if (stored != null && stored.version >= file.contentVersion) {
           report.upToDate.add(key);
           continue;

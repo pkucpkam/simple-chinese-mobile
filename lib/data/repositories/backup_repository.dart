@@ -19,7 +19,8 @@ class BackupFormatException implements Exception {
 /// ```json
 /// { "app": "simple_chinese", "format": 1, "schemaVersion": 1,
 ///   "exportedAt": "...", "tables": { "cards": [...], "review_logs": [...],
-///   "lesson_progress": [...], "daily_stats": [...], "settings": [...] } }
+///   "lesson_progress": [...], "daily_stats": [...], "settings": [...],
+///   "custom_word_stats": [...] } }
 /// ```
 class BackupRepository {
   BackupRepository(this._db, {DateTime Function()? clock}) : _now = clock ?? AppClock.now;
@@ -44,6 +45,9 @@ class BackupRepository {
         ],
         'daily_stats': [for (final r in await _db.select(_db.dailyStats).get()) r.toJson()],
         'settings': [for (final r in await _db.select(_db.settings).get()) r.toJson()],
+        'custom_word_stats': [
+          for (final r in await _db.select(_db.customWordStats).get()) r.toJson(),
+        ],
       },
     };
   }
@@ -75,6 +79,10 @@ class BackupRepository {
       final progress = rows('lesson_progress').map(LessonProgressRow.fromJson).toList();
       final daily = rows('daily_stats').map(DailyStatRow.fromJson).toList();
       final settings = rows('settings').map(SettingRow.fromJson).toList();
+      // Backup cũ (trước khi có bộ từ tự tạo) không có bảng này → giữ nguyên.
+      final hasCustom = tables.containsKey('custom_word_stats');
+      final customStats =
+          rows('custom_word_stats').map(CustomWordStatRow.fromJson).toList();
 
       await _db.transaction(() async {
         // Xoá con trước cha vì review_logs tham chiếu cards.
@@ -83,12 +91,14 @@ class BackupRepository {
         await _db.delete(_db.lessonProgress).go();
         await _db.delete(_db.dailyStats).go();
         await _db.delete(_db.settings).go();
+        if (hasCustom) await _db.delete(_db.customWordStats).go();
         await _db.batch((b) {
           b.insertAll(_db.cards, cards);
           b.insertAll(_db.reviewLogs, logs);
           b.insertAll(_db.lessonProgress, progress);
           b.insertAll(_db.dailyStats, daily);
           b.insertAll(_db.settings, settings);
+          b.insertAll(_db.customWordStats, customStats);
         });
       });
       return cards.length;

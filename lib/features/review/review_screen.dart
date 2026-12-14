@@ -85,6 +85,8 @@ class _Body extends StatelessWidget {
           Center(child: Text(S.allDoneBody, textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium)),
         ],
+        const SizedBox(height: 24),
+        const MyDecksEntry(),
       ],
     );
   }
@@ -178,8 +180,24 @@ class _EmptyDeck extends StatelessWidget {
           Text(S.deckEmptyTitle, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           const Text(S.deckEmptyBody, textAlign: TextAlign.center),
+          const SizedBox(height: 32),
+          const MyDecksEntry(),
         ]),
       ),
     );
   }
+}
+
+/// Lối vào "Bộ từ của tôi" — nhánh luyện tập riêng, ngoài lộ trình chính.
+class MyDecksEntry extends StatelessWidget {
+  const MyDecksEntry({super.key});
+
+  @override
+  Widget build(BuildContext context) => _ModeButton(
+        icon: Icons.collections_bookmark_rounded,
+        title: S.myDecks,
+        subtitle: S.myDecksHint,
+        enabled: true,
+        onTap: () => context.push(Routes.decks),
+      );
 }

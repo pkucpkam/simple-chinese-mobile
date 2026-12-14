@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Chinese – Quản lý dữ liệu</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e4e7ec;
+    --primary: #c8372d; --primary-soft: #fdecea; --ok: #1f9d55; --warn: #b54708; --danger: #d92d20;
+    --radius: 10px; font-size: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 17px; margin: 0; }
+  header .spacer { flex: 1; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { border: 0; background: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--muted); }
+  .tabs button.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  main { display: grid; grid-template-columns: 260px 1fr; gap: 16px; padding: 16px 20px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  .list button { text-align: left; border: 1px solid transparent; background: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; color: inherit; }
+  .list button:hover { background: var(--bg); }
+  .list button.active { border-color: var(--primary); background: var(--primary-soft); }
+  .list small { display: block; color: var(--muted); }
+  button.btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; }
+  button.btn:hover { background: var(--bg); }
+  button.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  button.btn.danger { color: var(--danger); }
+  button.btn:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row.end { justify-content: flex-end; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  input, textarea, select { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: #fff; }
+  textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  td { padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td input { width: 100%; }
+  td input.hz { font-size: 18px; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+  td.num { color: var(--muted); width: 32px; text-align: right; padding-top: 10px; }
+  tr.dup td input.hz { border-color: var(--warn); background: #fffaeb; }
+  .muted { color: var(--muted); }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0; }
+  .status { font-size: 12px; }
+  .status.ok { color: var(--ok); } .status.err { color: var(--danger); } .status.warn { color: var(--warn); }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1d2330; color: #fff; padding: 10px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 10; }
+  #toast.show { opacity: 1; }
+  details summary { cursor: pointer; }
+  .gap { height: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>汉语 Simple Chinese · Quản lý dữ liệu</h1>
+  <div class="tabs">
+    <button data-tab="decks" class="active">Bộ từ của tôi</button>
+    <button data-tab="packs">Nội dung HSK</button>
+  </div>
+  <div class="spacer"></div>
+  <span id="env" class="badge"></span>
+  <span id="who" class="muted"></span>
+  <button id="loginBtn" class="btn primary">Đăng nhập Google</button>
+  <button id="logoutBtn" class="btn" hidden>Đăng xuất</button>
+</header>
+
+<main id="app"><div class="card empty" style="grid-column: 1 / -1">Đang tải…</div></main>
+<div id="toast"></div>
+
+<script type="module">
+import { firebaseConfig, emulatorProjectId } from './config.js';
+
+const SDK = 'https://www.gstatic.com/firebasejs/11.0.2';
+const { initializeApp } = await import(`${SDK}/firebase-app.js`);
+const {
+  getFirestore, connectFirestoreEmulator, collection, doc, getDocs, getDoc,
+  writeBatch, deleteDoc, serverTimestamp,
+} = await import(`${SDK}/firebase-firestore.js`);
+const {
+  getAuth, connectAuthEmulator, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+} = await import(`${SDK}/firebase-auth.js`);
+
+// ------------------------------------------------------------------ Khởi tạo
+const useEmulator = new URLSearchParams(location.search).has('emulator');
+const app = document.getElementById('app');
+if (!useEmulator && !firebaseConfig.projectId) {
+  app.innerHTML = '';
+  app.append(h('div', { class: 'card empty', style: 'grid-column:1/-1' },
+    h('p', {}, 'Chưa cấu hình Firebase. Điền admin/config.js (xem README),'),
+    h('p', {}, 'hoặc mở trang với ?emulator=1 để thử với Firebase emulator trên máy.')));
+  throw new Error('missing config');
+}
+const fbApp = initializeApp(useEmulator
+  ? { apiKey: 'demo-key', projectId: emulatorProjectId, authDomain: `${emulatorProjectId}.firebaseapp.com` }
+  : firebaseConfig);
+const db = getFirestore(fbApp);
+const auth = getAuth(fbApp);
+if (useEmulator) {
+  connectFirestoreEmulator(db, location.hostname || '127.0.0.1', 8080);
+  connectAuthEmulator(auth, `http://${location.hostname || '127.0.0.1'}:9099`, { disableWarnings: true });
+}
+document.getElementById('env').textContent = useEmulator ? 'EMULATOR' : fbApp.options.projectId;
+
+// pinyin-pro: tự điền pinyin từ chữ Hán (tải khi cần, lỗi mạng thì bỏ qua).
+let pinyinLib = null;
+async function autoPinyin(hanzi) {
+  try {
+    pinyinLib ??= await import('https://cdn.jsdelivr.net/npm/pinyin-pro@3/+esm');
+    return pinyinLib.pinyin(hanzi, { toneType: 'symbol', type: 'string' });
+  } catch (e) {
+    toast('Không tải được thư viện pinyin: ' + e.message);
+    return '';
+  }
+}
+
+// ------------------------------------------------------------------ Tiện ích
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else if (v === true) el.setAttribute(k, '');
+    else el.setAttribute(k, v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) el.append(c instanceof Node ? c : String(c));
+  return el;
+}
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+const rid = () => Math.random().toString(36).slice(2, 10);
+// "ni3 hao3" → "nǐ hǎo" (giống app), để xem trước và lưu thống nhất.
+const MARKS = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', 'ü': 'ǖǘǚǜ' };
+function numberedToMarked(input) {
+  if (!/[0-5]/.test(input)) return input.trim().replace(/\s+/g, ' ');
+  return input.toLowerCase().replace(/([0-5])(?=[a-zü])/g, '$1 ').replace(/([a-zü:]+)([0-5])?/g, (_, l, t) => {
+    l = l.replace(/u:|v/g, 'ü'); const tone = +(t ?? 5);
+    if (tone < 1 || tone > 4) return l;
+    let i = l.search(/[ae]/);
+    if (i < 0) i = l.includes('ou') ? l.indexOf('ou') : Math.max(...[...'iouü'].map(v => l.lastIndexOf(v)));
+    if (i < 0) return l;
+    return l.slice(0, i) + MARKS[l[i]][tone - 1] + l.slice(i + 1);
+  }).trim().replace(/\s+/g, ' ');
+}
+function download(name, data) {
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: name });
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ------------------------------------------------------------------ Đăng nhập
+let user = null;
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+loginBtn.onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => toast('Đăng nhập lỗi: ' + e.message));
+logoutBtn.onclick = () => signOut(auth);
+onAuthStateChanged(auth, u => {
+  user = u;
+  document.getElementById('who').textContent = u ? u.email : 'Chưa đăng nhập (chỉ xem)';
+  loginBtn.hidden = !!u; logoutBtn.hidden = !u;
+  render();
+});
+function canWrite() {
+  if (!user) { toast('Hãy đăng nhập Google để lưu thay đổi'); return false; }
+  return true;
+}
+function explain(e) {
+  return e.code === 'permission-denied'
+    ? 'Không có quyền ghi. Tài khoản này chưa có UID trong danh sách admin của firestore.rules (UID: ' + (user?.uid ?? '?') + ').'
+    : e.message;
+}
+
+// ------------------------------------------------------------------ Trạng thái
+const state = {
+  tab: 'decks',
+  decks: [], deckId: null, deckDraft: null, deckDirty: false,
+  packs: [], packId: null, kind: 'words', file: null, fileDirty: false,
+};
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  if ((state.deckDirty || state.fileDirty) && !confirm('Có thay đổi chưa lưu. Bỏ qua?')) return;
+  state.deckDirty = state.fileDirty = false;
+  state.tab = b.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+window.addEventListener('beforeunload', e => { if (state.deckDirty || state.fileDirty) e.preventDefault(); });
+
+function render() { state.tab === 'decks' ? renderDecks() : renderPacks(); }
+
+// ================================================================== BỘ TỪ
+async function loadDecks() {
+  const snap = await getDocs(collection(db, 'decks'));
+  state.decks = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.title).localeCompare(String(b.title)));
+}
+
+function selectDeck(id) {
+  if (state.deckDirty && !confirm('Bộ từ đang sửa chưa lưu. Bỏ qua thay đổi?')) return;
+  const d = state.decks.find(x => x.id === id);
+  state.deckId = id;
+  state.deckDraft = d ? structuredClone({ ...d, words: d.words ?? [] }) : null;
+  state.deckDirty = false;
+  renderDecks();
+}
+
+function newDeck() {
+  const title = prompt('Tên bộ từ mới (vd: Từ vựng công việc)');
+  if (!title?.trim()) return;
+  let id = slug(title) || 'deck';
+  if (state.decks.some(d => d.id === id)) id += '-' + rid().slice(0, 4);
+  const order = Math.max(0, ...state.decks.map(d => d.order ?? 0)) + 1;
+  state.decks.push({ id, title: title.trim(), description: '', order, version: 0, words: [], _new: true });
+  selectDeck(id);
+  state.deckDirty = true;
+  renderDecks();
+}
+
+async function renderDecks() {
+  if (!state.decks.length && !state._decksLoaded) {
+    try { await loadDecks(); } catch (e) { toast('Lỗi tải bộ từ: ' + explain(e)); }
+    state._decksLoaded = true;
+    if (!state.deckId && state.decks[0]) state.deckId = state.decks[0].id, state.deckDraft = structuredClone({ ...state.decks[0], words: state.decks[0].words ?? [] });
+  }
+  app.innerHTML = '';
+  app.append(
+    h('aside', { class: 'card' },
+      h('div', { class: 'row' }, h('strong', {}, 'Bộ từ'), h('div', { style: 'flex:1' }),
+        h('button', { class: 'btn primary', onclick: newDeck }, '+ Bộ mới')),
+      h('div', { class: 'list' },
+        state.decks.length ? state.decks.map(d => h('button', {
+          class: d.id === state.deckId ? 'active' : null, onclick: () => selectDeck(d.id),
+        }, d.title, h('small', {}, `${(d.words ?? []).length} từ${d._new ? ' · chưa lưu' : ''}`)))
+          : h('p', { class: 'muted' }, 'Chưa có bộ từ nào.')),
+      h('div', { class: 'gap' }),
+      h('button', { class: 'btn', onclick: async () => { state._decksLoaded = false; state.decks = []; await renderDecks(); } }, '↻ Tải lại')),
+    state.deckDraft ? deckEditor(state.deckDraft) : h('section', { class: 'card empty' }, 'Chọn hoặc tạo một bộ từ.'),
+  );
+}
+
+function deckEditor(d) {
+  const dirty = () => { if (!state.deckDirty) { state.deckDirty = true; saveBtn.disabled = false; status.textContent = 'Có thay đổi chưa lưu'; status.className = 'status warn'; } };
+  const saveBtn = h('button', { class: 'btn primary', disabled: !state.deckDirty, onclick: () => saveDeck() }, 'Lưu bộ từ');
+  const status = h('span', { class: 'status' + (state.deckDirty ? ' warn' : '') }, state.deckDirty ? 'Có thay đổi chưa lưu' : (d.version ? `Phiên bản ${d.version}` : ''));
+  const tbody = h('tbody');
+
+  // Tô vàng chữ Hán bị trùng + cập nhật số từ, không vẽ lại bảng (giữ con trỏ).
+  function markDups() {
+    const counts = {};
+    d.words.forEach(w => { const k = (w.hanzi || '').trim(); if (k) counts[k] = (counts[k] || 0) + 1; });
+    [...tbody.rows].forEach((tr, i) => tr.classList.toggle('dup', counts[(d.words[i]?.hanzi || '').trim()] > 1));
+    countEl.textContent = `${d.words.length} từ` + (Object.values(counts).some(c => c > 1) ? ' · có chữ Hán bị trùng (tô vàng)' : '');
+  }
+
+  function drawRows() {
+    tbody.innerHTML = '';
+    d.words.forEach((w, i) => {
+      const inp = (key, cls, ph) => h('input', {
+        class: cls, value: w[key] ?? '', placeholder: ph,
+        oninput: e => { w[key] = e.target.value; dirty(); },
+        onblur: key === 'pinyin' ? e => { const v = numberedToMarked(e.target.value); if (v !== e.target.value) { e.target.value = w.pinyin = v; dirty(); } } : null,
+      });
+      const hz = inp('hanzi', 'hz', '汉字');
+      const py = inp('pinyin', '', 'nǐ hǎo / ni3 hao3');
+      hz.addEventListener('blur', async () => {
+        markDups();
+        // Rời ô chữ Hán mà pinyin đang trống → tự điền ngay tại ô đó.
+        if (w.hanzi?.trim() && !w.pinyin?.trim()) {
+          const v = await autoPinyin(w.hanzi.trim());
+          if (v && !w.pinyin?.trim()) { w.pinyin = py.value = v; dirty(); }
+        }
+      });
+      tbody.append(h('tr', {},
+        h('td', { class: 'num' }, i + 1),
+        h('td', { style: 'width:14%' }, hz),
+        h('td', { style: 'width:18%' }, py),
+        h('td', {}, inp('meaningVi', '', 'Nghĩa tiếng Việt')),
+        h('td', { style: 'width:13%' }, inp('hanViet', '', 'Hán Việt')),
+        h('td', { style: 'width:20%' }, inp('note', '', 'Ghi chú / ví dụ')),
+        h('td', { style: 'width:70px; white-space:nowrap' },
+          h('button', { class: 'btn', title: 'Lên', onclick: () => { if (i > 0) { [d.words[i - 1], d.words[i]] = [d.words[i], d.words[i - 1]]; dirty(); drawRows(); } } }, '↑'),
+          h('button', { class: 'btn danger', title: 'Xoá', onclick: () => { d.words.splice(i, 1); dirty(); drawRows(); } }, '✕')),
+      ));
+    });
+    markDups();
+  }
+  const countEl = h('span', { class: 'muted' });
+
+  const bulk = h('textarea', { rows: 6, placeholder:
+    'Mỗi dòng một từ. Các cột cách nhau bằng dấu | hoặc Tab (dán thẳng từ Excel/Sheets được):\n' +
+    '汉字 | pinyin | nghĩa | hán việt | ghi chú\n' +
+    'Có thể bỏ pinyin:  学习 | học tập   → pinyin tự điền.\n' +
+    'Pinyin số cũng được: ni3 hao3' });
+  async function importBulk() {
+    const lines = bulk.value.split('\n').map(l => l.trim()).filter(Boolean);
+    let added = 0;
+    for (const line of lines) {
+      const cols = line.split(/\t|\|/).map(c => c.trim());
+      if (!cols[0]) continue;
+      let [hanzi, pinyin, meaningVi, hanViet = '', note = ''] = cols;
+      // 2 cột (hoặc cột 2 không giống pinyin) → hiểu là "chữ Hán | nghĩa".
+      const looksPinyin = s => /^[a-zA-ZüÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ0-5\s':]+$/.test(s || '');
+      if (cols.length === 2 || (pinyin && !looksPinyin(pinyin))) { meaningVi = pinyin; pinyin = ''; hanViet = cols[2] ?? ''; note = cols[3] ?? ''; }
+      pinyin = pinyin ? numberedToMarked(pinyin) : await autoPinyin(hanzi);
+      d.words.push({ id: rid(), hanzi, pinyin, meaningVi: meaningVi || '', hanViet, note });
+      added++;
+    }
+    bulk.value = '';
+    if (added) { dirty(); drawRows(); toast(`Đã thêm ${added} từ (nhớ bấm Lưu)`); }
+  }
+
+  const el = h('section', { class: 'card' },
+    h('div', { class: 'row' },
+      h('label', { class: 'field', style: 'flex:2' }, 'Tên bộ từ',
+        h('input', { value: d.title, oninput: e => { d.title = e.target.value; dirty(); } })),
+      h('label', { class: 'field', style: 'flex:3' }, 'Mô tả',
+        h('input', { value: d.description ?? '', oninput: e => { d.description = e.target.value; dirty(); } })),
+      h('label', { class: 'field', style: 'width:90px' }, 'Thứ tự',
+        h('input', { type: 'number', value: d.order ?? 0, oninput: e => { d.order = parseInt(e.target.value) || 0; dirty(); } })),
+    ),
+    h('p', { class: 'hint' }, `ID: ${d.id}`),
+    h('div', { class: 'row' }, countEl, h('div', { style: 'flex:1' }), status, saveBtn),
+    h('div', { class: 'gap' }),
+    h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', {}, 'Chữ Hán'), h('th', {}, 'Pinyin'), h('th', {}, 'Nghĩa'), h('th', {}, 'Hán Việt'), h('th', {}, 'Ghi chú'), h('th'))), tbody),
+    h('div', { class: 'gap' }),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', onclick: () => { d.words.push({ id: rid(), hanzi: '', pinyin: '', meaningVi: '', hanViet: '', note: '' }); dirty(); drawRows(); tbody.lastChild?.querySelector('input')?.focus(); } }, '+ Thêm dòng'),
+      h('button', { class: 'btn', onclick: async () => {
+        let n = 0;
+        for (const w of d.words) if (w.hanzi?.trim() && !w.pinyin?.trim()) { w.pinyin = await autoPinyin(w.hanzi.trim()); n++; }
+        if (n) { dirty(); drawRows(); } toast(n ? `Đã điền pinyin cho ${n} từ` : 'Không có từ nào thiếu pinyin');
+      } }, 'Tự điền pinyin còn trống'),
+      h('div', { style: 'flex:1' }),
+      h('button', { class: 'btn', onclick: () => download(`deck-${d.id}.json`, { title: d.title, description: d.description, words: d.words }) }, 'Tải JSON'),
+      h('button', { class: 'btn danger', onclick: () => removeDeck(d) }, 'Xoá bộ từ'),
+    ),
+    h('div', { class: 'gap' }),
+    h('details', {}, h('summary', {}, 'Dán nhiều từ cùng lúc'),
+      h('div', { class: 'gap' }), bulk, h('div', { class: 'row end' }, h('button', { class: 'btn primary', onclick: importBulk }, 'Thêm vào bộ từ'))),
+  );
+  drawRows();
+  return el;
+}
+
+async function saveDeck() {
+  if (!canWrite()) return;
+  const d = state.deckDraft;
+  if (!d.title?.trim()) return toast('Bộ từ cần có tên');
+  const words = d.words
+    .map(w => ({ id: w.id || rid(), hanzi: (w.hanzi || '').trim(), pinyin: numberedToMarked(w.pinyin || ''),
+      meaningVi: (w.meaningVi || '').trim(), hanViet: (w.hanViet || '').trim(), note: (w.note || '').trim() }))
+    .filter(w => w.hanzi || w.meaningVi);
+  const bad = words.filter(w => !w.hanzi || !w.meaningVi);
+  if (bad.length) return toast(`Có ${bad.length} dòng thiếu chữ Hán hoặc nghĩa — sửa hoặc xoá trước khi lưu`);
+  const data = { title: d.title.trim(), description: (d.description || '').trim(), order: d.order ?? 0,
+    version: (d.version ?? 0) + 1, updatedAt: serverTimestamp(), words };
+  try {
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'decks', d.id), data);
+    await batch.commit();
+    const saved = { id: d.id, ...data, updatedAt: new Date() };
+    state.decks = state.decks.map(x => x.id === d.id ? saved : x);
+    state.deckDraft = structuredClone(saved);
+    state.deckDirty = false;
+    toast(`Đã lưu "${data.title}" (${words.length} từ). App sẽ nhận khi đồng bộ.`);
+    renderDecks();
+  } catch (e) { toast('Lưu lỗi: ' + explain(e)); }
+}
+
+async function removeDeck(d) {
+  if (!confirm(`Xoá bộ từ "${d.title}"? App sẽ mất bộ này ở lần đồng bộ sau.`)) return;
+  if (!d._new) {
+    if (!canWrite()) return;
+    try { await deleteDoc(doc(db, 'decks', d.id)); } catch (e) { return toast('Xoá lỗi: ' + explain(e)); }
+  }
+  state.decks = state.decks.filter(x => x.id !== d.id);
+  state.deckId = null; state.deckDraft = null; state.deckDirty = false;
+  if (state.decks[0]) return selectDeck(state.decks[0].id);
+  renderDecks();
+}
+
+// ================================================================== NỘI DUNG HSK
+const KINDS = { words: 'Từ vựng', lessons: 'Bài học', grammar: 'Ngữ pháp' };
+const REQUIRED = {
+  words: ['id', 'hanzi', 'pinyin', 'hanViet', 'meaningVi', 'lessonId'],
+  lessons: ['id', 'order', 'title'],
+  grammar: ['id', 'lessonId', 'title', 'pattern', 'explanationVi'],
+};
+
+async function loadPacks() {
+  const snap = await getDocs(collection(db, 'packs'));
+  state.packs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (a.order ?? a.level ?? 0) - (b.order ?? b.level ?? 0));
+}
+
+async function selectPack(id, kind = state.kind) {
+  if (state.fileDirty && !confirm('Có thay đổi chưa lưu. Bỏ qua?')) return;
+  state.packId = id; state.kind = kind; state.fileDirty = false; state.file = null;
+  renderPacks();
+  try {
+    const snap = await getDoc(doc(db, 'packs', id, 'files', kind));
+    const pack = state.packs.find(p => p.id === id);
+    state.file = snap.exists() ? snap.data() : { contentVersion: 0, level: pack?.level ?? 1, items: [] };
+  } catch (e) { toast('Lỗi tải: ' + explain(e)); state.file = { contentVersion: 0, level: 1, items: [] }; }
+  renderPacks();
+}
+
+async function newPack() {
+  const id = prompt('ID cấp độ (vd: hsk2)')?.trim().toLowerCase();
+  if (!id) return;
+  if (!/^[a-z0-9-]+$/.test(id)) return toast('ID chỉ gồm chữ thường, số, dấu -');
+  const level = parseInt(prompt('Số cấp độ (vd: 2)', id.replace(/\D/g, '') || '1')) || 1;
+  if (!canWrite()) return;
+  try {
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'packs', id), { title: id.toUpperCase(), level, order: level, versions: {} }, { merge: true });
+    await batch.commit();
+    await loadPacks(); selectPack(id, 'words');
+  } catch (e) { toast('Lỗi: ' + explain(e)); }
+}
+
+async function renderPacks() {
+  if (!state._packsLoaded) {
+    try { await loadPacks(); } catch (e) { toast('Lỗi tải: ' + explain(e)); }
+    state._packsLoaded = true;
+    if (!state.packId && state.packs[0]) return selectPack(state.packs[0].id);
+  }
+  app.innerHTML = '';
+  app.append(
+    h('aside', { class: 'card' },
+      h('div', { class: 'row' }, h('strong', {}, 'Cấp độ'), h('div', { style: 'flex:1' }),
+        h('button', { class: 'btn primary', onclick: newPack }, '+ Cấp độ')),
+      h('div', { class: 'list' }, state.packs.length ? state.packs.map(p => h('button', {
+        class: p.id === state.packId ? 'active' : null, onclick: () => selectPack(p.id),
+      }, p.title || p.id, h('small', {}, Object.entries(p.versions ?? {}).map(([k, v]) => `${k} v${v}`).join(' · ') || 'chưa có dữ liệu')))
+        : h('p', { class: 'muted' }, 'Chưa có cấp độ nào. Tạo "hsk1" rồi nhập file JSON trong assets/content/hsk1.')),
+      h('div', { class: 'gap' }),
+      h('p', { class: 'hint' }, 'App có sẵn HSK1 trong assets; dữ liệu ở đây có phiên bản cao hơn sẽ ghi đè khi đồng bộ.'),
+    ),
+    state.packId ? packEditor() : h('section', { class: 'card empty' }, 'Chọn hoặc tạo một cấp độ.'),
+  );
+}
+
+function packEditor() {
+  const f = state.file;
+  const sec = h('section', { class: 'card' });
+  sec.append(h('div', { class: 'row' },
+    ...Object.entries(KINDS).map(([k, label]) => h('button', {
+      class: 'btn' + (k === state.kind ? ' primary' : ''), onclick: () => selectPack(state.packId, k),
+    }, label)),
+    h('div', { style: 'flex:1' }),
+    f ? h('span', { class: 'muted' }, `Phiên bản ${f.contentVersion ?? 0} · ${(f.items ?? []).length} mục`) : null,
+  ));
+  if (!f) { sec.append(h('p', { class: 'empty' }, 'Đang tải…')); return sec; }
+
+  const status = h('span', { class: 'status' });
+  const dirty = () => { state.fileDirty = true; status.textContent = 'Có thay đổi chưa lưu'; status.className = 'status warn'; };
+  const fileInput = h('input', { type: 'file', accept: '.json', hidden: true, onchange: async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const json = JSON.parse(await file.text());
+      if (!Array.isArray(json.items)) throw new Error('File thiếu mảng "items"');
+      f.items = json.items; if (json.level) f.level = json.level;
+      // Giữ phiên bản của file (vd assets HSK1 đang v2) để lần lưu ra số lớn
+      // hơn bản app đã có — nếu không app sẽ coi là cũ và bỏ qua.
+      if (Number.isInteger(json.contentVersion)) f.contentVersion = Math.max(f.contentVersion ?? 0, json.contentVersion);
+      dirty(); toast(`Đã nạp ${json.items.length} mục từ ${file.name} — kiểm tra rồi bấm Lưu`);
+      renderPacks();
+    } catch (err) { toast('File không hợp lệ: ' + err.message); }
+  } });
+
+  sec.append(h('div', { class: 'gap' }), h('div', { class: 'row' },
+    h('button', { class: 'btn', onclick: () => fileInput.click() }, `Nhập từ file ${state.kind}.json`), fileInput,
+    h('button', { class: 'btn', onclick: () => download(`${state.kind}.json`, { contentVersion: f.contentVersion ?? 0, level: f.level, items: f.items }) }, 'Tải JSON'),
+    h('div', { style: 'flex:1' }), status,
+    h('button', { class: 'btn primary', onclick: () => savePackFile(editorItems) }, 'Lưu & tăng phiên bản'),
+  ));
+  if (state.fileDirty) dirty();
+
+  let editorItems;
+  if (state.kind === 'words') {
+    editorItems = () => f.items;
+    sec.append(h('div', { class: 'gap' }), wordsTable(f, dirty));
+  } else {
+    const ta = h('textarea', { rows: 28, value: JSON.stringify(f.items ?? [], null, 2), oninput: dirty });
+    editorItems = () => JSON.parse(ta.value);
+    sec.append(h('p', { class: 'hint' }, 'Sửa trực tiếp mảng items (JSON). Cấu trúc giống file trong assets/content/<cấp độ>/.'), ta);
+  }
+  return sec;
+}
+
+function wordsTable(f, dirty) {
+  const tbody = h('tbody');
+  const cols = [['id', 'ID', '9%'], ['hanzi', 'Chữ Hán', '9%'], ['pinyin', 'Pinyin', '13%'], ['hanViet', 'Hán Việt', '11%'], ['meaningVi', 'Nghĩa', ''], ['lessonId', 'Bài', '10%']];
+  function draw() {
+    tbody.innerHTML = '';
+    (f.items ??= []).forEach((w, i) => {
+      const exTa = h('textarea', { rows: 3, value: JSON.stringify(w.examples ?? [], null, 0), onchange: e => {
+        try { w.examples = JSON.parse(e.target.value); dirty(); e.target.style.borderColor = ''; } catch { e.target.style.borderColor = 'var(--danger)'; }
+      } });
+      tbody.append(h('tr', {},
+        ...cols.map(([k, , wd]) => h('td', { style: wd ? `width:${wd}` : null }, h('input', {
+          class: k === 'hanzi' ? 'hz' : null, value: w[k] ?? '',
+          oninput: e => { w[k] = e.target.value; dirty(); },
+          onblur: k === 'pinyin' ? e => { const v = numberedToMarked(e.target.value); if (v !== e.target.value) { e.target.value = w.pinyin = v; dirty(); } } : null,
+        }))),
+        h('td', { style: 'width:60px;text-align:center' }, h('input', { type: 'checkbox', title: 'Cần biết viết', checked: !!w.mustWrite, onchange: e => { w.mustWrite = e.target.checked; dirty(); } })),
+        h('td', { style: 'width:110px' }, h('details', {}, h('summary', {}, `Ví dụ (${(w.examples ?? []).length})`), exTa)),
+        h('td', { style: 'width:40px' }, h('button', { class: 'btn danger', onclick: () => { f.items.splice(i, 1); dirty(); draw(); } }, '✕')),
+      ));
+    });
+  }
+  draw();
+  return h('div', {},
+    h('table', {}, h('thead', {}, h('tr', {}, ...cols.map(([, l]) => h('th', {}, l)), h('th', {}, 'Viết'), h('th', {}, 'Ví dụ'), h('th'))), tbody),
+    h('div', { class: 'gap' }),
+    h('button', { class: 'btn', onclick: () => {
+      const last = f.items.at(-1);
+      const n = f.items.length + 1;
+      f.items.push({ id: `${state.packId}-${String(n).padStart(3, '0')}`, hanzi: '', pinyin: '', hanViet: '', meaningVi: '', lessonId: last?.lessonId ?? '', mustWrite: false, examples: [] });
+      dirty(); draw();
+    } }, '+ Thêm từ'));
+}
+
+async function savePackFile(getItems) {
+  if (!canWrite()) return;
+  let items;
+  try { items = getItems(); } catch (e) { return toast('JSON không hợp lệ: ' + e.message); }
+  if (!Array.isArray(items)) return toast('items phải là một mảng');
+  // Kiểm tra trường bắt buộc + id trùng, để app import không bị lỗi.
+  const ids = new Set();
+  for (const [i, it] of items.entries()) {
+    const miss = REQUIRED[state.kind].filter(k => it[k] === undefined || it[k] === '');
+    if (miss.length) return toast(`Mục #${i + 1} (${it.id ?? '?'}) thiếu: ${miss.join(', ')}`);
+    if (ids.has(it.id)) return toast(`ID bị trùng: ${it.id}`);
+    ids.add(it.id);
+  }
+  if (state.kind === 'words') for (const w of items) w.pinyin = numberedToMarked(w.pinyin);
+  const pack = state.packs.find(p => p.id === state.packId);
+  const version = Math.max(state.file.contentVersion ?? 0, pack?.versions?.[state.kind] ?? 0) + 1;
+  const level = state.file.level ?? pack?.level ?? 1;
+  try {
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'packs', state.packId, 'files', state.kind), { contentVersion: version, level, items, updatedAt: serverTimestamp() });
+    batch.set(doc(db, 'packs', state.packId), { versions: { [state.kind]: version }, level, updatedAt: serverTimestamp() }, { merge: true });
+    await batch.commit();
+    state.file = { contentVersion: version, level, items };
+    if (pack) pack.versions = { ...(pack.versions ?? {}), [state.kind]: version };
+    state.fileDirty = false;
+    toast(`Đã lưu ${KINDS[state.kind]} v${version} (${items.length} mục)`);
+    renderPacks();
+  } catch (e) { toast('Lưu lỗi: ' + explain(e)); }
+}
+</script>
+</body>
+</html>

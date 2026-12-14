@@ -260,4 +260,77 @@ abstract final class S {
   static const contentInfo = 'Nội dung';
   static String wordsInDb(int n) => '$n từ đã nạp';
   static const toneNames = ['Thanh 1', 'Thanh 2', 'Thanh 3', 'Thanh 4', 'Thanh nhẹ'];
+
+  // Bộ từ của tôi (bộ từ tự tạo, đồng bộ Firestore)
+  static const myDecks = 'Bộ từ của tôi';
+  static const myDecksHint = 'Tự tạo bộ từ trên trang quản lý, luyện bằng nhiều dạng bài';
+  static const decksEmptyTitle = 'Chưa có bộ từ nào';
+  static const decksEmptyBody =
+      'Tạo bộ từ trên trang quản lý (admin/index.html), rồi kéo xuống để đồng bộ.';
+  static const syncNotConfigured =
+      'Chưa cấu hình Firebase nên chưa đồng bộ được. Chạy app với '
+      '--dart-define-from-file=firebase.env.json (xem README).';
+  static String syncFailed(Object e) => 'Đồng bộ thất bại, đang dùng dữ liệu cũ. $e';
+  static String syncedAt(String time) => 'Đồng bộ lúc $time';
+  static const syncing = 'Đang đồng bộ…';
+  static const syncNow = 'Đồng bộ';
+  static String deckSummary(int total, int known, int weak) =>
+      '$total từ · $known đã thuộc${weak > 0 ? ' · $weak đang sai' : ''}';
+  static const deckNotFound = 'Không tìm thấy bộ từ này';
+  static const deckNoWords = 'Bộ từ này chưa có từ nào';
+  static const practiceModes = 'Chọn cách luyện';
+  static const sessionSize = 'Số từ mỗi lượt';
+  static const sizeAll = 'Tất cả';
+  static const weakOnly = 'Chỉ từ đang sai';
+  static const wordList = 'Danh sách từ';
+  static const resetDeckStats = 'Xoá kết quả luyện tập';
+  static const resetDeckStatsBody =
+      'Mọi từ trong bộ sẽ về trạng thái chưa học. Không thể hoàn tác.';
+  static const reset = 'Xoá';
+  static const needTwoWords = 'Cần ít nhất 2 từ';
+  static const masteryFresh = 'Chưa học';
+  static const masteryWeak = 'Đang sai';
+  static const masteryLearning = 'Đang học';
+  static const masteryKnown = 'Đã thuộc';
+
+  // Dạng luyện tập
+  static const modeFlashcard = 'Lật thẻ';
+  static const modeFlashcardHint = 'Nhìn chữ Hán, tự nhớ pinyin và nghĩa';
+  static const modeHanziToMeaning = 'Hán → Nghĩa';
+  static const modeHanziToMeaningHint = 'Nhìn chữ Hán, chọn nghĩa';
+  static const modeMeaningToHanzi = 'Nghĩa → Hán';
+  static const modeMeaningToHanziHint = 'Nhìn nghĩa, chọn chữ Hán';
+  static const modeHanziToPinyin = 'Hán → Pinyin';
+  static const modeHanziToPinyinHint = 'Nhìn chữ Hán, chọn pinyin đúng thanh';
+  static const modePinyinToHanzi = 'Pinyin → Hán';
+  static const modePinyinToHanziHint = 'Nhìn pinyin, chọn chữ Hán';
+  static const modeListenToHanzi = 'Nghe → Hán';
+  static const modeListenToHanziHint = 'Nghe phát âm, chọn chữ Hán';
+  static const modeTypePinyin = 'Gõ pinyin';
+  static const modeTypePinyinHint = 'Nhìn chữ Hán, gõ pinyin có số thanh';
+  static const modeDictation = 'Nghe & gõ';
+  static const modeDictationHint = 'Nghe phát âm, gõ lại pinyin';
+  static const modeBuildHanzi = 'Ghép chữ Hán';
+  static const modeBuildHanziHint = 'Nhìn nghĩa, chọn đúng các chữ theo thứ tự';
+  static const modeMatchMeaning = 'Nối Hán – Nghĩa';
+  static const modeMatchMeaningHint = 'Nối từng cặp chữ Hán với nghĩa';
+  static const modeMatchPinyin = 'Nối Hán – Pinyin';
+  static const modeMatchPinyinHint = 'Nối từng cặp chữ Hán với pinyin';
+  static const modeMixed = 'Tổng hợp';
+  static const modeMixedHint = 'Trộn mọi dạng, chọn theo mức nhớ của từng từ';
+
+  // Câu hỏi luyện tập
+  static const chooseHanzi = 'Chọn chữ Hán đúng';
+  static const choosePinyin = 'Chọn pinyin đúng';
+  static const listenTypePinyin = 'Nghe và gõ pinyin (số thanh)';
+  static const buildHanziPrompt = 'Chọn các chữ theo đúng thứ tự';
+  static const matchPrompt = 'Nối các cặp tương ứng';
+  static const notRemembered = 'Chưa nhớ';
+  static const remembered = 'Đã nhớ';
+  static const matchDone = 'Đã nối xong!';
+  static String matchMistakes(int n) => n == 0 ? 'Không sai cặp nào' : 'Sai $n lần';
+  static const practiceDone = 'Xong lượt luyện!';
+  static const wrongWords = 'Từ cần ôn thêm';
+  static const practiceWeak = 'Luyện lại từ sai';
+  static const practiceNewRound = 'Luyện lượt mới';
 }

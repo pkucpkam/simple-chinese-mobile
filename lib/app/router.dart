@@ -6,6 +6,10 @@ import '../features/dictionary/dictionary_screen.dart';
 import '../features/dictionary/word_detail_screen.dart';
 import '../features/lesson/lesson_screen.dart';
 import '../features/path/path_screen.dart';
+import '../features/practice/deck_detail_screen.dart';
+import '../features/practice/decks_screen.dart';
+import '../features/practice/practice_models.dart';
+import '../features/practice/practice_session_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/pronunciation/drill/drill_builder.dart';
 import '../features/pronunciation/drill/drill_screen.dart';
@@ -73,6 +77,26 @@ GoRouter router(Ref ref) {
         parentNavigatorKey: _rootKey,
         path: Routes.writePattern,
         builder: (_, state) => WritingScreen(wordId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.decks,
+        builder: (_, _) => const DecksScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.deckPattern,
+        builder: (_, state) => DeckDetailScreen(deckId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.practicePattern,
+        builder: (_, state) => PracticeSessionScreen(
+          deckId: state.pathParameters['id']!,
+          mode: PracticeMode.values.byName(state.pathParameters['mode']!),
+          limit: int.tryParse(state.uri.queryParameters['limit'] ?? ''),
+          weakOnly: state.uri.queryParameters['weak'] == '1',
+        ),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,

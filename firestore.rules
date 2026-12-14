@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Ai cũng ĐỌC được nội dung (app đọc không cần đăng nhập).
+// Chỉ tài khoản admin (đăng nhập Google trên trang admin) mới được GHI.
+// Admin xác định bằng UID (không ghi email vào repo public). Lấy UID ở
+// Firebase Console → Authentication → Users → cột "User UID" sau khi đăng
+// nhập trang admin lần đầu, thêm vào danh sách dưới rồi deploy lại rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in ['n7GBL0sqzoesdvOkGKLDvJNEBVv2'];
+    }
+
+    // Nội dung HSK: packs/{pack} + packs/{pack}/files/{words|lessons|grammar}
+    match /packs/{pack} {
+      allow read: if true;
+      allow write: if isAdmin();
+
+      match /files/{kind} {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+    }
+
+    // Bộ từ tự tạo: decks/{deckId}
+    match /decks/{deck} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

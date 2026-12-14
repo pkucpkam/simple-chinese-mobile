@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../remote/firestore_rest.dart';
 import 'content_models.dart';
 
 /// Nguồn đọc file nội dung. Tách thành interface để test importer
@@ -11,6 +14,10 @@ abstract interface class ContentSource {
 
   /// Đọc nội dung thô của một file; null nếu thư mục không có file đó.
   Future<String?> read(String pack, ContentKind kind);
+
+  /// Phiên bản của file mà không cần tải cả file (gọi sau [listPacks]).
+  /// null = nguồn không biết trước → importer phải [read] rồi mới so.
+  Future<int?> peekVersion(String pack, ContentKind kind);
 }
 
 /// Đọc từ assets. Tự phát hiện các thư mục `assets/content/<pack>/` nhờ
@@ -42,5 +49,46 @@ class AssetContentSource implements ContentSource {
     } on FlutterError {
       return null; // Thư mục không có file loại này.
     }
+  }
+
+  /// Asset nằm sẵn trong máy, đọc luôn cũng rẻ.
+  @override
+  Future<int?> peekVersion(String pack, ContentKind kind) async => null;
+}
+
+/// Đọc nội dung từ Firestore. Cấu trúc:
+///
+/// - `packs/{pack}`: `{ title, level, order, versions: {words, lessons, grammar} }`
+/// - `packs/{pack}/files/{kind}`: `{ contentVersion, level, items: [...] }` —
+///   y hệt file JSON trong assets, nên importer dùng chung được.
+///
+/// Trang admin luôn ghi `versions.<kind>` cùng lúc với file, nhờ vậy app chỉ
+/// đọc 1 lần collection `packs` để biết file nào cần tải lại.
+class FirestoreContentSource implements ContentSource {
+  FirestoreContentSource(this._fs);
+
+  final FirestoreRest _fs;
+  final Map<String, Map<String, dynamic>> _versions = {};
+
+  @override
+  Future<List<String>> listPacks() async {
+    final docs = await _fs.list('packs');
+    _versions.clear();
+    for (final d in docs) {
+      _versions[d.id] = (d.data['versions'] as Map<String, dynamic>?) ?? const {};
+    }
+    return _versions.keys.toList()..sort();
+  }
+
+  @override
+  Future<int?> peekVersion(String pack, ContentKind kind) async {
+    final v = _versions[pack]?[kind.name];
+    return v is int ? v : null;
+  }
+
+  @override
+  Future<String?> read(String pack, ContentKind kind) async {
+    final doc = await _fs.getDoc('packs/$pack/files/${kind.name}');
+    return doc == null ? null : jsonEncode(doc);
   }
 }

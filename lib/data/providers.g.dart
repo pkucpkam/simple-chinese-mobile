@@ -492,3 +492,140 @@ final class BackupRepositoryProvider
 }
 
 String _$backupRepositoryHash() => r'f32e52eea484ab714269156635c9838758e3bb6b';
+
+@ProviderFor(deckRepository)
+final deckRepositoryProvider = DeckRepositoryProvider._();
+
+final class DeckRepositoryProvider
+    extends $FunctionalProvider<DeckRepository, DeckRepository, DeckRepository>
+    with $Provider<DeckRepository> {
+  DeckRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deckRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deckRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeckRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  DeckRepository create(Ref ref) {
+    return deckRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeckRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeckRepository>(value),
+    );
+  }
+}
+
+String _$deckRepositoryHash() => r'70193e462092073826c8da80f5c8db3c5a70c154';
+
+/// Client Firestore; null khi chưa cấu hình (app chạy offline thuần).
+
+@ProviderFor(firestore)
+final firestoreProvider = FirestoreProvider._();
+
+/// Client Firestore; null khi chưa cấu hình (app chạy offline thuần).
+
+final class FirestoreProvider
+    extends $FunctionalProvider<FirestoreRest?, FirestoreRest?, FirestoreRest?>
+    with $Provider<FirestoreRest?> {
+  /// Client Firestore; null khi chưa cấu hình (app chạy offline thuần).
+  FirestoreProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'firestoreProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$firestoreHash();
+
+  @$internal
+  @override
+  $ProviderElement<FirestoreRest?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  FirestoreRest? create(Ref ref) {
+    return firestore(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FirestoreRest? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FirestoreRest?>(value),
+    );
+  }
+}
+
+String _$firestoreHash() => r'654197ecc3f0b358de41814b842f52a70c7553c3';
+
+/// Đồng bộ Firestore → DB, chạy nền sau khi import assets xong.
+/// null = chưa cấu hình Firebase. Gọi `ref.refresh(remoteSyncProvider.future)`
+/// để đồng bộ lại (kéo để làm mới).
+
+@ProviderFor(remoteSync)
+final remoteSyncProvider = RemoteSyncProvider._();
+
+/// Đồng bộ Firestore → DB, chạy nền sau khi import assets xong.
+/// null = chưa cấu hình Firebase. Gọi `ref.refresh(remoteSyncProvider.future)`
+/// để đồng bộ lại (kéo để làm mới).
+
+final class RemoteSyncProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<SyncResult?>,
+          SyncResult?,
+          FutureOr<SyncResult?>
+        >
+    with $FutureModifier<SyncResult?>, $FutureProvider<SyncResult?> {
+  /// Đồng bộ Firestore → DB, chạy nền sau khi import assets xong.
+  /// null = chưa cấu hình Firebase. Gọi `ref.refresh(remoteSyncProvider.future)`
+  /// để đồng bộ lại (kéo để làm mới).
+  RemoteSyncProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'remoteSyncProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$remoteSyncHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<SyncResult?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<SyncResult?> create(Ref ref) {
+    return remoteSync(ref);
+  }
+}
+
+String _$remoteSyncHash() => r'30c6fd5cd52e5aa7176883745238715c4f077e07';

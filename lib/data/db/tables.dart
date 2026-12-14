@@ -76,6 +76,38 @@ class ContentVersions extends Table {
   Set<Column> get primaryKey => {source};
 }
 
+// ------------------------------------------------- Bộ từ tự tạo (nội dung)
+// Đồng bộ từ Firestore (collection `decks`), bị thay toàn bộ mỗi lần sync.
+
+@DataClassName('CustomDeckRow')
+class CustomDecks extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  IntColumn get order => integer().named('sort_order').withDefault(const Constant(0))();
+  IntColumn get version => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('CustomWordRow')
+class CustomWords extends Table {
+  TextColumn get deckId => text()();
+  TextColumn get id => text()();
+  IntColumn get order => integer().named('sort_order')();
+  TextColumn get hanzi => text()();
+
+  /// Pinyin có dấu, tách âm tiết bằng dấu cách.
+  TextColumn get pinyin => text()();
+  TextColumn get meaningVi => text()();
+  TextColumn get hanViet => text().withDefault(const Constant(''))();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {deckId, id};
+}
+
 // ---------------------------------------------------------------- Tiến độ
 
 @DataClassName('CardRow')
@@ -139,6 +171,23 @@ class DailyStats extends Table {
 
   @override
   Set<Column> get primaryKey => {date};
+}
+
+/// Kết quả luyện tập từng từ trong bộ từ tự tạo. Không có khoá ngoại: sync
+/// xoá/đổi bộ từ không làm mất kết quả (từ quay lại thì thống kê vẫn còn).
+@DataClassName('CustomWordStatRow')
+class CustomWordStats extends Table {
+  TextColumn get deckId => text()();
+  TextColumn get wordId => text()();
+  IntColumn get correct => integer().withDefault(const Constant(0))();
+  IntColumn get wrong => integer().withDefault(const Constant(0))();
+
+  /// Số lần đúng liên tiếp gần nhất (về 0 khi sai).
+  IntColumn get streak => integer().withDefault(const Constant(0))();
+  DateTimeColumn get lastSeen => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {deckId, wordId};
 }
 
 /// Cài đặt key-value (chủ đề, số thẻ mới/ngày, giờ nhắc...).

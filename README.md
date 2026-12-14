@@ -1,7 +1,9 @@
 # Simple Chinese
 
-App học tiếng Trung HSK cho người Việt. Chạy **offline hoàn toàn** — không backend,
-mọi dữ liệu nằm trong SQLite (drift) trên máy.
+App học tiếng Trung HSK cho người Việt. **Offline-first**: mọi dữ liệu nằm trong SQLite
+(drift) trên máy; nội dung có thể cập nhật từ **Firebase Firestore** và quản lý bằng trang
+web `admin/index.html` (xem [Firebase & trang quản lý](#firebase--trang-quản-lý)).
+Chưa cấu hình Firebase thì app vẫn chạy với nội dung có sẵn trong assets.
 
 ## Chạy
 
@@ -22,7 +24,8 @@ lib/
   core/           widget dùng chung, pinyin utils, audio, haptics
   data/
     db/           Drift schema + migration
-    content/      model nội dung + importer JSON → DB
+    content/      model nội dung + importer JSON → DB (nguồn: assets hoặc Firestore)
+    remote/       client Firestore REST (chỉ đọc) + đồng bộ
     models/       domain model cho UI
     repositories/ lớp duy nhất UI được dùng để đọc/ghi dữ liệu
   features/       mỗi tính năng một thư mục (path, dictionary, review, profile, ...)
@@ -30,6 +33,8 @@ assets/
   content/hsk1/   words.json, lessons.json, grammar.json
   fonts/          Be Vietnam Pro, Noto Sans SC, Noto Serif SC (đã subset)
 tool/             script tiện ích (subset font)
+admin/            trang quản lý dữ liệu (HTML thuần + Firebase JS SDK)
+firestore.rules   quyền Firestore: ai cũng đọc, chỉ admin ghi
 ```
 
 ### Nội dung vs tiến độ
@@ -86,6 +91,96 @@ trong sách giáo khoa (`bú shì`, `yí ge`).
   (`v` thay cho `ü`); app tự dùng file nếu có, không có thì đọc bằng TTS.
 - Ghi âm & so sánh: ghi giọng người học (tối đa 5 giây), hiện dạng sóng, nghe xen kẽ
   với mẫu. Chưa chấm điểm thanh điệu tự động.
+
+## Firebase & trang quản lý
+
+```
+Trang admin (HTML, Firebase JS SDK, đăng nhập Google)  ──ghi──▶  Firestore
+App (REST API, chỉ đọc, không cần đăng nhập)           ◀──đọc──  Firestore ──▶ SQLite trên máy
+```
+
+- App đọc Firestore qua REST (`lib/data/remote/firestore_rest.dart`), không dùng
+  `firebase_core` / google-services.json. Đồng bộ chạy nền mỗi lần mở app và khi kéo
+  xuống ở màn **Bộ từ của tôi**. Mất mạng thì app dùng dữ liệu đã đồng bộ lần trước.
+- Đồng bộ chỉ ghi vào bảng nội dung; **tiến độ học không bao giờ bị ghi đè**.
+
+### Cấu trúc dữ liệu Firestore
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `packs/{hsk1}` | `{ title, level, order, versions: { words, lessons, grammar } }` |
+| `packs/{hsk1}/files/{words\|lessons\|grammar}` | `{ contentVersion, level, items: [...] }`, giống hệt file trong `assets/content/` |
+| `decks/{deckId}` | `{ title, description, order, version, words: [{ id, hanzi, pinyin, meaningVi, hanViet, note }] }` |
+
+App so `versions.<kind>` với bản đã import và chỉ tải file có phiên bản **lớn hơn**.
+Trang admin tự tăng phiên bản mỗi lần lưu. Mỗi document giới hạn 1MB (~vài nghìn từ).
+
+### Cài đặt lần đầu
+
+1. Tạo project trên [Firebase Console](https://console.firebase.google.com), bật
+   **Firestore Database** và **Authentication → Sign-in method → Google**.
+2. Rules (`firestore.rules`) cho mọi người đọc, chỉ **UID** trong danh sách admin được
+   ghi (dùng UID thay vì email để không lộ email trong repo public). Đăng nhập trang
+   admin một lần, lấy UID ở Console → Authentication → Users, thêm vào `isAdmin()`.
+3. Deploy rules (+ trang admin lên Firebase Hosting, tuỳ chọn):
+   ```bash
+   firebase login
+   firebase use --add            # chọn project vừa tạo
+   firebase deploy --only firestore:rules,hosting
+   ```
+   Trang admin khi đó ở `https://<project-id>.web.app`.
+4. Điền `admin/config.js` (Project settings → Your apps → Web app → Config).
+   Muốn mở trang admin trên máy: `firebase serve --only hosting` rồi vào
+   `http://localhost:5000` (đăng nhập Google cần chạy qua http, không mở file trực tiếp được).
+5. Nạp nội dung HSK1 lên Firestore: tab **Nội dung HSK** → **+ Cấp độ** `hsk1` → với
+   từng mục Từ vựng / Bài học / Ngữ pháp bấm **Nhập từ file** (chọn file trong
+   `assets/content/hsk1/`) → **Lưu & tăng phiên bản**.
+6. Chạy app có đồng bộ: copy `firebase.env.example.json` thành `firebase.env.json`
+   (đã gitignore), điền project id + Web API key, rồi:
+   ```bash
+   flutter run --dart-define-from-file=firebase.env.json
+   flutter build apk --release --dart-define-from-file=firebase.env.json
+   ```
+
+### Thử trên máy với Firebase emulator (không cần project thật)
+
+```bash
+firebase emulators:start --project demo-simple-chinese   # Firestore :8080, Auth :9099, admin :5000
+```
+
+- Trang admin: `http://127.0.0.1:5000/?emulator=1` (đăng nhập bằng tài khoản giả của
+  Auth emulator; emulator sinh UID ngẫu nhiên nên muốn ghi được thì tạm thêm UID đó vào
+  `firestore.rules`, hoặc chạy `firebase emulators:start` với rules nới lỏng khi thử).
+- App trên máy ảo Android:
+  ```bash
+  adb reverse tcp:8080 tcp:8080
+  flutter run --dart-define=FIREBASE_PROJECT_ID=demo-simple-chinese \
+              --dart-define=FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+  ```
+  (chỉ bản debug cho phép HTTP thường để gọi emulator).
+
+## Bộ từ của tôi
+
+Nhánh luyện tập riêng, ngoài lộ trình chính (tab **Ôn tập** → **Bộ từ của tôi**). Tự tạo
+bộ từ trên trang admin: nhập từng dòng hoặc dán hàng loạt từ Excel/Sheets
+(`汉字 | pinyin | nghĩa | hán việt | ghi chú`). Bỏ trống pinyin thì trang tự điền bằng
+[pinyin-pro](https://github.com/zh-lx/pinyin-pro), và nhận cả pinyin số (`ni3 hao3`).
+
+12 cách luyện, không dùng lịch FSRS của lộ trình chính:
+
+| Nhớ… | Dạng bài |
+|---|---|
+| Nghĩa | Lật thẻ, Hán → Nghĩa, Nối Hán – Nghĩa |
+| Chữ Hán | Nghĩa → Hán, Pinyin → Hán, Nghe → Hán, Ghép chữ Hán (chọn các chữ theo thứ tự) |
+| Pinyin & thanh điệu | Hán → Pinyin (có phương án chỉ khác thanh), Gõ pinyin, Nghe & gõ, Nối Hán – Pinyin |
+| Tổng hợp | Tự chọn dạng theo mức nhớ: từ mới → lật thẻ; đang sai → nhận diện; đã thuộc → nhớ lại chủ động |
+
+- Mức nhớ từng từ: chưa học / đang sai (lần gần nhất sai) / đang học / đã thuộc (đúng 3 lần liên tiếp).
+- Mỗi lượt ưu tiên từ đang sai, rồi từ mới; từ trả lời sai được hỏi lại một lần cuối lượt.
+  Có lựa chọn **Chỉ từ đang sai**.
+- Đáp án nhiễu lấy từ cùng bộ trước, thiếu thì lấy từ bộ khác và HSK, nên bộ 2 từ vẫn đủ 4 lựa chọn.
+  Hỏi bằng pinyin hoặc âm thanh thì không đưa từ đồng âm (他/她) vào lựa chọn.
+- Kết quả luyện tập nằm trong bảng `custom_word_stats` và có trong file sao lưu.
 
 ## Font
 

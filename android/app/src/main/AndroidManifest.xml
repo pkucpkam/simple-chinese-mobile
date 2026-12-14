@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Đồng bộ nội dung + bộ từ tự tạo từ Firestore -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Ghi âm luyện phát âm (Sprint 2) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Nhắc học hằng ngày (Sprint 4) -->

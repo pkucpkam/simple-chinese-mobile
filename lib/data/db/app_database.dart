@@ -18,6 +18,9 @@ part 'app_database.g.dart';
     LessonProgress,
     DailyStats,
     Settings,
+    CustomDecks,
+    CustomWords,
+    CustomWordStats,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -28,7 +31,7 @@ class AppDatabase extends _$AppDatabase {
   /// [MigrationStrategy.onUpgrade]. Có thể dùng `dart run drift_dev
   /// make-migrations` để sinh snapshot schema và test migration tự động.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -38,8 +41,12 @@ class AppDatabase extends _$AppDatabase {
         },
         onUpgrade: (m, from, to) async {
           // Chạy tuần tự từng bước để người dùng nhảy nhiều phiên bản vẫn đúng.
-          // Ví dụ khi lên schema 2:
-          // if (from < 2) await m.addColumn(cards, cards.someNewColumn);
+          if (from < 2) {
+            // Bộ từ tự tạo (đồng bộ Firestore) + kết quả luyện tập.
+            await m.createTable(customDecks);
+            await m.createTable(customWords);
+            await m.createTable(customWordStats);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

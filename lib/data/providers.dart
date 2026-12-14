@@ -4,7 +4,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'content/content_importer.dart';
 import 'content/content_source.dart';
 import 'db/app_database.dart';
+import 'remote/firebase_config.dart';
+import 'remote/firestore_rest.dart';
+import 'remote/remote_sync.dart';
 import 'repositories/backup_repository.dart';
+import 'repositories/deck_repository.dart';
 import 'repositories/lesson_repository.dart';
 import 'repositories/pronunciation_repository.dart';
 import 'repositories/settings_repository.dart';
@@ -67,3 +71,37 @@ PronunciationRepository pronunciationRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 BackupRepository backupRepository(Ref ref) =>
     BackupRepository(ref.watch(appDatabaseProvider));
+
+@Riverpod(keepAlive: true)
+DeckRepository deckRepository(Ref ref) =>
+    DeckRepository(ref.watch(appDatabaseProvider));
+
+/// Client Firestore; null khi chưa cấu hình (app chạy offline thuần).
+@Riverpod(keepAlive: true)
+FirestoreRest? firestore(Ref ref) {
+  if (!FirebaseConfig.enabled) return null;
+  final fs = FirestoreRest(
+    projectId: FirebaseConfig.projectId,
+    apiKey: FirebaseConfig.apiKey,
+    emulatorHost: FirebaseConfig.emulatorHost,
+  );
+  ref.onDispose(fs.close);
+  return fs;
+}
+
+/// Đồng bộ Firestore → DB, chạy nền sau khi import assets xong.
+/// null = chưa cấu hình Firebase. Gọi `ref.refresh(remoteSyncProvider.future)`
+/// để đồng bộ lại (kéo để làm mới).
+@Riverpod(keepAlive: true)
+Future<SyncResult?> remoteSync(Ref ref) async {
+  final fs = ref.watch(firestoreProvider);
+  if (fs == null) return null;
+  // Nội dung trong assets phải vào DB trước, để phiên bản từ Firestore (nếu
+  // mới hơn) ghi đè lên chứ không bị assets ghi đè ngược lại.
+  await ref.watch(contentBootstrapProvider.future);
+  return RemoteSync(
+    ref.watch(appDatabaseProvider),
+    fs,
+    ref.watch(deckRepositoryProvider),
+  ).run();
+}

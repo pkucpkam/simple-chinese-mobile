@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Chỉ bản debug: cho phép HTTP thường để nói chuyện với Firestore
+         emulator chạy trên máy dev (FIRESTORE_EMULATOR_HOST). -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>

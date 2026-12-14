@@ -45,6 +45,9 @@ class _ContentGate extends ConsumerWidget {
     if (bootstrap.hasValue) {
       // Khởi tạo lịch nhắc học (hẹn lại nếu đang bật).
       ref.watch(reminderControllerProvider);
+      // Đồng bộ Firestore chạy nền, không chặn UI; lỗi mạng chỉ hiện ở màn
+      // Bộ từ của tôi, app vẫn dùng dữ liệu đã có.
+      ref.listen(remoteSyncProvider, (_, _) {});
       final onboarded = ref.watch(onboardingDoneProvider);
       return switch (onboarded) {
         AsyncData(value: true) => child,

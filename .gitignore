@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Cấu hình Firebase cục bộ (project id / api key)
+firebase.env.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

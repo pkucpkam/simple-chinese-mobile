@@ -24,4 +24,14 @@ abstract final class Routes {
   static String record({required String hanzi, required String pinyin}) =>
       Uri(path: recordPath, queryParameters: {'hanzi': hanzi, 'pinyin': pinyin})
           .toString();
+
+  static const decks = '/decks';
+  static const deckPattern = '/decks/:id';
+  static String deck(String id) => '/decks/$id';
+  static const practicePattern = '/decks/:id/practice/:mode';
+  static String practice(String deckId, String mode, {int? limit, bool weakOnly = false}) =>
+      Uri(path: '/decks/$deckId/practice/$mode', queryParameters: {
+        if (limit != null) 'limit': '$limit',
+        if (weakOnly) 'weak': '1',
+      }).toString();
 }

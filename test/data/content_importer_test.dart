@@ -22,6 +22,9 @@ class FakeSource implements ContentSource {
 
   @override
   Future<String?> read(String pack, ContentKind kind) async => packs[pack]?[kind];
+
+  @override
+  Future<int?> peekVersion(String pack, ContentKind kind) async => null;
 }
 
 /// Đọc file thật trong assets/content từ ổ đĩa.
@@ -38,6 +41,9 @@ class DiskSource implements ContentSource {
     final f = File('assets/content/$pack/${kind.fileName}');
     return f.existsSync() ? f.readAsString() : null;
   }
+
+  @override
+  Future<int?> peekVersion(String pack, ContentKind kind) async => null;
 }
 
 Map<String, dynamic> wordsFile(int version, List<Map<String, dynamic>> items) =>
