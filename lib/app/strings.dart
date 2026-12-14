@@ -333,4 +333,32 @@ abstract final class S {
   static const wrongWords = 'Từ cần ôn thêm';
   static const practiceWeak = 'Luyện lại từ sai';
   static const practiceNewRound = 'Luyện lượt mới';
+
+  // Tài khoản & sao lưu lên mây
+  static const cloudBackup = 'Tài khoản & sao lưu mây';
+  static const cloudHint =
+      'Đăng nhập Google để tự sao lưu tiến độ lên mây mỗi khi rời app, '
+      'và khôi phục lại khi đổi máy hoặc cài lại app.';
+  static const signInGoogle = 'Đăng nhập với Google';
+  static const signOut = 'Đăng xuất';
+  static const signOutConfirm =
+      'Đăng xuất sẽ dừng sao lưu tự động. Tiến độ trên máy và bản trên mây vẫn giữ nguyên.';
+  static const backupNow = 'Sao lưu ngay';
+  static const restoreFromCloud = 'Khôi phục từ mây';
+  static const neverBackedUp = 'Chưa sao lưu lên mây lần nào';
+  static const autoBackupOn = 'Tự động sao lưu khi rời app';
+  static String lastBackupAt(String when, int cards) => 'Sao lưu lần cuối: $when · $cards thẻ';
+  static String backedUp(int cards) => 'Đã sao lưu $cards thẻ lên mây';
+  static String autoBackupError(String e) => 'Lần sao lưu tự động gần nhất bị lỗi: $e';
+  static const noCloudBackup = 'Trên mây chưa có bản sao lưu nào';
+  static const cloudFoundTitle = 'Tìm thấy bản sao lưu trên mây';
+  static String cloudFoundBody(String when, int cards) =>
+      'Bản sao lưu lúc $when ($cards thẻ).\n\n'
+      'Khôi phục sẽ thay tiến độ đang có trên máy này. Nếu giữ dữ liệu máy này, '
+      'bản trên mây sẽ bị ghi đè ở lần sao lưu tới.';
+  static const keepLocal = 'Giữ dữ liệu máy này';
+  static const awaitingChoice =
+      'Đang tạm dừng sao lưu tự động: hãy chọn "Khôi phục từ mây" hoặc "Sao lưu ngay".';
+  static const restoreCloudConfirm =
+      'Tiến độ hiện tại trên máy sẽ được thay bằng bản trên mây. Tiếp tục?';
 }

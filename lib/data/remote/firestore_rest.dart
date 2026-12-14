@@ -18,11 +18,12 @@ class FirestoreDoc {
   final Map<String, dynamic> data;
 }
 
-/// Client Firestore tối giản, CHỈ ĐỌC, qua REST API v1.
+/// Client Firestore tối giản qua REST API v1.
 ///
 /// Dùng REST thay vì cloud_firestore để: không phải cấu hình native
 /// (google-services.json / GoogleService-Info.plist), build nhẹ hơn, và chạy
-/// được trên mọi nền tảng. App chỉ cần đọc; việc ghi làm ở trang admin.
+/// được trên mọi nền tảng. Nội dung chỉ đọc (ghi ở trang admin); riêng bản
+/// sao lưu tiến độ thì ghi kèm ID token của người dùng ([idToken]).
 class FirestoreRest {
   FirestoreRest({
     required this.projectId,
@@ -48,10 +49,15 @@ class FirestoreRest {
         : Uri.http(emulatorHost, p, q);
   }
 
-  Future<Map<String, dynamic>?> _get(Uri uri) async {
+  Map<String, String> _headers(String? idToken) => {
+        'Content-Type': 'application/json; charset=utf-8',
+        if (idToken != null) 'Authorization': 'Bearer $idToken',
+      };
+
+  Future<Map<String, dynamic>?> _get(Uri uri, {String? idToken}) async {
     final http.Response res;
     try {
-      res = await _client.get(uri).timeout(timeout);
+      res = await _client.get(uri, headers: _headers(idToken)).timeout(timeout);
     } catch (e) {
       throw FirestoreException('Không kết nối được Firestore: $e');
     }
@@ -64,10 +70,45 @@ class FirestoreRest {
     return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
   }
 
-  /// Đọc một document; null nếu không tồn tại.
-  Future<Map<String, dynamic>?> getDoc(String path) async {
-    final json = await _get(_uri(path));
+  /// Đọc một document; null nếu không tồn tại. [fields] giới hạn các trường
+  /// tải về (bỏ qua trường lớn khi chỉ cần thông tin tóm tắt).
+  Future<Map<String, dynamic>?> getDoc(
+    String path, {
+    String? idToken,
+    List<String>? fields,
+  }) async {
+    var uri = _uri(path);
+    if (fields != null) {
+      // Uri không hỗ trợ lặp tham số qua Map → ghép tay.
+      final mask = fields.map((f) => 'mask.fieldPaths=${Uri.encodeQueryComponent(f)}');
+      uri = uri.replace(query: [if (uri.query.isNotEmpty) uri.query, ...mask].join('&'));
+    }
+    final json = await _get(uri, idToken: idToken);
     return json == null ? null : decodeFields(json['fields']);
+  }
+
+  /// Ghi đè toàn bộ một document (tạo nếu chưa có).
+  Future<void> setDoc(
+    String path,
+    Map<String, Object?> data, {
+    String? idToken,
+  }) async {
+    final body = jsonEncode({
+      'fields': {for (final e in data.entries) e.key: encodeValue(e.value)},
+    });
+    final http.Response res;
+    try {
+      res = await _client
+          .patch(_uri(path), headers: _headers(idToken), body: utf8.encode(body))
+          .timeout(timeout);
+    } catch (e) {
+      throw FirestoreException('Không kết nối được Firestore: $e');
+    }
+    if (res.statusCode != 200) {
+      throw FirestoreException(
+        'Firestore trả lỗi ${res.statusCode}: ${_errorMessage(res.body)}',
+      );
+    }
   }
 
   /// Đọc toàn bộ document của một collection (tự lật trang).
@@ -100,6 +141,38 @@ class FirestoreRest {
     }
   }
 }
+
+/// Bọc giá trị để [encodeValue] ghi dạng `bytesValue` (base64).
+class FirestoreBytes {
+  const FirestoreBytes(this.bytes);
+  final List<int> bytes;
+}
+
+/// Bọc thời điểm để ghi dạng `timestampValue`.
+class FirestoreTimestamp {
+  const FirestoreTimestamp(this.time);
+  final DateTime time;
+}
+
+/// Mã hoá giá trị Dart sang kiểu Firestore REST (ngược với [decodeValue]).
+Map<String, Object?> encodeValue(Object? v) => switch (v) {
+      null => {'nullValue': null},
+      bool b => {'booleanValue': b},
+      int i => {'integerValue': '$i'},
+      double d => {'doubleValue': d},
+      String s => {'stringValue': s},
+      FirestoreBytes b => {'bytesValue': base64Encode(b.bytes)},
+      FirestoreTimestamp t => {'timestampValue': t.time.toUtc().toIso8601String()},
+      List l => {
+          'arrayValue': {'values': [for (final x in l) encodeValue(x)]},
+        },
+      Map m => {
+          'mapValue': {
+            'fields': {for (final e in m.entries) '${e.key}': encodeValue(e.value)},
+          },
+        },
+      _ => throw FirestoreException('Không ghi được kiểu ${v.runtimeType} lên Firestore'),
+    };
 
 /// Giải mã `fields` của Firestore REST sang Map JSON thường.
 Map<String, dynamic> decodeFields(Object? fields) => {

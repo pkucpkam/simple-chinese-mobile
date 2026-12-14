@@ -1,6 +1,7 @@
 rules_version = '2';
 
 // Ai cũng ĐỌC được nội dung (app đọc không cần đăng nhập).
+// Bản sao lưu tiến độ (users/{uid}) chỉ chính chủ đọc/ghi.
 // Chỉ tài khoản admin (đăng nhập Google trên trang admin) mới được GHI.
 // Admin xác định bằng UID (không ghi email vào repo public). Lấy UID ở
 // Firebase Console → Authentication → Users → cột "User UID" sau khi đăng
@@ -27,6 +28,12 @@ service cloud.firestore {
     match /decks/{deck} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // Bản sao lưu tiến độ của từng người (app ghi khi đăng nhập Google):
+    // chỉ chính chủ đọc/ghi được, tối đa ~1 MiB/document.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
     }
   }
 }

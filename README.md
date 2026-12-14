@@ -111,6 +111,7 @@ App (REST API, chỉ đọc, không cần đăng nhập)           ◀──đ�
 | `packs/{hsk1}` | `{ title, level, order, versions: { words, lessons, grammar } }` |
 | `packs/{hsk1}/files/{words\|lessons\|grammar}` | `{ contentVersion, level, items: [...] }`, giống hệt file trong `assets/content/` |
 | `decks/{deckId}` | `{ title, description, order, version, words: [{ id, hanzi, pinyin, meaningVi, hanViet, note }] }` |
+| `users/{uid}` | Bản sao lưu tiến độ: `{ savedAt, cards, size, format, data }`, `data` là JSON sao lưu nén gzip. Chỉ chính chủ đọc/ghi |
 
 App so `versions.<kind>` với bản đã import và chỉ tải file có phiên bản **lớn hơn**.
 Trang admin tự tăng phiên bản mỗi lần lưu. Mỗi document giới hạn 1MB (~vài nghìn từ).
@@ -135,8 +136,18 @@ Trang admin tự tăng phiên bản mỗi lần lưu. Mỗi document giới hạ
 5. Nạp nội dung HSK1 lên Firestore: tab **Nội dung HSK** → **+ Cấp độ** `hsk1` → với
    từng mục Từ vựng / Bài học / Ngữ pháp bấm **Nhập từ file** (chọn file trong
    `assets/content/hsk1/`) → **Lưu & tăng phiên bản**.
-6. Chạy app có đồng bộ: copy `firebase.env.example.json` thành `firebase.env.json`
-   (đã gitignore), điền project id + Web API key, rồi:
+6. Đăng nhập Google trong app (để sao lưu tiến độ lên mây): đăng ký app Android trong
+   Firebase và thêm SHA-1 của khoá ký APK, rồi lấy **Web client ID**:
+   ```bash
+   firebase apps:create android "Simple Chinese Android" --package-name com.simplechinese.simple_chinese
+   keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android
+   firebase apps:android:sha:create <android-app-id> <SHA1 bỏ dấu :>
+   firebase apps:sdkconfig ANDROID <android-app-id>   # oauth_client có client_type 3
+   ```
+   Đổi khoá ký (vd khoá release riêng) thì phải thêm SHA-1 của khoá mới, nếu không
+   nút đăng nhập Google sẽ báo lỗi cấu hình.
+7. Chạy app có đồng bộ: copy `firebase.env.example.json` thành `firebase.env.json`
+   (đã gitignore), điền project id, Web API key và `GOOGLE_WEB_CLIENT_ID`, rồi:
    ```bash
    flutter run --dart-define-from-file=firebase.env.json
    flutter build apk --release --dart-define-from-file=firebase.env.json
@@ -181,6 +192,21 @@ bộ từ trên trang admin: nhập từng dòng hoặc dán hàng loạt từ E
 - Đáp án nhiễu lấy từ cùng bộ trước, thiếu thì lấy từ bộ khác và HSK, nên bộ 2 từ vẫn đủ 4 lựa chọn.
   Hỏi bằng pinyin hoặc âm thanh thì không đưa từ đồng âm (他/她) vào lựa chọn.
 - Kết quả luyện tập nằm trong bảng `custom_word_stats` và có trong file sao lưu.
+
+## Sao lưu tiến độ lên mây
+
+Tab **Tôi** → **Tài khoản & sao lưu mây** → **Đăng nhập với Google** (không bắt buộc,
+không đăng nhập thì app vẫn chạy offline). Đăng nhập dùng Google ID token đổi sang
+phiên Firebase qua REST (`lib/data/remote/firebase_auth_rest.dart`), không cần
+firebase_core.
+
+- Mỗi khi app chuyển xuống nền, nếu tiến độ đã đổi (so dấu vân tay dữ liệu) thì tự đẩy
+  lên `users/{uid}`, tối đa 1 lần/phút. Có nút **Sao lưu ngay** / **Khôi phục từ mây**.
+- Chỉ giữ **một** bản mới nhất, không gộp giữa nhiều máy: máy nào sao lưu sau thì ghi đè.
+- Đăng nhập trên máy mới mà trên mây đã có bản sao lưu → app hỏi *Khôi phục* hay *Giữ dữ
+  liệu máy này*. Chưa chọn thì không tự sao lưu, để máy trống không ghi đè bản trên mây.
+- Phiên đăng nhập lưu trong file riêng của app (`account.json`), không nằm trong DB nên
+  không lọt vào file sao lưu.
 
 ## Font
 

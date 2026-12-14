@@ -578,7 +578,7 @@ final class FirestoreProvider
   }
 }
 
-String _$firestoreHash() => r'654197ecc3f0b358de41814b842f52a70c7553c3';
+String _$firestoreHash() => r'29965f46f00901b5ac9b2fb72c486244b5549b84';
 
 /// Đồng bộ Firestore → DB, chạy nền sau khi import assets xong.
 /// null = chưa cấu hình Firebase. Gọi `ref.refresh(remoteSyncProvider.future)`

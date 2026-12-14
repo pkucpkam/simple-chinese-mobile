@@ -1,6 +1,6 @@
-/// Cấu hình Firebase cho phần đồng bộ nội dung.
+/// Cấu hình Firebase cho phần đồng bộ nội dung và sao lưu tiến độ.
 ///
-/// App chỉ ĐỌC Firestore qua REST API (không cần firebase_core, không cần
+/// App gọi Firestore qua REST API (không cần firebase_core, không cần
 /// google-services.json). Truyền khi build/chạy:
 ///
 /// ```bash
@@ -23,5 +23,14 @@ abstract final class FirebaseConfig {
   /// "10.0.2.2:8080" (máy ảo Android gọi về máy dev). Để trống = Firestore thật.
   static const emulatorHost = String.fromEnvironment('FIRESTORE_EMULATOR_HOST');
 
+  /// OAuth client ID loại "Web" của project (Firebase tự tạo khi bật đăng
+  /// nhập Google). Cần để app Android lấy Google ID token rồi đổi sang phiên
+  /// Firebase. Để trống → ẩn tính năng sao lưu lên mây.
+  static const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+
   static bool get enabled => projectId.isNotEmpty;
+
+  /// Đủ cấu hình để đăng nhập và sao lưu tiến độ lên mây.
+  static bool get cloudBackupEnabled =>
+      enabled && apiKey.isNotEmpty && googleWebClientId.isNotEmpty;
 }

@@ -11,6 +11,7 @@ import 'router.dart';
 import 'strings.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_mode_controller.dart';
+import '../features/account/account_controller.dart';
 
 class SimpleChineseApp extends ConsumerWidget {
   const SimpleChineseApp({super.key});
@@ -50,7 +51,7 @@ class _ContentGate extends ConsumerWidget {
       ref.listen(remoteSyncProvider, (_, _) {});
       final onboarded = ref.watch(onboardingDoneProvider);
       return switch (onboarded) {
-        AsyncData(value: true) => child,
+        AsyncData(value: true) => _AutoBackup(child: child),
         // Navigator riêng: onboarding nằm phía trên router nên cần Navigator
         // để mở hộp thoại (chọn giờ).
         AsyncData(value: false) => Navigator(
@@ -68,6 +69,42 @@ class _ContentGate extends ConsumerWidget {
             )
           : const _Splash(),
     );
+  }
+}
+
+/// Sao lưu tiến độ lên mây mỗi khi app chuyển xuống nền (nếu đã đăng nhập
+/// và tiến độ có thay đổi). Không làm gì khi bản build chưa cấu hình.
+class _AutoBackup extends ConsumerStatefulWidget {
+  const _AutoBackup({required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<_AutoBackup> createState() => _AutoBackupState();
+}
+
+class _AutoBackupState extends ConsumerState<_AutoBackup> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onHide: () => ref.read(accountProvider.notifier).autoBackup(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Giữ provider sống để trạng thái đăng nhập được nạp sẵn.
+    ref.watch(accountProvider);
+    return widget.child;
   }
 }
 
