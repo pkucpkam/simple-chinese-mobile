@@ -3,14 +3,41 @@
     "rules": "firestore.rules"
   },
   "hosting": {
-    "public": "admin",
-    "ignore": ["firebase.json", "**/.*"]
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ],
+    "predeploy": [
+      "dart run tool/build_web.dart"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
   },
   "emulators": {
-    "firestore": { "host": "0.0.0.0", "port": 8080 },
-    "auth": { "port": 9099 },
-    "hosting": { "port": 5000 },
-    "ui": { "enabled": true, "port": 4000 },
+    "firestore": {
+      "host": "0.0.0.0",
+      "port": 8080
+    },
+    "auth": {
+      "port": 9099
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
     "singleProjectMode": true
   }
 }

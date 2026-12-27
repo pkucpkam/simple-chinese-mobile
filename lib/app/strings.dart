@@ -50,6 +50,9 @@ abstract final class S {
   static const listenAndRecall = 'Nghe và nhớ lại từ';
   static const swipeForgot = 'QUÊN';
   static const swipeRemembered = 'NHỚ';
+  static const flashcardShortcuts = 'Phím tắt: Space lật thẻ · 1–4 chấm điểm · R nghe lại';
+  static const practiceFlashcardShortcuts = 'Phím tắt: Space lật thẻ · 1 chưa nhớ · 2 đã nhớ';
+  static const choiceShortcuts = 'Phím tắt: 1–4 chọn đáp án · R nghe lại · Enter tiếp tục';
   static const swipeHint = 'Vuốt trái = quên · Vuốt phải = nhớ';
   static const ratingAgain = 'Lại';
   static const ratingHard = 'Khó';
@@ -335,30 +338,23 @@ abstract final class S {
   static const practiceNewRound = 'Luyện lượt mới';
 
   // Tài khoản & sao lưu lên mây
-  static const cloudBackup = 'Tài khoản & sao lưu mây';
+  static const cloudBackup = 'Tài khoản & đồng bộ';
   static const cloudHint =
-      'Đăng nhập Google để tự sao lưu tiến độ lên mây mỗi khi rời app, '
-      'và khôi phục lại khi đổi máy hoặc cài lại app.';
+      'Đăng nhập Google để học chung một tiến độ trên điện thoại và web, '
+      'và không mất dữ liệu khi đổi máy hoặc cài lại app.';
+  static const haveProgress = 'Đã học trên máy khác? Đăng nhập Google';
   static const signInGoogle = 'Đăng nhập với Google';
   static const signOut = 'Đăng xuất';
   static const signOutConfirm =
-      'Đăng xuất sẽ dừng sao lưu tự động. Tiến độ trên máy và bản trên mây vẫn giữ nguyên.';
-  static const backupNow = 'Sao lưu ngay';
+      'Đăng xuất sẽ dừng đồng bộ tự động. Tiến độ trên máy và bản trên mây vẫn giữ nguyên.';
+  static const syncProgressNow = 'Đồng bộ ngay';
   static const restoreFromCloud = 'Khôi phục từ mây';
-  static const neverBackedUp = 'Chưa sao lưu lên mây lần nào';
-  static const autoBackupOn = 'Tự động sao lưu khi rời app';
-  static String lastBackupAt(String when, int cards) => 'Sao lưu lần cuối: $when · $cards thẻ';
-  static String backedUp(int cards) => 'Đã sao lưu $cards thẻ lên mây';
-  static String autoBackupError(String e) => 'Lần sao lưu tự động gần nhất bị lỗi: $e';
+  static const neverBackedUp = 'Chưa đồng bộ lần nào';
+  static const autoSyncOn = 'Tự động đồng bộ khi mở và rời app';
+  static String lastBackupAt(String when, int cards) => 'Đồng bộ lần cuối: $when · $cards thẻ';
+  static String synced(int cards) => 'Đã đồng bộ $cards thẻ';
+  static String autoSyncError(String e) => 'Lần đồng bộ tự động gần nhất bị lỗi: $e';
   static const noCloudBackup = 'Trên mây chưa có bản sao lưu nào';
-  static const cloudFoundTitle = 'Tìm thấy bản sao lưu trên mây';
-  static String cloudFoundBody(String when, int cards) =>
-      'Bản sao lưu lúc $when ($cards thẻ).\n\n'
-      'Khôi phục sẽ thay tiến độ đang có trên máy này. Nếu giữ dữ liệu máy này, '
-      'bản trên mây sẽ bị ghi đè ở lần sao lưu tới.';
-  static const keepLocal = 'Giữ dữ liệu máy này';
-  static const awaitingChoice =
-      'Đang tạm dừng sao lưu tự động: hãy chọn "Khôi phục từ mây" hoặc "Sao lưu ngay".';
   static const restoreCloudConfirm =
       'Tiến độ hiện tại trên máy sẽ được thay bằng bản trên mây. Tiếp tục?';
 }

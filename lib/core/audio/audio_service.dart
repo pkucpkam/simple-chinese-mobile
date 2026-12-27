@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'speech_engine.dart';
 
 part 'audio_service.g.dart';
 
@@ -11,6 +12,7 @@ part 'audio_service.g.dart';
 class AudioService {
   AudioService();
 
+  final SpeechEngine _speech = SpeechEngine.platform();
   final AudioPlayer _player = AudioPlayer();
   Set<String>? _assets;
 
@@ -21,17 +23,6 @@ class AudioService {
         .listAssets()
         .toSet();
     return _assets!.contains(path);
-  }
-
-  final FlutterTts _tts = FlutterTts();
-  bool _ttsReady = false;
-
-  Future<void> _initTts() async {
-    if (_ttsReady) return;
-    await _tts.setLanguage('zh-CN');
-    await _tts.setSpeechRate(0.4); // Chậm hơn mặc định cho người mới học.
-    // Không chờ đọc xong, để nút bấm phản hồi ngay và bấm lại thì ngắt câu cũ.
-    await _tts.awaitSpeakCompletion(false);
   }
 
   /// Phát [assetPath] nếu có, ngược lại đọc [text] bằng TTS.
@@ -50,13 +41,7 @@ class AudioService {
       }
     }
     try {
-      await _initTts();
-      // Android trả về false/0 khi không có engine hoặc thiếu gói giọng zh-CN.
-      final available = await _tts.isLanguageAvailable('zh-CN');
-      if (available != true) return false;
-      _ttsReady = true;
-      final result = await _tts.speak(text);
-      return result == 1;
+      return await _speech.speak(text);
     } catch (e) {
       debugPrint('TTS lỗi: $e');
       return false;
@@ -65,12 +50,12 @@ class AudioService {
 
   Future<void> stop() async {
     await _player.stop();
-    if (_ttsReady) await _tts.stop();
+    await _speech.stop();
   }
 
   Future<void> dispose() async {
     await _player.dispose();
-    await _tts.stop();
+    await _speech.stop();
   }
 }
 

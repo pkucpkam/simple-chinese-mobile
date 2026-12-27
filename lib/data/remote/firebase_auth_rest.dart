@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
@@ -139,30 +138,4 @@ class FirebaseAuthRest {
   }
 
   void close() => _client.close();
-}
-
-/// Lưu phiên + trạng thái sao lưu vào một file JSON trong thư mục riêng của
-/// app. KHÔNG lưu trong DB để file sao lưu tiến độ không chứa token.
-class AuthStore {
-  AuthStore(this._file);
-
-  final File _file;
-
-  Future<Map<String, dynamic>> read() async {
-    try {
-      if (!await _file.exists()) return {};
-      return jsonDecode(await _file.readAsString()) as Map<String, dynamic>;
-    } catch (_) {
-      return {};
-    }
-  }
-
-  Future<void> write(Map<String, Object?> data) async {
-    await _file.parent.create(recursive: true);
-    await _file.writeAsString(jsonEncode(data), flush: true);
-  }
-
-  Future<void> clear() async {
-    if (await _file.exists()) await _file.delete();
-  }
 }

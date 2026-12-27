@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/strings.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/tone_colors.dart';
+import '../../core/notifications/notification_service.dart';
 import '../../core/widgets/hanzi_text.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../account/account_controller.dart';
 import '../profile/profile_providers.dart';
 import '../review/review_providers.dart';
 
@@ -26,7 +28,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   TimeOfDay _time = SettingsRepository.defaultReminder;
   bool _saving = false;
 
-  static const _pages = 3;
+  // Web không có trang nhắc học vì trình duyệt không hẹn được thông báo.
+  static const _pages = NotificationService.supported ? 3 : 2;
 
   @override
   void dispose() {
@@ -35,6 +38,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _next() => _page.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+
+  /// Đã học trên máy khác: kéo tiến độ về. Bản kéo về có sẵn cài đặt "đã qua
+  /// giới thiệu" nên màn này tự đóng.
+  Future<void> _signIn() async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final info = await ref.read(accountProvider.notifier).signIn();
+      messenger.showSnackBar(SnackBar(content: Text(S.synced(info.cards))));
+    } on SignInCanceled {
+      // Người dùng tự huỷ: không báo gì.
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    }
+  }
 
   Future<void> _finish({required bool withReminder}) async {
     setState(() => _saving = true);
@@ -55,7 +72,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             child: PageView(
               controller: _page,
               onPageChanged: (i) => setState(() => _index = i),
-              children: [_welcome(theme), _goalPage(theme), _reminderPage(theme)],
+              children: [
+                _welcome(theme),
+                _goalPage(theme),
+                if (NotificationService.supported) _reminderPage(theme),
+              ],
             ),
           ),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -88,7 +109,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: FilledButton(
-                        onPressed: _saving ? null : () => _finish(withReminder: _remind),
+                        onPressed: _saving ? null : () => _finish(withReminder: NotificationService.supported && _remind),
                         child: const Text(S.getStarted),
                       ),
                     ),
@@ -99,11 +120,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
+  /// Nội dung căn giữa, cuộn được khi cửa sổ thấp.
+  Widget _centered(List<Widget> children) => LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          padding: const EdgeInsets.all(32),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight - 64),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: children),
+          ),
+        ),
+      );
+
   Widget _welcome(ThemeData theme) {
     final tones = context.toneColors;
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+    return _centered([
         HanziText('汉语', size: 96, color: theme.colorScheme.primary)
             .animate()
             .fadeIn(duration: 500.ms)
@@ -121,14 +151,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ?.copyWith(fontWeight: FontWeight.w800)),
         const SizedBox(height: 12),
         Text(S.welcomeBody, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-      ]),
-    );
+        if (ref.watch(accountProvider).value case AccountState(enabled: true, :final busy)) ...[
+          const SizedBox(height: 16),
+          TextButton.icon(
+            onPressed: busy ? null : _signIn,
+            icon: const Icon(Icons.login_rounded),
+            label: const Text(S.haveProgress),
+          ),
+        ],
+      ]);
   }
 
   Widget _goalPage(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+    return _centered([
         const Icon(Icons.flag_rounded, size: 56, color: AppColors.secondary),
         const SizedBox(height: 16),
         Text(S.goalTitle, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
@@ -160,14 +195,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
             ),
           ),
-      ]),
-    );
+      ]);
   }
 
   Widget _reminderPage(ThemeData theme) {
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+    return _centered([
         Icon(Icons.notifications_active_rounded, size: 56, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(S.reminderTitleOnboarding, style: theme.textTheme.headlineSmall
@@ -194,7 +226,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
           ]),
         ),
-      ]),
-    );
+      ]);
   }
 }

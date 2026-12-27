@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/strings.dart';
 import '../../app/theme/theme_mode_controller.dart';
 import '../../app/theme/tone_colors.dart';
+import '../../core/notifications/notification_service.dart';
 import '../../core/utils/clock.dart';
 import '../../core/utils/dates.dart';
 import '../../core/widgets/async_value_view.dart';
@@ -16,6 +17,7 @@ import '../../data/repositories/backup_repository.dart';
 import '../../features/dictionary/word_providers.dart';
 import '../account/account_controller.dart';
 import '../account/account_section.dart';
+import '../account/reload_settings.dart';
 import '../review/review_providers.dart';
 import 'profile_providers.dart';
 import 'widgets/stats_widgets.dart';
@@ -56,8 +58,10 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           const _Section(title: S.studySettings, child: _DailyLimitSlider()),
           const SizedBox(height: 16),
-          const _Section(title: S.reminder, child: _ReminderSetting()),
-          const SizedBox(height: 16),
+          if (NotificationService.supported) ...const [
+            _Section(title: S.reminder, child: _ReminderSetting()),
+            SizedBox(height: 16),
+          ],
           _Section(
             title: S.appearance,
             child: SegmentedButton<ThemeMode>(
@@ -74,9 +78,9 @@ class ProfileScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           if (ref.watch(accountProvider).value?.enabled ?? false) ...[
-            _Section(
+            const _Section(
               title: S.cloudBackup,
-              child: AccountSection(onRestored: () => reloadAfterRestore(ref)),
+              child: AccountSection(),
             ),
             const SizedBox(height: 16),
           ],
@@ -151,14 +155,6 @@ class _ReminderSetting extends ConsumerWidget {
   }
 }
 
-/// Cài đặt có thể đã đổi theo bản khôi phục → đọc lại.
-void reloadAfterRestore(WidgetRef ref) {
-  ref
-    ..invalidate(themeModeControllerProvider)
-    ..invalidate(dailyNewLimitProvider)
-    ..invalidate(reminderControllerProvider);
-}
-
 class _BackupSetting extends ConsumerWidget {
   const _BackupSetting();
 
@@ -193,7 +189,7 @@ class _BackupSetting extends ConsumerWidget {
     try {
       final raw = utf8.decode(await files.first.readAsBytes());
       final n = await ref.read(backupRepositoryProvider).import(raw);
-      reloadAfterRestore(ref);
+      reloadSettings(ref.invalidate);
       messenger.showSnackBar(SnackBar(content: Text(S.imported(n))));
     } on BackupFormatException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(e.message)));

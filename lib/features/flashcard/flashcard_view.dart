@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/strings.dart';
@@ -8,6 +10,7 @@ import '../../core/utils/clock.dart';
 import '../../core/utils/dates.dart';
 import '../../core/utils/haptics.dart';
 import '../../core/widgets/hanzi_text.dart';
+import '../../core/widgets/key_bindings.dart';
 import '../../core/widgets/pinyin_text.dart';
 import '../../data/models/srs_card.dart';
 import '../../data/providers.dart';
@@ -68,48 +71,58 @@ class _FlashcardViewState extends ConsumerState<FlashcardView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-            child: SwipeCard(
-              leftLabel: S.swipeForgot,
-              rightLabel: S.swipeRemembered,
-              leftColor: theme.colorScheme.error,
-              rightColor: const Color(0xFF1F9D55),
-              onSwiped: (d) =>
-                  _rate(d == SwipeDirection.right ? Rating.good : Rating.again),
-              child: FlipCard(
-                flipped: _flipped,
-                onTap: _flip,
-                front: _Face(child: _front(theme)),
-                back: _Face(child: _back(theme)),
+    return KeyBindings(
+      bindings: {
+        LogicalKeyboardKey.space: _flip,
+        LogicalKeyboardKey.enter: _flip,
+        LogicalKeyboardKey.keyR: _play,
+        // Chỉ chấm được khi đã xem đáp án, giống 4 nút trên màn hình.
+        if (_flipped)
+          for (final (i, rating) in Rating.values.indexed) answerKeys[i]: () => _rate(rating),
+      },
+      child: Column(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+              child: SwipeCard(
+                leftLabel: S.swipeForgot,
+                rightLabel: S.swipeRemembered,
+                leftColor: theme.colorScheme.error,
+                rightColor: const Color(0xFF1F9D55),
+                onSwiped: (d) =>
+                    _rate(d == SwipeDirection.right ? Rating.good : Rating.again),
+                child: FlipCard(
+                  flipped: _flipped,
+                  onTap: _flip,
+                  front: _Face(child: _front(theme)),
+                  back: _Face(child: _back(theme)),
+                ),
               ),
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-          child: Text(
-            S.swipeHint,
-            style: theme.textTheme.bodySmall
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text(
+              kIsWeb ? S.flashcardShortcuts : S.swipeHint,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            child: _flipped
-                ? _RatingButtons(intervals: _intervals, onRate: _rate)
-                : SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(onPressed: _flip, child: const Text(S.flip)),
-                  ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child: _flipped
+                  ? _RatingButtons(intervals: _intervals, onRate: _rate)
+                  : SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(onPressed: _flip, child: const Text(S.flip)),
+                    ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

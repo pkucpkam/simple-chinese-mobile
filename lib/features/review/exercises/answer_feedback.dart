@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../app/strings.dart';
 import '../../../core/widgets/hanzi_text.dart';
+import '../../../core/widgets/key_bindings.dart';
 import '../../../core/widgets/pinyin_text.dart';
 import '../../../data/models/word.dart';
 import '../../../data/srs/srs_scheduler.dart';
@@ -39,7 +41,7 @@ class AnswerFeedback extends StatelessWidget {
           _ => S.correct,
         };
 
-    return Container(
+    final panel = Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
       decoration: BoxDecoration(
@@ -83,5 +85,13 @@ class AnswerFeedback extends StatelessWidget {
         ),
       ),
     ).animate().slideY(begin: 1, duration: 220.ms, curve: Curves.easeOut);
+    return KeyBindings(
+      bindings: {
+        LogicalKeyboardKey.enter: onContinue,
+        LogicalKeyboardKey.numpadEnter: onContinue,
+        LogicalKeyboardKey.space: onContinue,
+      },
+      child: panel,
+    );
   }
 }

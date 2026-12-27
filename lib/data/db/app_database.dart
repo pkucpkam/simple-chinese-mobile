@@ -25,7 +25,16 @@ part 'app_database.g.dart';
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-      : super(executor ?? driftDatabase(name: 'simple_chinese'));
+      : super(executor ??
+            driftDatabase(
+              name: 'simple_chinese',
+              // Hai file trong thư mục web/, phải khớp phiên bản với gói
+              // sqlite3 và drift trong pubspec.lock (xem README).
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.js'),
+              ),
+            ));
 
   /// Tăng số này mỗi khi đổi schema, rồi thêm bước tương ứng trong
   /// [MigrationStrategy.onUpgrade]. Có thể dùng `dart run drift_dev

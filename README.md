@@ -16,6 +16,34 @@ flutter test
 
 Code sinh tự động (`*.g.dart`, `*.freezed.dart`) được commit sẵn để clone về là chạy được.
 
+## Bản web
+
+Cùng code Flutter với app, chạy ở `https://<project-id>.web.app` (trang quản lý ở `/admin/`).
+
+```bash
+flutter run -d chrome --dart-define-from-file=firebase.env.json   # chạy thử
+dart run tool/build_web.dart                                      # build vào build/web
+firebase deploy --only hosting                                    # tự build rồi đưa lên
+```
+
+- DB vẫn là SQLite (drift), lưu trong trình duyệt. `web/sqlite3.wasm` và
+  `web/drift_worker.js` phải **khớp phiên bản** gói `sqlite3` / `drift` trong `pubspec.lock`;
+  nâng cấp gói thì tải lại từ trang Releases của `simolus3/sqlite3.dart` và `simolus3/drift`.
+- Phần khác nhau giữa điện thoại và web nằm ở các cặp file `*_io.dart` / `*_web.dart`:
+  đăng nhập Google, nơi lưu phiên, giọng đọc, file ghi âm.
+- Web không có nhắc học (trình duyệt không hẹn được thông báo khi đã đóng trang).
+- Màn rộng: menu nằm bên trái, bài tập có phím tắt (1–4, Space, Enter, R).
+
+## Đồng bộ giữa điện thoại và web
+
+Đăng nhập cùng tài khoản Google trên cả hai. App tự đồng bộ khi mở và khi rời app; web đẩy
+thêm mỗi phút trong lúc học vì đóng tab có thể cắt ngang lần đẩy cuối.
+
+Trên mây chỉ có một bản. Máy nào thấy bản đó mới hơn lần đồng bộ trước của mình thì **gộp**
+về rồi mới đẩy lên (`lib/data/repositories/progress_merge.dart`): thẻ giữ bản ôn gần nhất,
+lịch sử ôn lấy hợp, bài học lấy điểm cao nhất, thống kê ngày lấy số lớn hơn.
+Bản app cũ (1.2.0 trở về trước) chưa biết gộp và sẽ ghi đè → cần cập nhật app trên điện thoại.
+
 ## Kiến trúc
 
 ```
@@ -111,7 +139,7 @@ App (REST API, chỉ đọc, không cần đăng nhập)           ◀──đ�
 | `packs/{hsk1}` | `{ title, level, order, versions: { words, lessons, grammar } }` |
 | `packs/{hsk1}/files/{words\|lessons\|grammar}` | `{ contentVersion, level, items: [...] }`, giống hệt file trong `assets/content/` |
 | `decks/{deckId}` | `{ title, description, order, version, words: [{ id, hanzi, pinyin, meaningVi, hanViet, note }] }` |
-| `users/{uid}` | Bản sao lưu tiến độ: `{ savedAt, cards, size, format, data }`, `data` là JSON sao lưu nén gzip. Chỉ chính chủ đọc/ghi |
+| `users/{uid}` | Tiến độ học để đồng bộ: `{ savedAt, cards, size, format, data }`, `data` là JSON sao lưu nén gzip. Chỉ chính chủ đọc/ghi |
 
 App so `versions.<kind>` với bản đã import và chỉ tải file có phiên bản **lớn hơn**.
 Trang admin tự tăng phiên bản mỗi lần lưu. Mỗi document giới hạn 1MB (~vài nghìn từ).
@@ -129,10 +157,10 @@ Trang admin tự tăng phiên bản mỗi lần lưu. Mỗi document giới hạ
    firebase use --add            # chọn project vừa tạo
    firebase deploy --only firestore:rules,hosting
    ```
-   Trang admin khi đó ở `https://<project-id>.web.app`.
+   Trang admin khi đó ở `https://<project-id>.web.app/admin/`.
 4. Điền `admin/config.js` (Project settings → Your apps → Web app → Config).
-   Muốn mở trang admin trên máy: `firebase serve --only hosting` rồi vào
-   `http://localhost:5000` (đăng nhập Google cần chạy qua http, không mở file trực tiếp được).
+   Muốn mở trang admin trên máy: `firebase serve --only hosting` (sau khi build web) rồi vào
+   `http://localhost:5000/admin/` (đăng nhập Google cần chạy qua http, không mở file trực tiếp được).
 5. Nạp nội dung HSK1 lên Firestore: tab **Nội dung HSK** → **+ Cấp độ** `hsk1` → với
    từng mục Từ vựng / Bài học / Ngữ pháp bấm **Nhập từ file** (chọn file trong
    `assets/content/hsk1/`) → **Lưu & tăng phiên bản**.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +7,7 @@ import '../../../app/strings.dart';
 import '../../../core/audio/play_audio.dart';
 import '../../../core/utils/haptics.dart';
 import '../../../core/widgets/hanzi_text.dart';
+import '../../../core/widgets/key_bindings.dart';
 import '../../../core/widgets/pinyin_text.dart';
 import '../../../data/srs/srs_scheduler.dart';
 import '../session/session_task.dart';
@@ -64,45 +66,53 @@ class _ToneChoiceExerciseState extends ConsumerState<ToneChoiceExercise> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final word = widget.task.item.word;
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-            children: [
-              Text(S.chooseToneOf, style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-              const SizedBox(height: 24),
-              Center(child: HanziText(word.hanzi, size: 72)),
-              Center(
-                child: IconButton(
-                  onPressed: _play,
-                  icon: const Icon(Icons.volume_up_rounded),
-                  tooltip: S.replay,
+    return KeyBindings(
+      bindings: {
+        for (final (i, opt) in widget.task.options.take(answerKeys.length).indexed)
+          answerKeys[i]: () => _pick(opt),
+        LogicalKeyboardKey.keyR: _play,
+      },
+      child: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              children: [
+                Text(S.chooseToneOf, style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: 24),
+                Center(child: HanziText(word.hanzi, size: 72)),
+                Center(
+                  child: IconButton(
+                    onPressed: _play,
+                    icon: const Icon(Icons.volume_up_rounded),
+                    tooltip: S.replay,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              for (final (i, opt) in widget.task.options.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _Option(
-                    label: opt,
-                    state: _picked == null
-                        ? _S.idle
-                        : opt == _answer
-                            ? _S.correct
-                            : opt == _picked
-                                ? _S.wrong
-                                : _S.dimmed,
-                    onTap: () => _pick(opt),
-                  ).animate().fadeIn(delay: (60 * i).ms),
-                ),
-            ],
+                const SizedBox(height: 16),
+                for (final (i, opt) in widget.task.options.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: _Option(
+                      label: opt,
+                      state: _picked == null
+                          ? _S.idle
+                          : opt == _answer
+                              ? _S.correct
+                              : opt == _picked
+                                  ? _S.wrong
+                                  : _S.dimmed,
+                      onTap: () => _pick(opt),
+                    ).animate().fadeIn(delay: (60 * i).ms),
+                  ),
+                const ShortcutHint(S.choiceShortcuts),
+              ],
+            ),
           ),
-        ),
-        if (_rating != null)
-          AnswerFeedback(rating: _rating!, word: word, onContinue: widget.onContinue),
-      ],
+          if (_rating != null)
+            AnswerFeedback(rating: _rating!, word: word, onContinue: widget.onContinue),
+        ],
+      ),
     );
   }
 }

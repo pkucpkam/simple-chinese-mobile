@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../core/utils/clock.dart';
 import '../db/app_database.dart';
+import 'progress_merge.dart';
 
 /// Lỗi khi file backup không hợp lệ (để UI báo cho người dùng).
 class BackupFormatException implements Exception {
@@ -31,7 +32,8 @@ class BackupRepository {
   static const appId = 'simple_chinese';
   static const format = 1;
 
-  Future<Map<String, dynamic>> export() async {
+  /// Đọc trong 1 transaction để các bảng khớp nhau dù đang có lượt ôn ghi vào.
+  Future<Map<String, dynamic>> export() => _db.transaction(() async {
     return {
       'app': appId,
       'format': format,
@@ -50,13 +52,27 @@ class BackupRepository {
         ],
       },
     };
-  }
+  });
 
   Future<String> exportString() async => const JsonEncoder.withIndent(' ').convert(await export());
 
   /// Thay toàn bộ tiến độ bằng dữ liệu trong backup (trong 1 transaction:
   /// lỗi giữa chừng thì không mất dữ liệu cũ). Trả về số thẻ đã khôi phục.
-  Future<int> import(String raw) async {
+  Future<int> import(String raw) async => _replaceTables(_parseTables(raw));
+
+  /// Gộp backup vào tiến độ hiện tại (xem [mergeProgress]) và trả về các bảng
+  /// sau khi gộp. Chạy trong 1 transaction để không mất lượt ôn nào được ghi
+  /// xen giữa lúc đọc và lúc ghi lại.
+  Future<ProgressTables> merge(String raw) {
+    final cloud = _parseTables(raw);
+    return _db.transaction(() async {
+      final local = (await export())['tables'] as ProgressTables;
+      await _replaceTables(mergeProgress(local: local, cloud: cloud));
+      return (await export())['tables'] as ProgressTables;
+    });
+  }
+
+  static ProgressTables _parseTables(String raw) {
     final Map<String, dynamic> json;
     try {
       json = jsonDecode(raw) as Map<String, dynamic>;
@@ -69,7 +85,10 @@ class BackupRepository {
     if ((json['format'] as int? ?? 0) > format) {
       throw const BackupFormatException('Backup từ phiên bản app mới hơn, hãy cập nhật app');
     }
-    final tables = json['tables'] as Map<String, dynamic>? ?? const {};
+    return json['tables'] as ProgressTables? ?? const {};
+  }
+
+  Future<int> _replaceTables(ProgressTables tables) async {
     List<Map<String, dynamic>> rows(String name) =>
         (tables[name] as List? ?? const []).cast<Map<String, dynamic>>();
 

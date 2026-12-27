@@ -1,8 +1,12 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/widgets/async_value_view.dart';
+import '../core/widgets/centered_page.dart';
 import '../core/widgets/hanzi_text.dart';
 import '../data/providers.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -51,11 +55,13 @@ class _ContentGate extends ConsumerWidget {
       ref.listen(remoteSyncProvider, (_, _) {});
       final onboarded = ref.watch(onboardingDoneProvider);
       return switch (onboarded) {
-        AsyncData(value: true) => _AutoBackup(child: child),
+        AsyncData(value: true) => _AutoSync(child: child),
         // Navigator riêng: onboarding nằm phía trên router nên cần Navigator
         // để mở hộp thoại (chọn giờ).
         AsyncData(value: false) => Navigator(
-            onGenerateRoute: (_) => MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+            onGenerateRoute: (_) => MaterialPageRoute(
+              builder: (_) => const CenteredPage(maxWidth: 560, child: OnboardingScreen()),
+            ),
           ),
         _ => const Material(child: _Splash()),
       };
@@ -72,30 +78,42 @@ class _ContentGate extends ConsumerWidget {
   }
 }
 
-/// Sao lưu tiến độ lên mây mỗi khi app chuyển xuống nền (nếu đã đăng nhập
-/// và tiến độ có thay đổi). Không làm gì khi bản build chưa cấu hình.
-class _AutoBackup extends ConsumerStatefulWidget {
-  const _AutoBackup({required this.child});
+/// Đồng bộ tiến độ qua mây khi mở/quay lại app và khi rời app (nếu đã đăng
+/// nhập). Không làm gì khi bản build chưa cấu hình.
+class _AutoSync extends ConsumerStatefulWidget {
+  const _AutoSync({required this.child});
 
   final Widget child;
 
   @override
-  ConsumerState<_AutoBackup> createState() => _AutoBackupState();
+  ConsumerState<_AutoSync> createState() => _AutoSyncState();
 }
 
-class _AutoBackupState extends ConsumerState<_AutoBackup> {
+class _AutoSyncState extends ConsumerState<_AutoSync> {
+  /// Đóng tab trình duyệt có thể cắt ngang lần đồng bộ lúc rời trang, nên web
+  /// đẩy dần trong lúc học. Điện thoại vẫn kịp đẩy khi app xuống nền.
+  static const _webInterval = Duration(minutes: 1);
+
   late final AppLifecycleListener _lifecycle;
+  Timer? _webTimer;
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onHide: () => ref.read(accountProvider.notifier).autoBackup(),
-    );
+    _lifecycle = AppLifecycleListener(onShow: _pullAndPush, onHide: _pushChanges);
+    if (kIsWeb) _webTimer = Timer.periodic(_webInterval, (_) => _pushChanges());
+    ref.read(accountProvider.future).then((_) {
+      if (mounted) _pullAndPush();
+    });
   }
+
+  void _pullAndPush() => ref.read(accountProvider.notifier).autoSync();
+
+  void _pushChanges() => ref.read(accountProvider.notifier).autoSync(onlyIfChanged: true);
 
   @override
   void dispose() {
+    _webTimer?.cancel();
     _lifecycle.dispose();
     super.dispose();
   }

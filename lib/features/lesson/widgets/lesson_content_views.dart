@@ -238,13 +238,13 @@ class _DialogueStepState extends ConsumerState<DialogueStep> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
           children: [
             for (final (i, line) in widget.lines.indexed)
-              Builder(builder: (context) {
+              LayoutBuilder(builder: (context, box) {
                 final mine = line.speaker != first; // người thứ 2 bên phải
                 final bubble = mine ? scheme.primary.withValues(alpha: 0.12) : theme.cardTheme.color;
                 return Align(
                   alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
+                    constraints: BoxConstraints(maxWidth: box.maxWidth * 0.85),
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Material(

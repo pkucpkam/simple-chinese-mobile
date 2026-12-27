@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -13,6 +14,10 @@ part 'notification_service.g.dart';
 class NotificationService {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
+
+  /// Trình duyệt không hẹn được thông báo khi đã đóng trang → web không có
+  /// tính năng nhắc học (điện thoại lo phần này).
+  static const supported = !kIsWeb;
 
   static const _dailyId = 1;
   static const _channel = AndroidNotificationDetails(
@@ -49,6 +54,7 @@ class NotificationService {
 
   /// Xin quyền hiện thông báo (Android 13+ / iOS). Trả về true nếu được cấp.
   Future<bool> requestPermission() async {
+    if (!supported) return false;
     await _init();
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
@@ -63,6 +69,7 @@ class NotificationService {
 
   /// Hẹn thông báo lặp lại mỗi ngày vào [time] (thay lịch cũ nếu có).
   Future<void> scheduleDaily(TimeOfDay time) async {
+    if (!supported) return;
     await _init();
     await _plugin.cancel(id: _dailyId);
     await _plugin.zonedSchedule(
@@ -81,6 +88,7 @@ class NotificationService {
   }
 
   Future<void> cancelDaily() async {
+    if (!supported) return;
     await _init();
     await _plugin.cancel(id: _dailyId);
   }

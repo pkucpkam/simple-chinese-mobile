@@ -1,5 +1,7 @@
 import 'dart:convert';
-import 'dart:io';
+
+import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 
 import '../repositories/backup_repository.dart';
 import 'firestore_rest.dart';
@@ -13,13 +15,17 @@ class CloudBackupInfo {
 
   /// Kích thước sau khi nén (byte).
   final int size;
+
+  /// So tới mili giây: web không giữ được độ chính xác micro giây.
+  bool isSameVersion(CloudBackupInfo? other) =>
+      savedAt.millisecondsSinceEpoch == other?.savedAt.millisecondsSinceEpoch;
 }
 
 /// Sao lưu / khôi phục tiến độ lên Firestore, mỗi người một document
 /// `users/{uid}`: JSON của [BackupRepository] nén gzip, ghi dạng bytes.
 ///
-/// Chỉ giữ MỘT bản mới nhất, không gộp giữa nhiều máy: máy nào sao lưu sau
-/// thì ghi đè (đủ cho một người dùng đổi máy / cài lại app).
+/// Trên mây chỉ giữ MỘT bản mới nhất. Máy nào thấy bản trên mây mới hơn lần
+/// đồng bộ trước của mình thì phải [merge] về trước rồi mới được [upload].
 class CloudBackup {
   CloudBackup(this._fs, this._backup);
 
@@ -34,16 +40,12 @@ class CloudBackup {
   Future<CloudBackupInfo?> info(String uid, String idToken) async {
     final d = await _fs.getDoc(_path(uid), idToken: idToken, fields: ['savedAt', 'cards', 'size']);
     if (d == null || d['savedAt'] == null) return null;
-    return CloudBackupInfo(
-      savedAt: DateTime.parse(d['savedAt'] as String).toLocal(),
-      cards: d['cards'] as int? ?? 0,
-      size: d['size'] as int? ?? 0,
-    );
+    return _infoOf(d);
   }
 
   /// Dấu vân tay của tiến độ hiện tại, để bỏ qua lần sao lưu khi không có gì
   /// thay đổi (không tính `exportedAt` vì nó đổi mỗi lần xuất).
-  Future<String> fingerprint() async => _fnv1a(jsonEncode((await _backup.export())['tables']));
+  Future<String> fingerprint() async => _hash((await _backup.export())['tables']);
 
   /// Đẩy tiến độ hiện tại lên mây. Trả về dấu vân tay của dữ liệu đã đẩy.
   Future<({String fingerprint, CloudBackupInfo info})> upload(
@@ -53,7 +55,7 @@ class CloudBackup {
   }) async {
     final data = await _backup.export();
     final tables = data['tables'] as Map<String, dynamic>;
-    final zipped = gzip.encode(utf8.encode(jsonEncode(data)));
+    final zipped = const GZipEncoder().encodeBytes(utf8.encode(jsonEncode(data)));
     if (zipped.length > maxBytes) {
       throw FirestoreException(
         'Dữ liệu quá lớn để sao lưu lên mây (${zipped.length ~/ 1024} KB). '
@@ -76,31 +78,41 @@ class CloudBackup {
       },
       idToken: idToken,
     );
-    return (fingerprint: _fnv1a(jsonEncode(tables)), info: info);
+    return (fingerprint: _hash(tables), info: info);
   }
 
   /// Thay tiến độ trên máy bằng bản trên mây. Trả về số thẻ đã khôi phục,
   /// null nếu trên mây chưa có bản nào.
   Future<int?> restore(String uid, String idToken) async {
     final d = await _fs.getDoc(_path(uid), idToken: idToken);
-    final b64 = d?['data'] as String?;
+    final raw = _unzip(d);
+    return raw == null ? null : _backup.import(raw);
+  }
+
+  /// Gộp bản trên mây vào tiến độ máy này. Trả về dấu vân tay sau khi gộp và
+  /// thông tin đúng của bản vừa gộp; null nếu trên mây chưa có bản nào.
+  Future<({String fingerprint, CloudBackupInfo info})?> merge(String uid, String idToken) async {
+    final d = await _fs.getDoc(_path(uid), idToken: idToken);
+    final raw = _unzip(d);
+    if (raw == null) return null;
+    return (fingerprint: _hash(await _backup.merge(raw)), info: _infoOf(d!));
+  }
+
+  static String? _unzip(Map<String, dynamic>? doc) {
+    final b64 = doc?['data'] as String?;
     if (b64 == null) return null;
-    final String raw;
     try {
-      raw = utf8.decode(gzip.decode(base64Decode(b64)));
+      return utf8.decode(const GZipDecoder().decodeBytes(base64Decode(b64)));
     } catch (_) {
       throw const BackupFormatException('Bản sao lưu trên mây bị hỏng');
     }
-    return _backup.import(raw);
   }
 
-  static String _fnv1a(String s) {
-    // FNV-1a 64 bit: ổn định giữa các lần chạy (khác String.hashCode).
-    var h = 0xcbf29ce484222325;
-    for (final b in utf8.encode(s)) {
-      h ^= b;
-      h *= 0x100000001b3;
-    }
-    return h.toUnsigned(64).toRadixString(16);
-  }
+  static CloudBackupInfo _infoOf(Map<String, dynamic> doc) => CloudBackupInfo(
+        savedAt: DateTime.parse(doc['savedAt'] as String).toLocal(),
+        cards: doc['cards'] as int? ?? 0,
+        size: doc['size'] as int? ?? 0,
+      );
+
+  static String _hash(Object? tables) => sha1.convert(utf8.encode(jsonEncode(tables))).toString();
 }

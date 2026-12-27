@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +7,7 @@ import '../../../app/strings.dart';
 import '../../../core/audio/play_audio.dart';
 import '../../../core/utils/haptics.dart';
 import '../../../core/widgets/hanzi_text.dart';
+import '../../../core/widgets/key_bindings.dart';
 import '../../../core/widgets/pinyin_text.dart';
 import '../../../data/models/word.dart';
 import '../../../data/srs/exercise_selector.dart';
@@ -78,40 +80,48 @@ class _ChoiceExerciseState extends ConsumerState<ChoiceExercise> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-            children: [
-              Text(
-                _listen ? S.listenChooseHanzi : S.chooseMeaning,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 24),
-              Center(child: _prompt(theme)),
-              const SizedBox(height: 32),
-              for (final (i, w) in widget.task.options.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _OptionTile(
-                    word: w,
-                    showHanzi: _listen,
-                    status: _statusOf(w),
-                    onTap: () => _pick(w),
-                  ).animate().fadeIn(delay: (60 * i).ms).slideX(begin: 0.05),
+    return KeyBindings(
+      bindings: {
+        for (final (i, w) in widget.task.options.take(answerKeys.length).indexed)
+          answerKeys[i]: () => _pick(w),
+        LogicalKeyboardKey.keyR: _play,
+      },
+      child: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              children: [
+                Text(
+                  _listen ? S.listenChooseHanzi : S.chooseMeaning,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
-            ],
+                const SizedBox(height: 24),
+                Center(child: _prompt(theme)),
+                const SizedBox(height: 32),
+                for (final (i, w) in widget.task.options.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: _OptionTile(
+                      word: w,
+                      showHanzi: _listen,
+                      status: _statusOf(w),
+                      onTap: () => _pick(w),
+                    ).animate().fadeIn(delay: (60 * i).ms).slideX(begin: 0.05),
+                  ),
+                const ShortcutHint(S.choiceShortcuts),
+              ],
+            ),
           ),
-        ),
-        if (_rating != null)
-          AnswerFeedback(
-            rating: _rating!,
-            word: _answer,
-            onContinue: widget.onContinue,
-          ),
-      ],
+          if (_rating != null)
+            AnswerFeedback(
+              rating: _rating!,
+              word: _answer,
+              onContinue: widget.onContinue,
+            ),
+        ],
+      ),
     );
   }
 

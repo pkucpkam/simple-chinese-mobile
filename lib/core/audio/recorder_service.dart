@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math';
 
 import 'package:just_audio/just_audio.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'recording_take_io.dart' if (dart.library.js_interop) 'recording_take_web.dart';
 
 part 'recorder_service.g.dart';
 
@@ -24,13 +23,12 @@ class RecorderService {
 
   /// Bắt đầu ghi. Trả về luồng độ to (0..1) mỗi 60ms để vẽ dạng sóng.
   Future<Stream<double>> start() async {
-    final dir = await getTemporaryDirectory();
-    final path = p.join(dir.path, 'pronunciation_take.m4a');
-    final file = File(path);
-    if (await file.exists()) await file.delete();
+    final path = await prepareTakePath();
+    // Một số trình duyệt (Firefox) không ghi được AAC → dùng Opus.
+    final hasAac = await _recorder.isEncoderSupported(AudioEncoder.aacLc);
     await _recorder.start(
-      const RecordConfig(
-        encoder: AudioEncoder.aacLc,
+      RecordConfig(
+        encoder: hasAac ? AudioEncoder.aacLc : AudioEncoder.opus,
         sampleRate: 22050,
         numChannels: 1,
         bitRate: 64000,
@@ -56,8 +54,7 @@ class RecorderService {
 
   Future<void> playLast() async {
     final path = _lastPath;
-    if (path == null || !await File(path).exists()) return;
-    await _player.setFilePath(path);
+    if (path == null || !await loadTake(_player, path)) return;
     unawaited(_player.play());
   }
 

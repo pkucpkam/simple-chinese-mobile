@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/strings.dart';
 import '../../../core/audio/play_audio.dart';
 import '../../../core/utils/haptics.dart';
+import '../../../core/widgets/key_bindings.dart';
 import '../../../core/widgets/pinyin_text.dart';
 import '../../review/exercises/answer_feedback.dart';
 import '../practice_models.dart';
@@ -54,32 +56,40 @@ class _PracticeChoiceState extends ConsumerState<PracticeChoice> {
   @override
   Widget build(BuildContext context) {
     final word = q.entry.word;
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-            children: [
-              PracticeInstruction(_instruction),
-              const SizedBox(height: 24),
-              Center(child: _prompt(context)),
-              const SizedBox(height: 32),
-              for (final (i, option) in q.options.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _Option(
-                    face: q.answerFace,
-                    value: option,
-                    status: _statusOf(i),
-                    onTap: () => _pick(i),
-                  ).animate().fadeIn(delay: (60 * i).ms).slideX(begin: 0.05),
-                ),
-            ],
+    return KeyBindings(
+      bindings: {
+        for (var i = 0; i < q.options.length && i < answerKeys.length; i++)
+          answerKeys[i]: () => _pick(i),
+        LogicalKeyboardKey.keyR: () => playAudio(ref, context, text: word.hanzi),
+      },
+      child: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              children: [
+                PracticeInstruction(_instruction),
+                const SizedBox(height: 24),
+                Center(child: _prompt(context)),
+                const SizedBox(height: 32),
+                for (final (i, option) in q.options.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: _Option(
+                      face: q.answerFace,
+                      value: option,
+                      status: _statusOf(i),
+                      onTap: () => _pick(i),
+                    ).animate().fadeIn(delay: (60 * i).ms).slideX(begin: 0.05),
+                  ),
+                const ShortcutHint(S.choiceShortcuts),
+              ],
+            ),
           ),
-        ),
-        if (_picked != null)
-          PracticeFeedback(correct: _correct, word: word, onContinue: widget.onContinue),
-      ],
+          if (_picked != null)
+            PracticeFeedback(correct: _correct, word: word, onContinue: widget.onContinue),
+        ],
+      ),
     );
   }
 

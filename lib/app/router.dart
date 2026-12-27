@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../core/widgets/centered_page.dart';
 import '../features/dictionary/dictionary_screen.dart';
 import '../features/dictionary/word_detail_screen.dart';
 import '../features/lesson/lesson_screen.dart';
@@ -32,6 +34,9 @@ GoRouter router(Ref ref) {
   return GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.learn,
+    // Web: tải lại trang giữa phiên học thì về màn chính. Mở thẳng màn con sẽ
+    // không có màn nào phía dưới để nút đóng quay về.
+    overridePlatformDefaultLocation: kIsWeb,
     routes: [
       // 4 tab, mỗi tab giữ stack điều hướng riêng (IndexedStack).
       StatefulShellRoute.indexedStack(
@@ -58,69 +63,67 @@ GoRouter router(Ref ref) {
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.wordPattern,
-        builder: (_, state) =>
-            WordDetailScreen(wordId: state.pathParameters['id']!),
+        builder: (_, state) => CenteredPage(child: WordDetailScreen(wordId: state.pathParameters['id']!)),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.sessionPattern,
-        builder: (_, state) => ReviewSessionScreen(
+        builder: (_, state) => CenteredPage(child: ReviewSessionScreen(
           mode: SessionMode.values.byName(state.pathParameters['mode']!),
-        ),
+        )),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.lessonPattern,
-        builder: (_, state) => LessonScreen(lessonId: state.pathParameters['id']!),
+        builder: (_, state) => CenteredPage(child: LessonScreen(lessonId: state.pathParameters['id']!)),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.writePattern,
-        builder: (_, state) => WritingScreen(wordId: state.pathParameters['id']!),
+        builder: (_, state) => CenteredPage(child: WritingScreen(wordId: state.pathParameters['id']!)),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.decks,
-        builder: (_, _) => const DecksScreen(),
+        builder: (_, _) => const CenteredPage(child: DecksScreen()),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.deckPattern,
-        builder: (_, state) => DeckDetailScreen(deckId: state.pathParameters['id']!),
+        builder: (_, state) => CenteredPage(child: DeckDetailScreen(deckId: state.pathParameters['id']!)),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.practicePattern,
-        builder: (_, state) => PracticeSessionScreen(
+        builder: (_, state) => CenteredPage(child: PracticeSessionScreen(
           deckId: state.pathParameters['id']!,
           mode: PracticeMode.values.byName(state.pathParameters['mode']!),
           limit: int.tryParse(state.uri.queryParameters['limit'] ?? ''),
           weakOnly: state.uri.queryParameters['weak'] == '1',
-        ),
+        )),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.pronunciation,
-        builder: (_, _) => const PronunciationScreen(),
+        builder: (_, _) => const CenteredPage(child: PronunciationScreen()),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.pinyinChart,
-        builder: (_, _) => const PinyinChartScreen(),
+        builder: (_, _) => const CenteredPage(maxWidth: 1100, child: PinyinChartScreen()),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.drillPattern,
-        builder: (_, state) =>
-            DrillScreen(kind: DrillKind.parse(state.pathParameters['kind']!)),
+        builder: (_, state) => CenteredPage(child: DrillScreen(kind: DrillKind.parse(state.pathParameters['kind']!))),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: Routes.recordPath,
-        builder: (_, state) => RecordCompareScreen(
+        builder: (_, state) => CenteredPage(child: RecordCompareScreen(
           hanzi: state.uri.queryParameters['hanzi'] ?? '',
           pinyin: state.uri.queryParameters['pinyin'] ?? '',
-        ),
+        )),
       ),
     ],
   );
@@ -131,37 +134,59 @@ class _HomeShell extends StatelessWidget {
 
   final StatefulNavigationShell shell;
 
+  /// Từ bề ngang này trở lên thì đặt menu bên trái thay vì dưới đáy.
+  static const _railBreakpoint = 840.0;
+  static const _railLabelBreakpoint = 1100.0;
+
+  static const _tabs = [
+    (Icons.route_outlined, Icons.route_rounded, S.tabLearn),
+    (Icons.style_outlined, Icons.style_rounded, S.tabReview),
+    (Icons.search_rounded, Icons.manage_search_rounded, S.tabDictionary),
+    (Icons.person_outline_rounded, Icons.person_rounded, S.tabMe),
+  ];
+
+  void _open(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
+
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    if (width >= _railBreakpoint) return _wideLayout(extended: width >= _railLabelBreakpoint);
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.route_outlined),
-            selectedIcon: Icon(Icons.route_rounded),
-            label: S.tabLearn,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.style_outlined),
-            selectedIcon: Icon(Icons.style_rounded),
-            label: S.tabReview,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.search_rounded),
-            selectedIcon: Icon(Icons.manage_search_rounded),
-            label: S.tabDictionary,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: S.tabMe,
-          ),
+        onDestinationSelected: _open,
+        destinations: [
+          for (final (icon, selectedIcon, label) in _tabs)
+            NavigationDestination(
+              icon: Icon(icon),
+              selectedIcon: Icon(selectedIcon),
+              label: label,
+            ),
         ],
       ),
     );
   }
+
+  Widget _wideLayout({required bool extended}) => Scaffold(
+        body: Row(children: [
+          NavigationRail(
+            extended: extended,
+            minExtendedWidth: 200,
+            labelType: extended ? null : NavigationRailLabelType.all,
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: _open,
+            destinations: [
+              for (final (icon, selectedIcon, label) in _tabs)
+                NavigationRailDestination(
+                  icon: Icon(icon),
+                  selectedIcon: Icon(selectedIcon),
+                  label: Text(label),
+                ),
+            ],
+          ),
+          const VerticalDivider(width: 1),
+          Expanded(child: CenteredPage(maxWidth: 860, child: shell)),
+        ]),
+      );
 }

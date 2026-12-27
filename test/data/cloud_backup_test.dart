@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:simple_chinese/data/db/app_database.dart';
 import 'package:simple_chinese/data/providers.dart';
+import 'package:simple_chinese/data/remote/auth_store_io.dart';
 import 'package:simple_chinese/data/remote/cloud_backup.dart';
 import 'package:simple_chinese/data/remote/firebase_auth_rest.dart';
 import 'package:simple_chinese/data/remote/firestore_rest.dart';
@@ -87,6 +88,9 @@ Future<void> setStreak(AppDatabase db, int streak) => db.into(db.customWordStats
     );
 
 void main() {
+  // Mỗi test mở nhiều DB riêng biệt để giả lập nhiều máy.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+
   late AppDatabase db;
   late FakeUserStore store;
   late FirestoreRest fs;
@@ -145,7 +149,7 @@ void main() {
         firestoreProvider.overrideWithValue(fs),
         firebaseAuthProvider.overrideWithValue(FakeAuth()),
         googleIdTokenSourceProvider.overrideWithValue(FakeGoogle()),
-        authStoreProvider.overrideWith((_) async => AuthStore(File('${dir.path}/a.json'))),
+        authStoreProvider.overrideWith((_) async => FileAuthStore(File('${dir.path}/a.json'))),
       ]);
       await c.read(accountProvider.future);
     });
@@ -158,36 +162,65 @@ void main() {
     Account ctrl() => c.read(accountProvider.notifier);
     AccountState st() => c.read(accountProvider).requireValue;
 
-    test('máy mới đăng nhập khi mây đã có bản: chặn tự sao lưu tới khi chọn', () async {
-      // Máy cũ đã sao lưu streak = 3.
-      await setStreak(db, 3);
-      await CloudBackup(fs, BackupRepository(db)).upload('u1', 'tok-u1', now: DateTime.now());
-      await db.delete(db.customWordStats).go(); // máy mới: trống
+    /// Máy thứ hai (vd web) dùng chung tài khoản: DB riêng, chung [store].
+    Future<void> studyOnOtherDevice(String wordId, int streak) async {
+      final other = AppDatabase(NativeDatabase.memory());
+      final cloud = CloudBackup(fs, BackupRepository(other));
+      await cloud.restore('u1', 'tok-u1');
+      await other.into(other.customWordStats).insertOnConflictUpdate(
+            CustomWordStatsCompanion.insert(deckId: 'd', wordId: wordId)
+                .copyWith(streak: Value(streak), lastSeen: Value(DateTime(2026, 12, 20))),
+          );
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+      await cloud.upload('u1', 'tok-u1', now: DateTime.now());
+      await other.close();
+    }
+
+    Future<Map<String, int>> streaks(AppDatabase from) async =>
+        {for (final r in await from.select(from.customWordStats).get()) r.wordId: r.streak};
+
+    test('máy mới đăng nhập khi mây đã có bản: gộp, không ghi đè', () async {
+      await studyOnOtherDevice('w-cloud', 3);
+      await setStreak(db, 1); // máy này đã học thử từ "w" trước khi đăng nhập
+
+      await ctrl().signIn();
+      expect(await streaks(db), {'w': 1, 'w-cloud': 3});
+
+      // Phần của máy này cũng đã được đẩy lên cho máy kia.
+      final other = AppDatabase(NativeDatabase.memory());
+      await CloudBackup(fs, BackupRepository(other)).restore('u1', 'tok-u1');
+      expect(await streaks(other), {'w': 1, 'w-cloud': 3});
+      await other.close();
+    });
+
+    test('học xen kẽ: máy không đổi gì chỉ kéo về, không đẩy lên', () async {
+      await setStreak(db, 1);
+      await ctrl().signIn();
+      await studyOnOtherDevice('w-cloud', 2);
       final writes = store.writes;
 
-      final cloud = await ctrl().signIn();
-      expect(cloud, isNotNull);
-      expect(st().awaitingChoice, isTrue);
+      await ctrl().autoSync();
+      expect(await streaks(db), {'w': 1, 'w-cloud': 2});
+      expect(store.writes, writes);
 
-      await ctrl().autoBackup();
-      expect(store.writes, writes, reason: 'không được ghi đè bản trên mây');
-
-      expect(await ctrl().restore(), 0);
-      expect((await db.select(db.customWordStats).getSingle()).streak, 3);
-      expect(st().awaitingChoice, isFalse);
-      expect(st().lastBackup, isNotNull);
-
-      // Vừa khôi phục, chưa học gì thêm → rời app không đẩy lại.
-      await ctrl().autoBackup();
+      await ctrl().autoSync(); // đã khớp: không ghi thêm
       expect(store.writes, writes);
     });
 
-    test('tự sao lưu chỉ khi có thay đổi; phiên lưu lại sau khi khởi động lại', () async {
-      expect(await ctrl().signIn(), isNull);
-      await ctrl().backupNow();
+    test('hai máy cùng học trước khi đồng bộ: giữ đủ cả hai', () async {
+      await ctrl().signIn();
+      await studyOnOtherDevice('w-cloud', 2);
+      await setStreak(db, 5);
+
+      await ctrl().autoSync(onlyIfChanged: true);
+      expect(await streaks(db), {'w': 5, 'w-cloud': 2});
+    });
+
+    test('tự đồng bộ chỉ đẩy khi có thay đổi; phiên lưu lại sau khi khởi động lại', () async {
+      await ctrl().signIn();
       final writes = store.writes;
 
-      await ctrl().autoBackup(); // không đổi gì
+      await ctrl().autoSync(); // không đổi gì
       expect(store.writes, writes);
 
       // Khởi động lại app: đọc lại phiên + dấu vân tay từ file.
@@ -197,7 +230,7 @@ void main() {
       expect(st().lastBackup, isNotNull);
 
       await setStreak(db, 1);
-      await ctrl().autoBackup();
+      await ctrl().autoSync();
       expect(store.writes, writes + 1);
       expect(st().error, isNull);
 
@@ -207,12 +240,11 @@ void main() {
       expect((await c.read(accountProvider.future)).signedIn, isFalse);
     });
 
-    test('lỗi khi tự sao lưu được ghi lại, không ném ra ngoài', () async {
+    test('lỗi khi tự đồng bộ được ghi lại, không ném ra ngoài', () async {
       await ctrl().signIn();
-      await ctrl().keepLocal();
       store.down = true;
       await setStreak(db, 1);
-      await ctrl().autoBackup();
+      await ctrl().autoSync();
       expect(st().error, contains('503'));
       expect(st().busy, isFalse);
     });

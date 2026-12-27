@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Học tiếng Trung HSK cho người Việt">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Simple Chinese">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Simple Chinese</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- Trình duyệt chỉ bắt đầu tải giọng đọc khi được hỏi, và mất vài giây:
+       hỏi sớm để lúc học là có sẵn giọng tiếng Trung. -->
+  <script>window.speechSynthesis?.getVoices();</script>
+  <script type="module" src="google_sign_in.js"></script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

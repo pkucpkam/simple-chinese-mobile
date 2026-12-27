@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/strings.dart';
-import '../../data/remote/cloud_backup.dart';
 import 'account_controller.dart';
+import 'reload_settings.dart';
 
 String _when(DateTime t) {
   String two(int n) => n.toString().padLeft(2, '0');
@@ -12,10 +12,7 @@ String _when(DateTime t) {
 
 /// Mục "Tài khoản & sao lưu mây" ở màn Tôi.
 class AccountSection extends ConsumerWidget {
-  const AccountSection({super.key, required this.onRestored});
-
-  /// Gọi sau khi khôi phục xong, để màn hình đọc lại cài đặt.
-  final VoidCallback onRestored;
+  const AccountSection({super.key});
 
   Future<void> _run(BuildContext context, Future<void> Function(ScaffoldMessengerState) f) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -29,16 +26,8 @@ class AccountSection extends ConsumerWidget {
   }
 
   Future<void> _signIn(BuildContext context, WidgetRef ref) => _run(context, (m) async {
-        final ctrl = ref.read(accountProvider.notifier);
-        final cloud = await ctrl.signIn();
-        if (cloud == null) {
-          // Chưa có bản nào trên mây → đẩy dữ liệu máy này lên luôn.
-          final info = await ctrl.backupNow();
-          m.showSnackBar(SnackBar(content: Text(S.backedUp(info.cards))));
-          return;
-        }
-        if (!context.mounted) return;
-        await askRestore(context, ref, cloud, onRestored);
+        final info = await ref.read(accountProvider.notifier).signIn();
+        m.showSnackBar(SnackBar(content: Text(S.synced(info.cards))));
       });
 
   Future<void> _restore(BuildContext context, WidgetRef ref) async {
@@ -59,7 +48,7 @@ class AccountSection extends ConsumerWidget {
       if (n == null) {
         m.showSnackBar(const SnackBar(content: Text(S.noCloudBackup)));
       } else {
-        onRestored();
+        reloadSettings(ref.invalidate);
         m.showSnackBar(SnackBar(content: Text(S.imported(n))));
       }
     });
@@ -140,15 +129,10 @@ class AccountSection extends ConsumerWidget {
         ),
       ]),
       const SizedBox(height: 4),
-      Text(S.autoBackupOn, style: muted),
-      if (s.awaitingChoice) ...[
-        const SizedBox(height: 6),
-        Text(S.awaitingChoice,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
-      ],
+      Text(S.autoSyncOn, style: muted),
       if (s.error != null) ...[
         const SizedBox(height: 6),
-        Text(S.autoBackupError(s.error!),
+        Text(S.autoSyncError(s.error!),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
       ],
       const SizedBox(height: 12),
@@ -157,11 +141,11 @@ class AccountSection extends ConsumerWidget {
           onPressed: busy
               ? null
               : () => _run(context, (m) async {
-                    final info = await ref.read(accountProvider.notifier).backupNow();
-                    m.showSnackBar(SnackBar(content: Text(S.backedUp(info.cards))));
+                    final info = await ref.read(accountProvider.notifier).sync();
+                    m.showSnackBar(SnackBar(content: Text(S.synced(info.cards))));
                   }),
-          icon: const Icon(Icons.cloud_upload_rounded),
-          label: const Text(S.backupNow),
+          icon: const Icon(Icons.sync_rounded),
+          label: const Text(S.syncProgressNow),
         ),
         OutlinedButton.icon(
           onPressed: busy ? null : () => _restore(context, ref),
@@ -174,46 +158,5 @@ class AccountSection extends ConsumerWidget {
         ),
       ]),
     ]);
-  }
-}
-
-/// Hỏi khôi phục bản trên mây ngay sau khi đăng nhập. Không cho bấm ra ngoài
-/// để đóng: phải chọn rõ một trong hai.
-Future<void> askRestore(
-  BuildContext context,
-  WidgetRef ref,
-  CloudBackupInfo cloud,
-  VoidCallback onRestored,
-) async {
-  final restore = await showDialog<bool>(
-    context: context,
-    barrierDismissible: false,
-    builder: (ctx) => PopScope(
-      canPop: false,
-      child: AlertDialog(
-        title: const Text(S.cloudFoundTitle),
-        content: Text(S.cloudFoundBody(_when(cloud.savedAt), cloud.cards)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text(S.keepLocal)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text(S.restore)),
-        ],
-      ),
-    ),
-  );
-  if (!context.mounted) return;
-  final ctrl = ref.read(accountProvider.notifier);
-  final messenger = ScaffoldMessenger.of(context);
-  if (restore == true) {
-    try {
-      final n = await ctrl.restore();
-      if (n != null) {
-        onRestored();
-        messenger.showSnackBar(SnackBar(content: Text(S.imported(n))));
-      }
-    } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
-    }
-  } else {
-    await ctrl.keepLocal();
   }
 }

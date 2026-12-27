@@ -45,7 +45,7 @@ final class AuthStoreProvider
   }
 }
 
-String _$authStoreHash() => r'd953453cd15c3a4df92860bcf6d01f1e1c396afc';
+String _$authStoreHash() => r'1f58151cc28cc999709c9632aaf4dd1408808081';
 
 @ProviderFor(googleIdTokenSource)
 final googleIdTokenSourceProvider = GoogleIdTokenSourceProvider._();
@@ -93,7 +93,7 @@ final class GoogleIdTokenSourceProvider
 }
 
 String _$googleIdTokenSourceHash() =>
-    r'4bc52d39275e1ea62f2324c3ab5b8f6b7eb9d7de';
+    r'87a64a7a805ba1bef325f911090a9b6e16ad2730';
 
 @ProviderFor(firebaseAuth)
 final firebaseAuthProvider = FirebaseAuthProvider._();
@@ -187,15 +187,15 @@ final class CloudBackupProvider
 
 String _$cloudBackupHash() => r'5649c2e319e21cccc00f10a334a45325f55ea64f';
 
-/// Đăng nhập Google + sao lưu tiến độ lên mây.
+/// Đăng nhập Google + đồng bộ tiến độ giữa các máy qua mây.
 
 @ProviderFor(Account)
 final accountProvider = AccountProvider._();
 
-/// Đăng nhập Google + sao lưu tiến độ lên mây.
+/// Đăng nhập Google + đồng bộ tiến độ giữa các máy qua mây.
 final class AccountProvider
     extends $AsyncNotifierProvider<Account, AccountState> {
-  /// Đăng nhập Google + sao lưu tiến độ lên mây.
+  /// Đăng nhập Google + đồng bộ tiến độ giữa các máy qua mây.
   AccountProvider._()
     : super(
         from: null,
@@ -215,9 +215,9 @@ final class AccountProvider
   Account create() => Account();
 }
 
-String _$accountHash() => r'e2313c1bf8bc7e879025f008f849c90399b19136';
+String _$accountHash() => r'd385b75e1728751ac504b487bc5bcd9a72ec76fe';
 
-/// Đăng nhập Google + sao lưu tiến độ lên mây.
+/// Đăng nhập Google + đồng bộ tiến độ giữa các máy qua mây.
 
 abstract class _$Account extends $AsyncNotifier<AccountState> {
   FutureOr<AccountState> build();
