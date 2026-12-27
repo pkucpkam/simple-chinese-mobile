@@ -71,9 +71,11 @@ void main() {
   });
 
   test('mọi chữ trong từ vựng đều có dữ liệu nét', () {
-    final words =
-        (jsonDecode(File('assets/content/hsk1/words.json').readAsStringSync())
-            as Map<String, dynamic>)['items'] as List;
+    final words = [
+      for (final level in [1, 2, 3])
+        ...(jsonDecode(File('assets/content/hsk$level/words.json').readAsStringSync())
+            as Map<String, dynamic>)['items'] as List,
+    ];
     final missing = <String>{};
     for (final w in words) {
       for (final c in ((w as Map)['hanzi'] as String).runes.map(String.fromCharCode)) {

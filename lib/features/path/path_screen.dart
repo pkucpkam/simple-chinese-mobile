@@ -17,13 +17,14 @@ import 'path_providers.dart';
 class PathScreen extends ConsumerWidget {
   const PathScreen({super.key});
 
-  static const level = 1;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final level = ref.watch(selectedLevelProvider).value;
+    // Chờ đọc xong cấp đã lưu để không nháy qua HSK 1.
+    if (level == null) return const Scaffold();
     final path = ref.watch(lessonPathProvider(level));
     return Scaffold(
-      appBar: AppBar(title: const Text(S.learnTitle)),
+      appBar: AppBar(title: Text(S.learnTitle(level))),
       body: AsyncValueView(
         value: path,
         data: (nodes) {
@@ -33,8 +34,11 @@ class PathScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
             children: [
               const _PronunciationCard(),
+              const SizedBox(height: 16),
+              _LevelPicker(selected: level),
               const SizedBox(height: 24),
-              _PathView(nodes: nodes, current: current),
+              // Key theo cấp để hiệu ứng hiện dần chạy lại khi đổi cấp.
+              _PathView(key: ValueKey(level), nodes: nodes, current: current),
             ],
           );
         },
@@ -43,9 +47,35 @@ class PathScreen extends ConsumerWidget {
   }
 }
 
+/// Chọn cấp HSK. Cấp nào cũng vào học được ngay từ bài 1, vì người đã có nền
+/// không cần học lại cấp thấp.
+class _LevelPicker extends ConsumerWidget {
+  const _LevelPicker({required this.selected});
+
+  final int selected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final levels = ref.watch(availableLevelsProvider).value ?? const <int>[];
+    if (levels.length < 2 || !levels.contains(selected)) return const SizedBox.shrink();
+    return SegmentedButton<int>(
+      showSelectedIcon: false,
+      segments: [
+        for (final level in levels)
+          ButtonSegment(value: level, label: Text(S.levelName(level))),
+      ],
+      selected: {selected},
+      onSelectionChanged: (picked) {
+        Haptics.tap();
+        ref.read(selectedLevelProvider.notifier).select(picked.single);
+      },
+    );
+  }
+}
+
 /// Vẽ các nút bài học lệch trái/phải theo hình sin, nối bằng đường nét đứt.
 class _PathView extends StatelessWidget {
-  const _PathView({required this.nodes, required this.current});
+  const _PathView({super.key, required this.nodes, required this.current});
 
   final List<LessonNode> nodes;
   final int current;

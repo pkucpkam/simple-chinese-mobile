@@ -1,0 +1,611 @@
+{
+  "contentVersion": 1,
+  "level": 2,
+  "items": [
+    {
+      "id": "hsk2-g01",
+      "lessonId": "hsk2-l01",
+      "title": "Động từ năng nguyện 要",
+      "pattern": "Chủ ngữ + 要 + động từ",
+      "explanationVi": "要 đặt trước động từ, diễn tả ý muốn hoặc dự định làm gì. Phủ định thường dùng 不想 (không muốn), vì 不要 mang nghĩa \"đừng\".",
+      "examples": [
+        {
+          "hanzi": "我要学习汉语。",
+          "pinyin": "wǒ yào xué xí hàn yǔ.",
+          "vi": "Tôi muốn học tiếng Trung."
+        },
+        {
+          "hanzi": "他要去中国旅游。",
+          "pinyin": "tā yào qù Zhōng guó lǚ yóu.",
+          "vi": "Anh ấy muốn đi Trung Quốc du lịch."
+        },
+        {
+          "hanzi": "我不想吃水果。",
+          "pinyin": "wǒ bù xiǎng chī shuǐ guǒ.",
+          "vi": "Tôi không muốn ăn hoa quả."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g02",
+      "lessonId": "hsk2-l01",
+      "title": "So sánh nhất với 最",
+      "pattern": "最 + tính từ / động từ tâm lý",
+      "explanationVi": "最 nghĩa là \"nhất\", đứng trước tính từ hoặc các động từ như 喜欢, 爱, 想.",
+      "examples": [
+        {
+          "hanzi": "这本书最好。",
+          "pinyin": "zhè běn shū zuì hǎo.",
+          "vi": "Quyển sách này hay nhất."
+        },
+        {
+          "hanzi": "你最想去哪儿？",
+          "pinyin": "nǐ zuì xiǎng qù nǎr?",
+          "vi": "Bạn muốn đi đâu nhất?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g03",
+      "lessonId": "hsk2-l02",
+      "title": "每…都… (mỗi… đều…)",
+      "pattern": "每 + lượng từ + danh từ + 都 + động từ",
+      "explanationVi": "Khi câu có 每, thường dùng thêm 都 trước động từ để nhấn mạnh \"không trừ cái nào\". Riêng 天, 年 không cần lượng từ: 每天, 每年.",
+      "examples": [
+        {
+          "hanzi": "他每天都跑步。",
+          "pinyin": "tā měi tiān dōu pǎo bù.",
+          "vi": "Ngày nào anh ấy cũng chạy bộ."
+        },
+        {
+          "hanzi": "每个学生都有书。",
+          "pinyin": "měi ge xué sheng dōu yǒu shū.",
+          "vi": "Học sinh nào cũng có sách."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g04",
+      "lessonId": "hsk2-l02",
+      "title": "Hỏi mức độ với 多",
+      "pattern": "多 + tính từ (高 / 大 / 长…)?",
+      "explanationVi": "多 đứng trước tính từ một âm tiết để hỏi mức độ: cao bao nhiêu, bao nhiêu tuổi, dài bao nhiêu.",
+      "examples": [
+        {
+          "hanzi": "你多高？",
+          "pinyin": "nǐ duō gāo?",
+          "vi": "Bạn cao bao nhiêu?"
+        },
+        {
+          "hanzi": "你儿子多大了？",
+          "pinyin": "nǐ ér zi duō dà le?",
+          "vi": "Con trai bạn mấy tuổi rồi?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g05",
+      "lessonId": "hsk2-l03",
+      "title": "Cụm từ với 的 thay cho danh từ",
+      "pattern": "Tính từ / danh từ / động từ + 的",
+      "explanationVi": "Khi đã rõ đang nói về vật gì, có thể bỏ danh từ sau 的: 红的 = cái màu đỏ, 我的 = cái của tôi, 买的 = cái đã mua.",
+      "examples": [
+        {
+          "hanzi": "这本书是我的。",
+          "pinyin": "zhè běn shū shì wǒ de.",
+          "vi": "Quyển sách này là của tôi."
+        },
+        {
+          "hanzi": "我喜欢红的，不喜欢黑的。",
+          "pinyin": "wǒ xǐ huan hóng de, bù xǐ huan hēi de.",
+          "vi": "Tôi thích cái màu đỏ, không thích cái màu đen."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g06",
+      "lessonId": "hsk2-l03",
+      "title": "Động từ + 一下",
+      "pattern": "Động từ + 一下",
+      "explanationVi": "Thêm 一下 sau động từ để diễn tả hành động nhanh, nhẹ nhàng, hoặc làm lời đề nghị bớt đột ngột: \"một chút, một lát\".",
+      "examples": [
+        {
+          "hanzi": "我看一下。",
+          "pinyin": "wǒ kàn yí xià.",
+          "vi": "Để tôi xem một chút."
+        },
+        {
+          "hanzi": "请等一下。",
+          "pinyin": "qǐng děng yí xià.",
+          "vi": "Xin chờ một lát."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g07",
+      "lessonId": "hsk2-l04",
+      "title": "Nhấn mạnh với 是…的",
+      "pattern": "是 + thời gian / nơi chốn / cách thức + động từ + 的",
+      "explanationVi": "Dùng khi việc đã xảy ra và muốn nhấn mạnh nó xảy ra lúc nào, ở đâu, bằng cách nào. 是 có thể bỏ trong câu khẳng định; phủ định bắt buộc dùng 不是…的.",
+      "examples": [
+        {
+          "hanzi": "我是昨天来的。",
+          "pinyin": "wǒ shì zuó tiān lái de.",
+          "vi": "Tôi đến hôm qua (chứ không phải lúc khác)."
+        },
+        {
+          "hanzi": "这本书是在北京买的。",
+          "pinyin": "zhè běn shū shì zài Běi jīng mǎi de.",
+          "vi": "Quyển sách này mua ở Bắc Kinh."
+        },
+        {
+          "hanzi": "他不是坐飞机来的。",
+          "pinyin": "tā bú shì zuò fēi jī lái de.",
+          "vi": "Anh ấy không phải đến bằng máy bay."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g08",
+      "lessonId": "hsk2-l04",
+      "title": "…的时候 (khi, lúc…)",
+      "pattern": "Động từ / cụm từ + 的 时候 , …",
+      "explanationVi": "Đặt ở đầu câu để nêu thời điểm việc khác xảy ra: \"khi…, lúc…\".",
+      "examples": [
+        {
+          "hanzi": "我吃饭的时候不看手机。",
+          "pinyin": "wǒ chī fàn de shí hou bú kàn shǒu jī.",
+          "vi": "Lúc ăn cơm tôi không xem điện thoại."
+        },
+        {
+          "hanzi": "他小的时候很喜欢唱歌。",
+          "pinyin": "tā xiǎo de shí hou hěn xǐ huan chàng gē.",
+          "vi": "Hồi nhỏ anh ấy rất thích hát."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g09",
+      "lessonId": "hsk2-l05",
+      "title": "Phó từ 就 (chốt lựa chọn)",
+      "pattern": "就 + động từ",
+      "explanationVi": "就 diễn tả kết luận hoặc quyết định dựa vào tình huống: \"vậy thì…\", \"chính là…\".",
+      "examples": [
+        {
+          "hanzi": "你喜欢就买吧。",
+          "pinyin": "nǐ xǐ huan jiù mǎi ba.",
+          "vi": "Bạn thích thì mua đi."
+        },
+        {
+          "hanzi": "我们就吃米饭吧。",
+          "pinyin": "wǒ men jiù chī mǐ fàn ba.",
+          "vi": "Vậy chúng ta ăn cơm đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g10",
+      "lessonId": "hsk2-l05",
+      "title": "Hơi… với 有点 và 一点",
+      "pattern": "有点 + tính từ ; tính từ + 一点",
+      "explanationVi": "有点 đứng TRƯỚC tính từ, thường mang ý không hài lòng: \"hơi…\". Khác với 一点 đứng SAU tính từ khi so sánh hoặc yêu cầu: 便宜一点 (rẻ hơn chút).",
+      "examples": [
+        {
+          "hanzi": "这件衣服有点贵。",
+          "pinyin": "zhè jiàn yī fu yǒu diǎn guì.",
+          "vi": "Chiếc áo này hơi đắt."
+        },
+        {
+          "hanzi": "便宜一点吧。",
+          "pinyin": "pián yi yì diǎn ba.",
+          "vi": "Rẻ hơn chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g11",
+      "lessonId": "hsk2-l06",
+      "title": "因为…所以… (vì… nên…)",
+      "pattern": "因为 + nguyên nhân , 所以 + kết quả",
+      "explanationVi": "Nêu nguyên nhân và kết quả. Có thể dùng cả hai, hoặc chỉ dùng một trong hai vế.",
+      "examples": [
+        {
+          "hanzi": "因为他生病了，所以没来。",
+          "pinyin": "yīn wèi tā shēng bìng le, suǒ yǐ méi lái.",
+          "vi": "Vì anh ấy ốm nên không đến."
+        },
+        {
+          "hanzi": "因为太贵了，我没买。",
+          "pinyin": "yīn wèi tài guì le, wǒ méi mǎi.",
+          "vi": "Vì đắt quá nên tôi không mua."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g12",
+      "lessonId": "hsk2-l06",
+      "title": "怎么 hỏi lý do",
+      "pattern": "Chủ ngữ + 怎么 + (不 / 没) + động từ",
+      "explanationVi": "Ngoài nghĩa \"làm thế nào\", 怎么 còn dùng để hỏi lý do với ý ngạc nhiên: \"sao lại…?\".",
+      "examples": [
+        {
+          "hanzi": "你怎么不高兴？",
+          "pinyin": "nǐ zěn me bù gāo xìng?",
+          "vi": "Sao bạn không vui?"
+        },
+        {
+          "hanzi": "他怎么没来上班？",
+          "pinyin": "tā zěn me méi lái shàng bān?",
+          "vi": "Sao anh ấy không đi làm?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g13",
+      "lessonId": "hsk2-l07",
+      "title": "离 nói về khoảng cách",
+      "pattern": "A + 离 + B + (很) 远 / 近 / số đo",
+      "explanationVi": "离 nối hai địa điểm hoặc thời điểm để nói khoảng cách giữa chúng. Không dùng 从 trong mẫu câu này.",
+      "examples": [
+        {
+          "hanzi": "公司离我家不远。",
+          "pinyin": "gōng sī lí wǒ jiā bù yuǎn.",
+          "vi": "Công ty không xa nhà tôi."
+        },
+        {
+          "hanzi": "离上课还有十分钟。",
+          "pinyin": "lí shàng kè hái yǒu shí fēn zhōng.",
+          "vi": "Còn 10 phút nữa là vào học."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g14",
+      "lessonId": "hsk2-l07",
+      "title": "从…到… (từ… đến…)",
+      "pattern": "从 + điểm đầu + 到 + điểm cuối",
+      "explanationVi": "Dùng cho cả nơi chốn lẫn thời gian.",
+      "examples": [
+        {
+          "hanzi": "从这儿到机场要一个小时。",
+          "pinyin": "cóng zhèr dào jī chǎng yào yí ge xiǎo shí.",
+          "vi": "Từ đây đến sân bay mất một tiếng."
+        },
+        {
+          "hanzi": "我从八点到五点上班。",
+          "pinyin": "wǒ cóng bā diǎn dào wǔ diǎn shàng bān.",
+          "vi": "Tôi làm việc từ 8 giờ đến 5 giờ."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g15",
+      "lessonId": "hsk2-l08",
+      "title": "Câu kiêm ngữ với 让",
+      "pattern": "A + 让 + B + động từ",
+      "explanationVi": "A bảo, để hoặc khiến B làm gì. B vừa là tân ngữ của 让 vừa là chủ ngữ của động từ sau. Phủ định: 不让 (không cho).",
+      "examples": [
+        {
+          "hanzi": "老师让我们读书。",
+          "pinyin": "lǎo shī ràng wǒ men dú shū.",
+          "vi": "Thầy bảo chúng tôi đọc sách."
+        },
+        {
+          "hanzi": "妈妈不让我玩手机。",
+          "pinyin": "mā ma bú ràng wǒ wán shǒu jī.",
+          "vi": "Mẹ không cho tôi chơi điện thoại."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g16",
+      "lessonId": "hsk2-l08",
+      "title": "再 + động từ (làm lại, làm thêm)",
+      "pattern": "再 + động từ + (số lần / lượng)",
+      "explanationVi": "再 chỉ hành động lặp lại hoặc tiếp tục trong TƯƠNG LAI: \"lại, thêm nữa\".",
+      "examples": [
+        {
+          "hanzi": "你明天再来吧。",
+          "pinyin": "nǐ míng tiān zài lái ba.",
+          "vi": "Ngày mai bạn lại đến nhé."
+        },
+        {
+          "hanzi": "让我再想想。",
+          "pinyin": "ràng wǒ zài xiǎng xiǎng.",
+          "vi": "Để tôi nghĩ thêm đã."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g17",
+      "lessonId": "hsk2-l09",
+      "title": "Bổ ngữ kết quả",
+      "pattern": "Động từ + 完 / 懂 / 错 / 对 / 到 / 好",
+      "explanationVi": "Thêm một động từ hoặc tính từ ngay sau động từ chính để nói KẾT QUẢ của hành động. Phủ định dùng 没: 没做完, 没听懂.",
+      "examples": [
+        {
+          "hanzi": "你看完那本书了吗？",
+          "pinyin": "nǐ kàn wán nà běn shū le ma?",
+          "vi": "Bạn đọc xong quyển sách đó chưa?"
+        },
+        {
+          "hanzi": "我没听懂老师说的话。",
+          "pinyin": "wǒ méi tīng dǒng lǎo shī shuō de huà.",
+          "vi": "Tôi không nghe hiểu lời thầy nói."
+        },
+        {
+          "hanzi": "你写错了一个字。",
+          "pinyin": "nǐ xiě cuò le yí ge zì.",
+          "vi": "Bạn viết sai một chữ."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g18",
+      "lessonId": "hsk2-l09",
+      "title": "Số thứ tự với 第",
+      "pattern": "第 + số từ + (lượng từ)",
+      "explanationVi": "Thêm 第 trước số để tạo số thứ tự: thứ nhất, thứ hai…",
+      "examples": [
+        {
+          "hanzi": "他是第一个到学校的。",
+          "pinyin": "tā shì dì yī ge dào xué xiào de.",
+          "vi": "Anh ấy là người đầu tiên đến trường."
+        },
+        {
+          "hanzi": "今天学习第三课。",
+          "pinyin": "jīn tiān xué xí dì sān kè.",
+          "vi": "Hôm nay học bài 3."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g19",
+      "lessonId": "hsk2-l10",
+      "title": "Khuyên ngăn với 别",
+      "pattern": "别 + động từ + (了)",
+      "explanationVi": "Bảo người khác đừng làm gì. Thêm 了 ở cuối khi muốn họ dừng việc đang làm: \"đừng… nữa\". 不要…了 có nghĩa tương tự.",
+      "examples": [
+        {
+          "hanzi": "别看电视了，去睡觉吧。",
+          "pinyin": "bié kàn diàn shì le, qù shuì jiào ba.",
+          "vi": "Đừng xem tivi nữa, đi ngủ đi."
+        },
+        {
+          "hanzi": "上课的时候别玩手机。",
+          "pinyin": "shàng kè de shí hou bié wán shǒu jī.",
+          "vi": "Trong giờ học đừng chơi điện thoại."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g20",
+      "lessonId": "hsk2-l10",
+      "title": "Đang làm gì với 正在",
+      "pattern": "正在 + động từ + (呢)",
+      "explanationVi": "正在 đặt trước động từ, chỉ hành động đang diễn ra. Có thể thêm 呢 cuối câu, hoặc chỉ dùng 在.",
+      "examples": [
+        {
+          "hanzi": "哥哥正在打电话呢。",
+          "pinyin": "gē ge zhèng zài dǎ diàn huà ne.",
+          "vi": "Anh trai đang gọi điện thoại."
+        },
+        {
+          "hanzi": "我到的时候，他们正在吃饭。",
+          "pinyin": "wǒ dào de shí hou, tā men zhèng zài chī fàn.",
+          "vi": "Lúc tôi đến, họ đang ăn cơm."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g21",
+      "lessonId": "hsk2-l11",
+      "title": "Câu so sánh với 比",
+      "pattern": "A + 比 + B + tính từ + (mức chênh)",
+      "explanationVi": "\"A … hơn B\". KHÔNG dùng 很, 非常 trước tính từ. Muốn nói hơn bao nhiêu thì thêm số lượng, 一点 (một chút) hoặc 多 了 (nhiều). Phủ định: A 没有 B + tính từ.",
+      "examples": [
+        {
+          "hanzi": "今天比昨天冷。",
+          "pinyin": "jīn tiān bǐ zuó tiān lěng.",
+          "vi": "Hôm nay lạnh hơn hôm qua."
+        },
+        {
+          "hanzi": "哥哥比我大三岁。",
+          "pinyin": "gē ge bǐ wǒ dà sān suì.",
+          "vi": "Anh trai lớn hơn tôi ba tuổi."
+        },
+        {
+          "hanzi": "我没有他高。",
+          "pinyin": "wǒ méi yǒu tā gāo.",
+          "vi": "Tôi không cao bằng anh ấy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g22",
+      "lessonId": "hsk2-l11",
+      "title": "Phỏng đoán với 可能",
+      "pattern": "可能 + động từ / 可能 + chủ ngữ + động từ",
+      "explanationVi": "可能 nghĩa là \"có lẽ, có thể\", nêu một khả năng chưa chắc chắn.",
+      "examples": [
+        {
+          "hanzi": "他可能在家。",
+          "pinyin": "tā kě néng zài jiā.",
+          "vi": "Có lẽ anh ấy ở nhà."
+        },
+        {
+          "hanzi": "她可能不来了。",
+          "pinyin": "tā kě néng bù lái le.",
+          "vi": "Có lẽ cô ấy không đến nữa."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g23",
+      "lessonId": "hsk2-l12",
+      "title": "Bổ ngữ trạng thái với 得",
+      "pattern": "Động từ + 得 + (很) + tính từ",
+      "explanationVi": "Đánh giá hành động được thực hiện ra sao. Phủ định đặt 不 sau 得: 说得不好. Nếu có tân ngữ, lặp lại động từ: 他说汉语说得很好.",
+      "examples": [
+        {
+          "hanzi": "你说得很好。",
+          "pinyin": "nǐ shuō de hěn hǎo.",
+          "vi": "Bạn nói rất tốt."
+        },
+        {
+          "hanzi": "他今天起得很早。",
+          "pinyin": "tā jīn tiān qǐ de hěn zǎo.",
+          "vi": "Hôm nay anh ấy dậy rất sớm."
+        },
+        {
+          "hanzi": "她写汉字写得不快。",
+          "pinyin": "tā xiě hàn zì xiě de bú kuài.",
+          "vi": "Cô ấy viết chữ Hán không nhanh."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g24",
+      "lessonId": "hsk2-l12",
+      "title": "So sánh cách làm: 比 + 得",
+      "pattern": "A + 比 + B + động từ + 得 + tính từ",
+      "explanationVi": "Kết hợp 比 với bổ ngữ 得 để so sánh cách thực hiện hành động. Cũng có thể nói A + động từ + 得 + 比 + B + tính từ.",
+      "examples": [
+        {
+          "hanzi": "他比我跑得快。",
+          "pinyin": "tā bǐ wǒ pǎo de kuài.",
+          "vi": "Anh ấy chạy nhanh hơn tôi."
+        },
+        {
+          "hanzi": "妹妹唱得比我好。",
+          "pinyin": "mèi mei chàng de bǐ wǒ hǎo.",
+          "vi": "Em gái hát hay hơn tôi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g25",
+      "lessonId": "hsk2-l13",
+      "title": "Trạng thái kéo dài với 着",
+      "pattern": "Động từ + 着",
+      "explanationVi": "着 đứng ngay sau động từ, diễn tả trạng thái đang được giữ nguyên (cửa mở, đang ngồi, đang mặc). Phủ định: 没(有) + động từ + 着.",
+      "examples": [
+        {
+          "hanzi": "他在门外站着。",
+          "pinyin": "tā zài mén wài zhàn zhe.",
+          "vi": "Anh ấy đang đứng ngoài cửa."
+        },
+        {
+          "hanzi": "她穿着一件红衣服。",
+          "pinyin": "tā chuān zhe yí jiàn hóng yī fu.",
+          "vi": "Cô ấy đang mặc một chiếc áo đỏ."
+        },
+        {
+          "hanzi": "门没开着。",
+          "pinyin": "mén méi kāi zhe.",
+          "vi": "Cửa không mở."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g26",
+      "lessonId": "hsk2-l13",
+      "title": "Chỉ hướng với 往",
+      "pattern": "往 + phương hướng / nơi chốn + động từ",
+      "explanationVi": "Chỉ hướng của chuyển động: rẽ trái, đi về phía trước.",
+      "examples": [
+        {
+          "hanzi": "往右走就到了。",
+          "pinyin": "wǎng yòu zǒu jiù dào le.",
+          "vi": "Đi về bên phải là đến."
+        },
+        {
+          "hanzi": "请往里走。",
+          "pinyin": "qǐng wǎng lǐ zǒu.",
+          "vi": "Mời đi vào trong."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g27",
+      "lessonId": "hsk2-l14",
+      "title": "Kinh nghiệm với 过",
+      "pattern": "Động từ + 过",
+      "explanationVi": "过 sau động từ nói rằng đã TỪNG làm việc đó ít nhất một lần. Phủ định: 没(有) + động từ + 过. Khác với 了 (đã xong một việc cụ thể).",
+      "examples": [
+        {
+          "hanzi": "你吃过中国菜吗？",
+          "pinyin": "nǐ chī guo Zhōng guó cài ma?",
+          "vi": "Bạn đã từng ăn món Trung Quốc chưa?"
+        },
+        {
+          "hanzi": "我没坐过飞机。",
+          "pinyin": "wǒ méi zuò guo fēi jī.",
+          "vi": "Tôi chưa từng đi máy bay."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g28",
+      "lessonId": "hsk2-l14",
+      "title": "虽然…但是… (tuy… nhưng…)",
+      "pattern": "虽然 + vế 1 , 但是 + vế 2",
+      "explanationVi": "Nối hai ý trái ngược. Trong tiếng Trung thường dùng đủ cả cặp; 但是 không nên bỏ.",
+      "examples": [
+        {
+          "hanzi": "虽然下雨，但是他来了。",
+          "pinyin": "suī rán xià yǔ, dàn shì tā lái le.",
+          "vi": "Tuy trời mưa nhưng anh ấy vẫn đến."
+        },
+        {
+          "hanzi": "汉字虽然很难，但是很有意思。",
+          "pinyin": "hàn zì suī rán hěn nán, dàn shì hěn yǒu yì si.",
+          "vi": "Chữ Hán tuy khó nhưng rất thú vị."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g29",
+      "lessonId": "hsk2-l15",
+      "title": "Việc sắp xảy ra: 要…了",
+      "pattern": "(快 / 就) 要 + động từ + 了",
+      "explanationVi": "Diễn tả việc sắp xảy ra. 快要…了 và 就要…了 cùng nghĩa, nhưng nếu có thời gian cụ thể đứng trước thì chỉ dùng 就要…了.",
+      "examples": [
+        {
+          "hanzi": "要下雨了，我们走吧。",
+          "pinyin": "yào xià yǔ le, wǒ men zǒu ba.",
+          "vi": "Sắp mưa rồi, chúng ta đi thôi."
+        },
+        {
+          "hanzi": "火车就要开了。",
+          "pinyin": "huǒ chē jiù yào kāi le.",
+          "vi": "Tàu sắp chạy rồi."
+        },
+        {
+          "hanzi": "我明天就要回家了。",
+          "pinyin": "wǒ míng tiān jiù yào huí jiā le.",
+          "vi": "Ngày mai tôi về nhà rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-g30",
+      "lessonId": "hsk2-l15",
+      "title": "都…了 (đã… rồi mà)",
+      "pattern": "都 + thời gian / tuổi / số lượng + 了",
+      "explanationVi": "Nhấn mạnh \"đã đến mức đó rồi\", thường tỏ ý muộn, nhiều hoặc sốt ruột.",
+      "examples": [
+        {
+          "hanzi": "都八点了，快起床！",
+          "pinyin": "dōu bā diǎn le, kuài qǐ chuáng!",
+          "vi": "Đã 8 giờ rồi, dậy mau!"
+        },
+        {
+          "hanzi": "他都三十岁了。",
+          "pinyin": "tā dōu sān shí suì le.",
+          "vi": "Anh ấy đã 30 tuổi rồi đấy."
+        }
+      ]
+    }
+  ]
+}

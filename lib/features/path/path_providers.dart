@@ -6,6 +6,23 @@ import '../../data/providers.dart';
 
 part 'path_providers.g.dart';
 
+/// Các cấp HSK có bài học, lấy từ nội dung nên thêm cấp mới không phải sửa code.
+@riverpod
+Stream<List<int>> availableLevels(Ref ref) =>
+    ref.watch(lessonRepositoryProvider).watchLevels();
+
+/// Cấp HSK đang chọn ở tab Học, được nhớ qua các lần mở app.
+@Riverpod(keepAlive: true)
+class SelectedLevel extends _$SelectedLevel {
+  @override
+  Future<int> build() => ref.watch(settingsRepositoryProvider).selectedLevel();
+
+  Future<void> select(int level) async {
+    state = AsyncData(level);
+    await ref.read(settingsRepositoryProvider).setSelectedLevel(level);
+  }
+}
+
 @riverpod
 Stream<List<LessonNode>> lessonPath(Ref ref, int level) =>
     ref.watch(lessonRepositoryProvider).watchPath(level);

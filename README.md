@@ -73,10 +73,23 @@ firestore.rules   quyền Firestore: ai cũng đọc, chỉ admin ghi
   importer đụng tới, và chỉ tham chiếu nội dung qua id chuỗi ổn định (`hsk1-001`), nên
   cập nhật nội dung không làm mất tiến độ.
 
-### Thêm cấp độ mới (vd HSK2)
+### Soạn nội dung HSK2, HSK3
 
-1. Tạo `assets/content/hsk2/` với `words.json` (+ `lessons.json`, `grammar.json`), `"level": 2`.
-2. Thêm dòng `- assets/content/hsk2/` vào mục `assets` trong `pubspec.yaml`
+Hai cấp này soạn ở `tool/content/hsk<N>.txt` (quy ước ghi trong `tool/gen_content.py`).
+Đừng sửa thẳng file JSON vì lần dựng sau sẽ ghi đè. Sửa xong chạy:
+
+```bash
+pip install pypinyin
+python tool/gen_content.py graphics.txt   # dựng JSON, sinh pinyin, báo lỗi nội dung
+python tool/gen_strokes.py graphics.txt   # bổ sung nét cho chữ mới
+```
+
+Sửa nội dung đã phát hành thì nhớ tăng `CONTENT_VERSION` trong script.
+
+### Thêm cấp độ mới (vd HSK4)
+
+1. Tạo `assets/content/hsk4/` với `words.json` (+ `lessons.json`, `grammar.json`), `"level": 4`.
+2. Thêm dòng `- assets/content/hsk4/` vào mục `assets` trong `pubspec.yaml`
    (Flutter bắt buộc khai báo từng thư mục asset). Không cần sửa code Dart.
 
 ### Quy ước pinyin trong nội dung
@@ -98,7 +111,8 @@ trong sách giáo khoa (`bú shì`, `yí ge`).
 
 ## Bài học & viết chữ
 
-- HSK1 gồm 15 bài / 153 từ. Mỗi bài 5 bước: Từ mới → Ngữ pháp → Hội thoại → Luyện tập
+- HSK1 có 15 bài / 153 từ, HSK2 có 15 bài / 150 từ, HSK3 có 20 bài / 303 từ. Đổi cấp ở
+  đầu tab Học; cấp nào cũng mở sẵn bài 1. Mỗi bài 5 bước: Từ mới → Ngữ pháp → Hội thoại → Luyện tập
   → Kiểm tra (10 câu). Đạt từ 80% thì mở khoá bài sau và từ của bài tự vào bộ thẻ ôn
   tập (từ cần viết có thêm thẻ **viết**).
 - `lessons.json` chứa hội thoại và câu đã tách từ (`sentences.tokens`) cho bài sắp xếp câu.

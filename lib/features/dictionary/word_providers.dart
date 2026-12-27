@@ -10,9 +10,9 @@ part 'word_providers.g.dart';
 Stream<Word?> word(Ref ref, String id) =>
     ref.watch(wordRepositoryProvider).watchWord(id);
 
+/// Tổng số từ của mọi cấp độ.
 @riverpod
-Stream<List<Word>> wordsByLevel(Ref ref, int level) =>
-    ref.watch(wordRepositoryProvider).watchByLevel(level);
+Stream<int> wordTotal(Ref ref) => ref.watch(wordRepositoryProvider).watchCount();
 
 @Riverpod(keepAlive: true)
 Stream<List<SearchEntry<Word>>> searchIndex(Ref ref) =>

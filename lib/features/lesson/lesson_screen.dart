@@ -73,7 +73,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   @override
   Widget build(BuildContext context) {
     final detail = ref.watch(lessonDetailProvider(widget.lessonId));
-    final pool = ref.watch(levelWordsProvider(1));
+    // Đáp án nhiễu lấy cùng cấp với bài đang học.
+    final level = detail.value?.lesson.level;
+    final words = level == null ? null : ref.watch(levelWordsProvider(level)).value;
     final title = detail.value?.lesson.title ?? '';
 
     return PopScope(
@@ -96,7 +98,6 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         body: AsyncValueView(
           value: detail,
           data: (d) {
-            final words = pool.value;
             if (words == null) return const Center(child: CircularProgressIndicator());
             _practice ??= _planner.practice(d, pool: words);
             _quiz ??= _planner.quiz(d, pool: words);

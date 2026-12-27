@@ -17,7 +17,8 @@ abstract final class S {
   static const comingSoon = 'Sắp có';
 
   // Học
-  static const learnTitle = 'Lộ trình HSK 1';
+  static String learnTitle(int level) => 'Lộ trình ${levelName(level)}';
+  static String levelName(int level) => 'HSK $level';
   static String lessonNumber(int n) => 'Bài $n';
   static String wordCount(int n) => '$n từ';
 
@@ -210,8 +211,8 @@ abstract final class S {
   // Onboarding
   static const welcomeTitle = 'Chào mừng đến Simple Chinese';
   static const welcomeBody =
-      'Học tiếng Trung HSK1 từ con số 0: phát âm, chữ Hán, từ vựng và hội thoại. '
-      'Chạy hoàn toàn offline — dữ liệu chỉ nằm trên máy bạn.';
+      'Học tiếng Trung từ con số 0 tới HSK 3: phát âm, chữ Hán, từ vựng và hội thoại. '
+      'Học được cả khi không có mạng.';
   static const goalTitle = 'Mục tiêu mỗi ngày';
   static const goalBody = 'Bạn muốn học bao nhiêu thẻ mới mỗi ngày? Có thể đổi sau trong tab Tôi.';
   static const goalOptions = {5: 'Nhẹ nhàng', 10: 'Vừa phải', 20: 'Chăm chỉ'};

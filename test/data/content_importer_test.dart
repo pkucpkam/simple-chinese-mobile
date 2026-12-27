@@ -179,21 +179,33 @@ void main() {
 
   test('nội dung thật trong assets hợp lệ và import được', () async {
     final report = await ContentImporter(db, DiskSource()).run();
-    expect(report.imported,
-        containsAll(['hsk1/words', 'hsk1/lessons', 'hsk1/grammar']));
+    expect(report.imported, containsAll([
+      for (final level in [1, 2, 3])
+        for (final kind in ['words', 'lessons', 'grammar']) 'hsk$level/$kind',
+    ]));
 
     final words = await db.select(db.words).get();
-    expect(words.length, greaterThanOrEqualTo(150), reason: 'đủ từ vựng HSK1');
+    for (final (level, minimum) in [(1, 150), (2, 150), (3, 300)]) {
+      expect(words.where((w) => w.level == level).length, greaterThanOrEqualTo(minimum),
+          reason: 'đủ từ vựng HSK$level');
+    }
     expect(words.map((w) => w.id).toSet(), hasLength(words.length), reason: 'id trùng');
     expect(words.map((w) => w.hanzi).toSet(), hasLength(words.length), reason: 'từ trùng');
 
     final lessons = await db.select(db.lessons).get();
-    expect(lessons, hasLength(15));
+    expect(lessons, hasLength(15 + 15 + 20));
     for (final l in lessons) {
       final json = jsonDecode(l.contentJson) as Map<String, dynamic>;
       expect(json['dialogue'], isNotEmpty, reason: '${l.id} thiếu hội thoại');
       expect(json['sentences'], isNotEmpty, reason: '${l.id} thiếu câu sắp xếp');
+      expect(words.where((w) => w.lessonId == l.id), isNotEmpty, reason: '${l.id} thiếu từ');
     }
+
+    final grammar = await db.select(db.grammarPoints).get();
+    // hsk1-l14 cố ý không có ngữ pháp mới.
+    expect(grammar.map((g) => g.lessonId).toSet(),
+        lessons.map((l) => l.id).where((id) => id != 'hsk1-l14').toSet(),
+        reason: 'bài thiếu ngữ pháp');
 
     final lessonIds = (await db.select(db.lessons).get()).map((l) => l.id).toSet();
     for (final w in words) {

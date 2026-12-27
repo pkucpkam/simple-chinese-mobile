@@ -55,6 +55,15 @@ class LessonRepository {
           .watch()
           .map((rows) => rows.map(_toSummary).toList());
 
+  /// Các cấp HSK đang có bài học, tăng dần.
+  Stream<List<int>> watchLevels() {
+    final level = _db.lessons.level;
+    final query = _db.selectOnly(_db.lessons, distinct: true)
+      ..addColumns([level])
+      ..orderBy([OrderingTerm(expression: level)]);
+    return query.watch().map((rows) => [for (final row in rows) row.read(level)!]);
+  }
+
   /// Lộ trình: bài học + tiến độ + trạng thái khoá. Phát lại khi tiến độ đổi.
   Stream<List<LessonNode>> watchPath(int level) {
     final trigger = _db

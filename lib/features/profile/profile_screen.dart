@@ -30,7 +30,7 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final mode = ref.watch(themeModeControllerProvider).value ?? ThemeMode.system;
-    final wordCount = ref.watch(wordsByLevelProvider(1)).value?.length ?? 0;
+    final wordCount = ref.watch(wordTotalProvider).value ?? 0;
     final stats = ref.watch(profileStatsProvider);
     final tones = context.toneColors;
     final today = AppClock.now();

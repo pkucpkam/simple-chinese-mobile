@@ -18,13 +18,6 @@ class WordRepository {
           .watchSingleOrNull()
           .map((row) => row == null ? null : toWord(row));
 
-  Stream<List<Word>> watchByLevel(int level) =>
-      (_db.select(_db.words)
-            ..where((t) => t.level.equals(level))
-            ..orderBy([(t) => OrderingTerm(expression: t.id)]))
-          .watch()
-          .map((rows) => rows.map(toWord).toList());
-
   Future<List<Word>> byLesson(String lessonId) async {
     final rows = await (_db.select(_db.words)
           ..where((t) => t.lessonId.equals(lessonId))
@@ -40,6 +33,8 @@ class WordRepository {
         .get();
     return rows.map(toWord).toList();
   }
+
+  Stream<int> watchCount() => _db.words.count().watchSingle();
 
   Future<int> count() => _db.words.count().getSingle();
 

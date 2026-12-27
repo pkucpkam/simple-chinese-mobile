@@ -44,6 +44,13 @@ void main() {
     expect(find.text('Xin chào'), findsOneWidget);
     expect(find.byIcon(Icons.lock_rounded), findsWidgets);
 
+    // Đổi sang HSK 3: vào học được ngay bài 1, không phải qua cấp dưới.
+    await tester.tap(find.text('HSK 3'));
+    await settle(tester);
+    expect(find.text('Lộ trình HSK 3'), findsOneWidget);
+    expect(find.text('Cuối tuần này'), findsOneWidget);
+    expect(await tester.runAsync(() => SettingsRepository(db).selectedLevel()), 3);
+
     // Tab Tra cứu → mở Chi tiết từ.
     await tester.tap(find.text('Tra cứu'));
     await settle(tester);

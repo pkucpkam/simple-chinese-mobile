@@ -8,6 +8,94 @@ part of 'path_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Các cấp HSK có bài học, lấy từ nội dung nên thêm cấp mới không phải sửa code.
+
+@ProviderFor(availableLevels)
+final availableLevelsProvider = AvailableLevelsProvider._();
+
+/// Các cấp HSK có bài học, lấy từ nội dung nên thêm cấp mới không phải sửa code.
+
+final class AvailableLevelsProvider
+    extends
+        $FunctionalProvider<AsyncValue<List<int>>, List<int>, Stream<List<int>>>
+    with $FutureModifier<List<int>>, $StreamProvider<List<int>> {
+  /// Các cấp HSK có bài học, lấy từ nội dung nên thêm cấp mới không phải sửa code.
+  AvailableLevelsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'availableLevelsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$availableLevelsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<int>> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<int>> create(Ref ref) {
+    return availableLevels(ref);
+  }
+}
+
+String _$availableLevelsHash() => r'c821e14034dede9bf359c9a23b97dcf19c8e8265';
+
+/// Cấp HSK đang chọn ở tab Học, được nhớ qua các lần mở app.
+
+@ProviderFor(SelectedLevel)
+final selectedLevelProvider = SelectedLevelProvider._();
+
+/// Cấp HSK đang chọn ở tab Học, được nhớ qua các lần mở app.
+final class SelectedLevelProvider
+    extends $AsyncNotifierProvider<SelectedLevel, int> {
+  /// Cấp HSK đang chọn ở tab Học, được nhớ qua các lần mở app.
+  SelectedLevelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectedLevelProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$selectedLevelHash();
+
+  @$internal
+  @override
+  SelectedLevel create() => SelectedLevel();
+}
+
+String _$selectedLevelHash() => r'11e1b8229f483ca8d808df55e765c100e25ae6cf';
+
+/// Cấp HSK đang chọn ở tab Học, được nhớ qua các lần mở app.
+
+abstract class _$SelectedLevel extends $AsyncNotifier<int> {
+  FutureOr<int> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<int>, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<int>, int>,
+              AsyncValue<int>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}
 
 @ProviderFor(lessonPath)
 final lessonPathProvider = LessonPathFamily._();

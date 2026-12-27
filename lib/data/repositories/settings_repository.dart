@@ -15,6 +15,7 @@ class SettingsRepository {
   static const _reminderEnabled = 'reminder_enabled';
   static const _reminderTime = 'reminder_time';
   static const _onboardingDone = 'onboarding_done';
+  static const _selectedLevel = 'selected_level';
   static const defaultReminder = TimeOfDay(hour: 20, minute: 0);
 
   Future<String?> _get(String key) async {
@@ -57,6 +58,11 @@ class SettingsRepository {
   Future<void> setReminderTime(TimeOfDay t) => _set(
       _reminderTime,
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}');
+
+  /// Cấp HSK đang xem ở tab Học.
+  Future<int> selectedLevel() async => int.tryParse(await _get(_selectedLevel) ?? '') ?? 1;
+
+  Future<void> setSelectedLevel(int level) => _set(_selectedLevel, '$level');
 
   /// Đã qua màn giới thiệu chưa. Người dùng cũ (đã có thẻ) coi như đã xong.
   Future<bool> onboardingDone() async {

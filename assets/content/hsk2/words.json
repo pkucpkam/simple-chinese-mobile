@@ -1,0 +1,3366 @@
+{
+  "contentVersion": 1,
+  "level": 2,
+  "items": [
+    {
+      "id": "hsk2-001",
+      "hanzi": "旅游",
+      "pinyin": "lǚ yóu",
+      "hanViet": "lữ du",
+      "meaningVi": "du lịch",
+      "lessonId": "hsk2-l01",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我很喜欢旅游。",
+          "pinyin": "wǒ hěn xǐ huan lǚ yóu.",
+          "vi": "Tôi rất thích du lịch."
+        },
+        {
+          "hanzi": "你喜欢旅游吗？",
+          "pinyin": "nǐ xǐ huan lǚ yóu ma?",
+          "vi": "Bạn có thích du lịch không?"
+        },
+        {
+          "hanzi": "他要去中国旅游。",
+          "pinyin": "tā yào qù Zhōng guó lǚ yóu.",
+          "vi": "Anh ấy muốn đi Trung Quốc du lịch."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-002",
+      "hanzi": "觉得",
+      "pinyin": "jué de",
+      "hanViet": "giác đắc",
+      "meaningVi": "cảm thấy, cho rằng",
+      "lessonId": "hsk2-l01",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我觉得这个菜很好吃。",
+          "pinyin": "wǒ jué de zhè ge cài hěn hǎo chī.",
+          "vi": "Tôi thấy món này rất ngon."
+        },
+        {
+          "hanzi": "我觉得北京很漂亮，也很大。",
+          "pinyin": "wǒ jué de Běi jīng hěn piào liang, yě hěn dà.",
+          "vi": "Tôi thấy Bắc Kinh rất đẹp, cũng rất lớn."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-003",
+      "hanzi": "最",
+      "pinyin": "zuì",
+      "hanViet": "tối",
+      "meaningVi": "nhất",
+      "lessonId": "hsk2-l01",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我最喜欢吃苹果。",
+          "pinyin": "wǒ zuì xǐ huan chī píng guǒ.",
+          "vi": "Tôi thích ăn táo nhất."
+        },
+        {
+          "hanzi": "这本书最好。",
+          "pinyin": "zhè běn shū zuì hǎo.",
+          "vi": "Quyển sách này hay nhất."
+        },
+        {
+          "hanzi": "你最想去哪儿？",
+          "pinyin": "nǐ zuì xiǎng qù nǎr?",
+          "vi": "Bạn muốn đi đâu nhất?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-004",
+      "hanzi": "为什么",
+      "pinyin": "wèi shén me",
+      "hanViet": "vị thậm ma",
+      "meaningVi": "tại sao",
+      "lessonId": "hsk2-l01",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "你为什么不吃饭？",
+          "pinyin": "nǐ wèi shén me bù chī fàn?",
+          "vi": "Tại sao bạn không ăn cơm?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-005",
+      "hanzi": "也",
+      "pinyin": "yě",
+      "hanViet": "dã",
+      "meaningVi": "cũng",
+      "lessonId": "hsk2-l01",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他也是学生。",
+          "pinyin": "tā yě shì xué sheng.",
+          "vi": "Anh ấy cũng là học sinh."
+        },
+        {
+          "hanzi": "我也想去！",
+          "pinyin": "wǒ yě xiǎng qù!",
+          "vi": "Tôi cũng muốn đi!"
+        },
+        {
+          "hanzi": "我觉得北京很漂亮，也很大。",
+          "pinyin": "wǒ jué de Běi jīng hěn piào liang, yě hěn dà.",
+          "vi": "Tôi thấy Bắc Kinh rất đẹp, cũng rất lớn."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-006",
+      "hanzi": "运动",
+      "pinyin": "yùn dòng",
+      "hanViet": "vận động",
+      "meaningVi": "thể thao; tập thể thao",
+      "lessonId": "hsk2-l01",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "他每天都运动。",
+          "pinyin": "tā měi tiān dōu yùn dòng.",
+          "vi": "Ngày nào anh ấy cũng tập thể thao."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-007",
+      "hanzi": "踢足球",
+      "pinyin": "tī zú qiú",
+      "hanViet": "thích túc cầu",
+      "meaningVi": "đá bóng",
+      "lessonId": "hsk2-l01",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "下午我们去踢足球吧。",
+          "pinyin": "xià wǔ wǒ men qù tī zú qiú ba.",
+          "vi": "Chiều nay chúng ta đi đá bóng đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-008",
+      "hanzi": "一起",
+      "pinyin": "yì qǐ",
+      "hanViet": "nhất khởi",
+      "meaningVi": "cùng nhau",
+      "lessonId": "hsk2-l01",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我们一起去学校。",
+          "pinyin": "wǒ men yì qǐ qù xué xiào.",
+          "vi": "Chúng ta cùng đến trường."
+        },
+        {
+          "hanzi": "好，我们九月一起去玩吧。",
+          "pinyin": "hǎo, wǒ men jiǔ yuè yì qǐ qù wán ba.",
+          "vi": "Được, tháng 9 chúng ta cùng đi chơi nhé."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-009",
+      "hanzi": "要",
+      "pinyin": "yào",
+      "hanViet": "yếu",
+      "meaningVi": "muốn, cần; sắp",
+      "lessonId": "hsk2-l01",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我要去买东西。",
+          "pinyin": "wǒ yào qù mǎi dōng xi.",
+          "vi": "Tôi muốn đi mua đồ."
+        },
+        {
+          "hanzi": "我要学习汉语。",
+          "pinyin": "wǒ yào xué xí hàn yǔ.",
+          "vi": "Tôi muốn học tiếng Trung."
+        },
+        {
+          "hanzi": "他要去中国旅游。",
+          "pinyin": "tā yào qù Zhōng guó lǚ yóu.",
+          "vi": "Anh ấy muốn đi Trung Quốc du lịch."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-010",
+      "hanzi": "玩",
+      "pinyin": "wán",
+      "hanViet": "ngoạn",
+      "meaningVi": "chơi",
+      "lessonId": "hsk2-l01",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "孩子在外面玩。",
+          "pinyin": "hái zi zài wài miàn wán.",
+          "vi": "Đứa trẻ đang chơi ở bên ngoài."
+        },
+        {
+          "hanzi": "好，我们九月一起去玩吧。",
+          "pinyin": "hǎo, wǒ men jiǔ yuè yì qǐ qù wán ba.",
+          "vi": "Được, tháng 9 chúng ta cùng đi chơi nhé."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-011",
+      "hanzi": "早上",
+      "pinyin": "zǎo shang",
+      "hanViet": "tảo thượng",
+      "meaningVi": "buổi sáng (sớm)",
+      "lessonId": "hsk2-l02",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "早上好！",
+          "pinyin": "zǎo shang hǎo!",
+          "vi": "Chào buổi sáng!"
+        },
+        {
+          "hanzi": "爸爸早上去跑步。",
+          "pinyin": "bà ba zǎo shang qù pǎo bù.",
+          "vi": "Buổi sáng bố đi chạy bộ."
+        },
+        {
+          "hanzi": "我每天早上六点起床。",
+          "pinyin": "wǒ měi tiān zǎo shang liù diǎn qǐ chuáng.",
+          "vi": "Sáng nào tôi cũng dậy lúc 6 giờ."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-012",
+      "hanzi": "每",
+      "pinyin": "měi",
+      "hanViet": "mỗi",
+      "meaningVi": "mỗi, mọi",
+      "lessonId": "hsk2-l02",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我每天学习两个小时。",
+          "pinyin": "wǒ měi tiān xué xí liǎng ge xiǎo shí.",
+          "vi": "Mỗi ngày tôi học hai tiếng."
+        },
+        {
+          "hanzi": "他每天都跑步。",
+          "pinyin": "tā měi tiān dōu pǎo bù.",
+          "vi": "Ngày nào anh ấy cũng chạy bộ."
+        },
+        {
+          "hanzi": "每个学生都有书。",
+          "pinyin": "měi ge xué sheng dōu yǒu shū.",
+          "vi": "Học sinh nào cũng có sách."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-013",
+      "hanzi": "起床",
+      "pinyin": "qǐ chuáng",
+      "hanViet": "khởi sàng",
+      "meaningVi": "thức dậy, ra khỏi giường",
+      "lessonId": "hsk2-l02",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你几点起床？",
+          "pinyin": "nǐ jǐ diǎn qǐ chuáng?",
+          "vi": "Bạn dậy lúc mấy giờ?"
+        },
+        {
+          "hanzi": "起床后做什么？",
+          "pinyin": "qǐ chuáng hòu zuò shén me?",
+          "vi": "Dậy rồi bạn làm gì?"
+        },
+        {
+          "hanzi": "你每天几点起床？",
+          "pinyin": "nǐ měi tiān jǐ diǎn qǐ chuáng?",
+          "vi": "Mỗi ngày bạn dậy lúc mấy giờ?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-014",
+      "hanzi": "跑步",
+      "pinyin": "pǎo bù",
+      "hanViet": "bào bộ",
+      "meaningVi": "chạy bộ",
+      "lessonId": "hsk2-l02",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "爸爸早上去跑步。",
+          "pinyin": "bà ba zǎo shang qù pǎo bù.",
+          "vi": "Buổi sáng bố đi chạy bộ."
+        },
+        {
+          "hanzi": "他每天都跑步。",
+          "pinyin": "tā měi tiān dōu pǎo bù.",
+          "vi": "Ngày nào anh ấy cũng chạy bộ."
+        },
+        {
+          "hanzi": "我去跑步。你呢？",
+          "pinyin": "wǒ qù pǎo bù. nǐ ne?",
+          "vi": "Tôi đi chạy bộ. Còn bạn?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-015",
+      "hanzi": "身体",
+      "pinyin": "shēn tǐ",
+      "hanViet": "thân thể",
+      "meaningVi": "cơ thể, sức khỏe",
+      "lessonId": "hsk2-l02",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "爸爸身体很好。",
+          "pinyin": "bà ba shēn tǐ hěn hǎo.",
+          "vi": "Sức khỏe của bố rất tốt."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-016",
+      "hanzi": "生病",
+      "pinyin": "shēng bìng",
+      "hanViet": "sinh bệnh",
+      "meaningVi": "bị ốm",
+      "lessonId": "hsk2-l02",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "她生病了，没来学校。",
+          "pinyin": "tā shēng bìng le, méi lái xué xiào.",
+          "vi": "Cô ấy ốm rồi, không đến trường."
+        },
+        {
+          "hanzi": "我昨天生病了，很累。",
+          "pinyin": "wǒ zuó tiān shēng bìng le, hěn lèi.",
+          "vi": "Hôm qua tôi bị ốm, mệt lắm."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-017",
+      "hanzi": "药",
+      "pinyin": "yào",
+      "hanViet": "dược",
+      "meaningVi": "thuốc",
+      "lessonId": "hsk2-l02",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "吃了药，我想睡觉。",
+          "pinyin": "chī le yào, wǒ xiǎng shuì jiào.",
+          "vi": "Uống thuốc xong, tôi muốn ngủ."
+        },
+        {
+          "hanzi": "你吃药，休息一下吧。",
+          "pinyin": "nǐ chī yào, xiū xi yí xià ba.",
+          "vi": "Bạn uống thuốc rồi nghỉ một chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-018",
+      "hanzi": "休息",
+      "pinyin": "xiū xi",
+      "hanViet": "hưu tức",
+      "meaningVi": "nghỉ ngơi",
+      "lessonId": "hsk2-l02",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你太累了，休息一下吧。",
+          "pinyin": "nǐ tài lèi le, xiū xi yí xià ba.",
+          "vi": "Bạn mệt quá rồi, nghỉ một chút đi."
+        },
+        {
+          "hanzi": "你吃药，休息一下吧。",
+          "pinyin": "nǐ chī yào, xiū xi yí xià ba.",
+          "vi": "Bạn uống thuốc rồi nghỉ một chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-019",
+      "hanzi": "高",
+      "pinyin": "gāo",
+      "hanViet": "cao",
+      "meaningVi": "cao",
+      "lessonId": "hsk2-l02",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他很高。",
+          "pinyin": "tā hěn gāo.",
+          "vi": "Anh ấy rất cao."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-020",
+      "hanzi": "累",
+      "pinyin": "lèi",
+      "hanViet": "lụy",
+      "meaningVi": "mệt",
+      "lessonId": "hsk2-l02",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天我很累。",
+          "pinyin": "jīn tiān wǒ hěn lèi.",
+          "vi": "Hôm nay tôi rất mệt."
+        },
+        {
+          "hanzi": "我昨天生病了，很累。",
+          "pinyin": "wǒ zuó tiān shēng bìng le, hěn lèi.",
+          "vi": "Hôm qua tôi bị ốm, mệt lắm."
+        },
+        {
+          "hanzi": "你太累了，休息一下吧。",
+          "pinyin": "nǐ tài lèi le, xiū xi yí xià ba.",
+          "vi": "Bạn mệt quá rồi, nghỉ một chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-021",
+      "hanzi": "颜色",
+      "pinyin": "yán sè",
+      "hanViet": "nhan sắc",
+      "meaningVi": "màu sắc",
+      "lessonId": "hsk2-l03",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你喜欢什么颜色？",
+          "pinyin": "nǐ xǐ huan shén me yán sè?",
+          "vi": "Bạn thích màu gì?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-022",
+      "hanzi": "红",
+      "pinyin": "hóng",
+      "hanViet": "hồng",
+      "meaningVi": "đỏ",
+      "lessonId": "hsk2-l03",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我买了一件红衣服。",
+          "pinyin": "wǒ mǎi le yí jiàn hóng yī fu.",
+          "vi": "Tôi đã mua một chiếc áo đỏ."
+        },
+        {
+          "hanzi": "我喜欢红的，不喜欢黑的。",
+          "pinyin": "wǒ xǐ huan hóng de, bù xǐ huan hēi de.",
+          "vi": "Tôi thích cái màu đỏ, không thích cái màu đen."
+        },
+        {
+          "hanzi": "红的是我的，黑的是他的。",
+          "pinyin": "hóng de shì wǒ de, hēi de shì tā de.",
+          "vi": "Cái màu đỏ là của tôi, cái màu đen là của anh ấy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-023",
+      "hanzi": "白",
+      "pinyin": "bái",
+      "hanViet": "bạch",
+      "meaningVi": "trắng",
+      "lessonId": "hsk2-l03",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这只猫是白的。",
+          "pinyin": "zhè zhī māo shì bái de.",
+          "vi": "Con mèo này màu trắng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-024",
+      "hanzi": "黑",
+      "pinyin": "hēi",
+      "hanViet": "hắc",
+      "meaningVi": "đen",
+      "lessonId": "hsk2-l03",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "他有一只黑狗。",
+          "pinyin": "tā yǒu yì zhī hēi gǒu.",
+          "vi": "Anh ấy có một con chó đen."
+        },
+        {
+          "hanzi": "我喜欢红的，不喜欢黑的。",
+          "pinyin": "wǒ xǐ huan hóng de, bù xǐ huan hēi de.",
+          "vi": "Tôi thích cái màu đỏ, không thích cái màu đen."
+        },
+        {
+          "hanzi": "红的是我的，黑的是他的。",
+          "pinyin": "hóng de shì wǒ de, hēi de shì tā de.",
+          "vi": "Cái màu đỏ là của tôi, cái màu đen là của anh ấy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-025",
+      "hanzi": "手表",
+      "pinyin": "shǒu biǎo",
+      "hanViet": "thủ biểu",
+      "meaningVi": "đồng hồ đeo tay",
+      "lessonId": "hsk2-l03",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "这个手表很贵。",
+          "pinyin": "zhè ge shǒu biǎo hěn guì.",
+          "vi": "Chiếc đồng hồ này rất đắt."
+        },
+        {
+          "hanzi": "这个手表是你的吗？",
+          "pinyin": "zhè ge shǒu biǎo shì nǐ de ma?",
+          "vi": "Chiếc đồng hồ này là của bạn à?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-026",
+      "hanzi": "手机",
+      "pinyin": "shǒu jī",
+      "hanViet": "thủ cơ",
+      "meaningVi": "điện thoại di động",
+      "lessonId": "hsk2-l03",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我的手机在哪儿？",
+          "pinyin": "wǒ de shǒu jī zài nǎr?",
+          "vi": "Điện thoại của tôi ở đâu?"
+        },
+        {
+          "hanzi": "旁边的手机呢？",
+          "pinyin": "páng biān de shǒu jī ne?",
+          "vi": "Còn chiếc điện thoại bên cạnh?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-027",
+      "hanzi": "铅笔",
+      "pinyin": "qiān bǐ",
+      "hanViet": "duyên bút",
+      "meaningVi": "bút chì",
+      "lessonId": "hsk2-l03",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "桌子上有三支铅笔。",
+          "pinyin": "zhuō zi shàng yǒu sān zhī qiān bǐ.",
+          "vi": "Trên bàn có ba cây bút chì."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-028",
+      "hanzi": "丈夫",
+      "pinyin": "zhàng fu",
+      "hanViet": "trượng phu",
+      "meaningVi": "chồng",
+      "lessonId": "hsk2-l03",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "她丈夫是医生。",
+          "pinyin": "tā zhàng fu shì yī shēng.",
+          "vi": "Chồng cô ấy là bác sĩ."
+        },
+        {
+          "hanzi": "不是，是我丈夫的。",
+          "pinyin": "bú shì, shì wǒ zhàng fu de.",
+          "vi": "Không, là của chồng tôi."
+        },
+        {
+          "hanzi": "看吧，是我丈夫送我的。",
+          "pinyin": "kàn ba, shì wǒ zhàng fu sòng wǒ de.",
+          "vi": "Xem đi, chồng tôi tặng tôi đấy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-029",
+      "hanzi": "旁边",
+      "pinyin": "páng biān",
+      "hanViet": "bàng biên",
+      "meaningVi": "bên cạnh",
+      "lessonId": "hsk2-l03",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "学校旁边有一个商店。",
+          "pinyin": "xué xiào páng biān yǒu yí ge shāng diàn.",
+          "vi": "Bên cạnh trường có một cửa hàng."
+        },
+        {
+          "hanzi": "旁边的手机呢？",
+          "pinyin": "páng biān de shǒu jī ne?",
+          "vi": "Còn chiếc điện thoại bên cạnh?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-030",
+      "hanzi": "一下",
+      "pinyin": "yí xià",
+      "hanViet": "nhất hạ",
+      "meaningVi": "một chút, một lát",
+      "lessonId": "hsk2-l03",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "请等一下。",
+          "pinyin": "qǐng děng yí xià.",
+          "vi": "Xin đợi một lát."
+        },
+        {
+          "hanzi": "我看一下。",
+          "pinyin": "wǒ kàn yí xià.",
+          "vi": "Để tôi xem một chút."
+        },
+        {
+          "hanzi": "你吃药，休息一下吧。",
+          "pinyin": "nǐ chī yào, xiū xi yí xià ba.",
+          "vi": "Bạn uống thuốc rồi nghỉ một chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-031",
+      "hanzi": "送",
+      "pinyin": "sòng",
+      "hanViet": "tống",
+      "meaningVi": "tặng; đưa, tiễn",
+      "lessonId": "hsk2-l03",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他送我一本书。",
+          "pinyin": "tā sòng wǒ yì běn shū.",
+          "vi": "Anh ấy tặng tôi một quyển sách."
+        },
+        {
+          "hanzi": "看吧，是我丈夫送我的。",
+          "pinyin": "kàn ba, shì wǒ zhàng fu sòng wǒ de.",
+          "vi": "Xem đi, chồng tôi tặng tôi đấy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-032",
+      "hanzi": "生日",
+      "pinyin": "shēng rì",
+      "hanViet": "sinh nhật",
+      "meaningVi": "sinh nhật",
+      "lessonId": "hsk2-l04",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天是我的生日。",
+          "pinyin": "jīn tiān shì wǒ de shēng rì.",
+          "vi": "Hôm nay là sinh nhật tôi."
+        },
+        {
+          "hanzi": "生日快乐！",
+          "pinyin": "shēng rì kuài lè!",
+          "vi": "Chúc mừng sinh nhật!"
+        },
+        {
+          "hanzi": "生日快乐！这是送给你的。",
+          "pinyin": "shēng rì kuài lè! zhè shì sòng gěi nǐ de.",
+          "vi": "Chúc mừng sinh nhật! Cái này tặng bạn."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-033",
+      "hanzi": "快乐",
+      "pinyin": "kuài lè",
+      "hanViet": "khoái lạc",
+      "meaningVi": "vui vẻ",
+      "lessonId": "hsk2-l04",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "生日快乐！",
+          "pinyin": "shēng rì kuài lè!",
+          "vi": "Chúc mừng sinh nhật!"
+        },
+        {
+          "hanzi": "生日快乐！这是送给你的。",
+          "pinyin": "shēng rì kuài lè! zhè shì sòng gěi nǐ de.",
+          "vi": "Chúc mừng sinh nhật! Cái này tặng bạn."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-034",
+      "hanzi": "给",
+      "pinyin": "gěi",
+      "hanViet": "cấp",
+      "meaningVi": "cho; đưa cho",
+      "lessonId": "hsk2-l04",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "妈妈给我一百块钱。",
+          "pinyin": "mā ma gěi wǒ yì bǎi kuài qián.",
+          "vi": "Mẹ cho tôi 100 đồng."
+        },
+        {
+          "hanzi": "生日快乐！这是送给你的。",
+          "pinyin": "shēng rì kuài lè! zhè shì sòng gěi nǐ de.",
+          "vi": "Chúc mừng sinh nhật! Cái này tặng bạn."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-035",
+      "hanzi": "晚上",
+      "pinyin": "wǎn shang",
+      "hanViet": "vãn thượng",
+      "meaningVi": "buổi tối",
+      "lessonId": "hsk2-l04",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "晚上我在家看电视。",
+          "pinyin": "wǎn shang wǒ zài jiā kàn diàn shì.",
+          "vi": "Buổi tối tôi xem tivi ở nhà."
+        },
+        {
+          "hanzi": "我非常喜欢！晚上来我家吃饭吧。",
+          "pinyin": "wǒ fēi cháng xǐ huan! wǎn shang lái wǒ jiā chī fàn ba.",
+          "vi": "Tôi thích lắm! Tối đến nhà tôi ăn cơm nhé."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-036",
+      "hanzi": "问",
+      "pinyin": "wèn",
+      "hanViet": "vấn",
+      "meaningVi": "hỏi",
+      "lessonId": "hsk2-l04",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我想问老师一个问题。",
+          "pinyin": "wǒ xiǎng wèn lǎo shī yí ge wèn tí.",
+          "vi": "Tôi muốn hỏi thầy một câu hỏi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-037",
+      "hanzi": "非常",
+      "pinyin": "fēi cháng",
+      "hanViet": "phi thường",
+      "meaningVi": "vô cùng, rất",
+      "lessonId": "hsk2-l04",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "他的汉语非常好。",
+          "pinyin": "tā de hàn yǔ fēi cháng hǎo.",
+          "vi": "Tiếng Trung của anh ấy vô cùng tốt."
+        },
+        {
+          "hanzi": "我非常喜欢！晚上来我家吃饭吧。",
+          "pinyin": "wǒ fēi cháng xǐ huan! wǎn shang lái wǒ jiā chī fàn ba.",
+          "vi": "Tôi thích lắm! Tối đến nhà tôi ăn cơm nhé."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-038",
+      "hanzi": "开始",
+      "pinyin": "kāi shǐ",
+      "hanViet": "khai thủy",
+      "meaningVi": "bắt đầu",
+      "lessonId": "hsk2-l04",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "电影七点开始。",
+          "pinyin": "diàn yǐng qī diǎn kāi shǐ.",
+          "vi": "Phim bắt đầu lúc 7 giờ."
+        },
+        {
+          "hanzi": "好，几点开始？",
+          "pinyin": "hǎo, jǐ diǎn kāi shǐ?",
+          "vi": "Được, mấy giờ bắt đầu?"
+        },
+        {
+          "hanzi": "七点，妈妈已经开始做菜了。",
+          "pinyin": "qī diǎn, mā ma yǐ jīng kāi shǐ zuò cài le.",
+          "vi": "7 giờ, mẹ tôi đã bắt đầu nấu ăn rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-039",
+      "hanzi": "已经",
+      "pinyin": "yǐ jīng",
+      "hanViet": "dĩ kinh",
+      "meaningVi": "đã, rồi",
+      "lessonId": "hsk2-l04",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他已经走了。",
+          "pinyin": "tā yǐ jīng zǒu le.",
+          "vi": "Anh ấy đã đi rồi."
+        },
+        {
+          "hanzi": "七点，妈妈已经开始做菜了。",
+          "pinyin": "qī diǎn, mā ma yǐ jīng kāi shǐ zuò cài le.",
+          "vi": "7 giờ, mẹ tôi đã bắt đầu nấu ăn rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-040",
+      "hanzi": "长",
+      "pinyin": "cháng",
+      "hanViet": "trường",
+      "meaningVi": "dài",
+      "lessonId": "hsk2-l04",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "她的名字很长。",
+          "pinyin": "tā de míng zi hěn cháng.",
+          "vi": "Tên của cô ấy rất dài."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-041",
+      "hanzi": "两",
+      "pinyin": "liǎng",
+      "hanViet": "lưỡng",
+      "meaningVi": "hai (dùng trước lượng từ)",
+      "lessonId": "hsk2-l04",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我有两个姐姐。",
+          "pinyin": "wǒ yǒu liǎng ge jiě jie.",
+          "vi": "Tôi có hai chị gái."
+        },
+        {
+          "hanzi": "我每天学习两个小时。",
+          "pinyin": "wǒ měi tiān xué xí liǎng ge xiǎo shí.",
+          "vi": "Mỗi ngày tôi học hai tiếng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-042",
+      "hanzi": "贵",
+      "pinyin": "guì",
+      "hanViet": "quý",
+      "meaningVi": "đắt",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这个太贵了！",
+          "pinyin": "zhè ge tài guì le!",
+          "vi": "Cái này đắt quá!"
+        },
+        {
+          "hanzi": "这个手表很贵。",
+          "pinyin": "zhè ge shǒu biǎo hěn guì.",
+          "vi": "Chiếc đồng hồ này rất đắt."
+        },
+        {
+          "hanzi": "这件衣服有点贵。",
+          "pinyin": "zhè jiàn yī fu yǒu diǎn guì.",
+          "vi": "Chiếc áo này hơi đắt."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-043",
+      "hanzi": "便宜",
+      "pinyin": "pián yi",
+      "hanViet": "tiện nghi",
+      "meaningVi": "rẻ",
+      "lessonId": "hsk2-l05",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "苹果很便宜。",
+          "pinyin": "píng guǒ hěn pián yi.",
+          "vi": "Táo rất rẻ."
+        },
+        {
+          "hanzi": "便宜一点吧。",
+          "pinyin": "pián yi yì diǎn ba.",
+          "vi": "Rẻ hơn chút đi."
+        },
+        {
+          "hanzi": "有点贵，可以便宜一点吗？",
+          "pinyin": "yǒu diǎn guì, kě yǐ pián yi yì diǎn ma?",
+          "vi": "Hơi đắt, rẻ hơn chút được không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-044",
+      "hanzi": "件",
+      "pinyin": "jiàn",
+      "hanViet": "kiện",
+      "meaningVi": "cái, chiếc (áo, việc)",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这件衣服多少钱？",
+          "pinyin": "zhè jiàn yī fu duō shao qián?",
+          "vi": "Chiếc áo này bao nhiêu tiền?"
+        },
+        {
+          "hanzi": "这件衣服有点贵。",
+          "pinyin": "zhè jiàn yī fu yǒu diǎn guì.",
+          "vi": "Chiếc áo này hơi đắt."
+        },
+        {
+          "hanzi": "这件衣服两百块。",
+          "pinyin": "zhè jiàn yī fu liǎng bǎi kuài.",
+          "vi": "Chiếc áo này 200 đồng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-045",
+      "hanzi": "卖",
+      "pinyin": "mài",
+      "hanViet": "mại",
+      "meaningVi": "bán",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这个商店卖水果。",
+          "pinyin": "zhè ge shāng diàn mài shuǐ guǒ.",
+          "vi": "Cửa hàng này bán hoa quả."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-046",
+      "hanzi": "就",
+      "pinyin": "jiù",
+      "hanViet": "tựu",
+      "meaningVi": "thì, chính, ngay",
+      "lessonId": "hsk2-l05",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我就买这个。",
+          "pinyin": "wǒ jiù mǎi zhè ge.",
+          "vi": "Tôi mua chính cái này."
+        },
+        {
+          "hanzi": "你喜欢就买吧。",
+          "pinyin": "nǐ xǐ huan jiù mǎi ba.",
+          "vi": "Bạn thích thì mua đi."
+        },
+        {
+          "hanzi": "我们就吃米饭吧。",
+          "pinyin": "wǒ men jiù chī mǐ fàn ba.",
+          "vi": "Vậy chúng ta ăn cơm đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-047",
+      "hanzi": "还",
+      "pinyin": "hái",
+      "hanViet": "hoàn",
+      "meaningVi": "còn, vẫn",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "你还要什么？",
+          "pinyin": "nǐ hái yào shén me?",
+          "vi": "Bạn còn cần gì nữa?"
+        },
+        {
+          "hanzi": "两百五十块吧。你还要别的吗？",
+          "pinyin": "liǎng bǎi wǔ shí kuài ba. nǐ hái yào bié de ma?",
+          "vi": "Vậy 250 đồng nhé. Bạn còn lấy gì khác không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-048",
+      "hanzi": "可以",
+      "pinyin": "kě yǐ",
+      "hanViet": "khả dĩ",
+      "meaningVi": "có thể, được phép",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我可以坐这儿吗？",
+          "pinyin": "wǒ kě yǐ zuò zhèr ma?",
+          "vi": "Tôi ngồi đây được không?"
+        },
+        {
+          "hanzi": "有点贵，可以便宜一点吗？",
+          "pinyin": "yǒu diǎn guì, kě yǐ pián yi yì diǎn ma?",
+          "vi": "Hơi đắt, rẻ hơn chút được không?"
+        },
+        {
+          "hanzi": "可以。非常漂亮，就买这件吧！",
+          "pinyin": "kě yǐ. fēi cháng piào liang, jiù mǎi zhè jiàn ba!",
+          "vi": "Được. Đẹp lắm, mua chiếc này đi!"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-049",
+      "hanzi": "百",
+      "pinyin": "bǎi",
+      "hanViet": "bách",
+      "meaningVi": "trăm",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这件衣服两百块。",
+          "pinyin": "zhè jiàn yī fu liǎng bǎi kuài.",
+          "vi": "Chiếc áo này 200 đồng."
+        },
+        {
+          "hanzi": "两百五十块吧。你还要别的吗？",
+          "pinyin": "liǎng bǎi wǔ shí kuài ba. nǐ hái yào bié de ma?",
+          "vi": "Vậy 250 đồng nhé. Bạn còn lấy gì khác không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-050",
+      "hanzi": "千",
+      "pinyin": "qiān",
+      "hanViet": "thiên",
+      "meaningVi": "nghìn",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这个手机三千块钱。",
+          "pinyin": "zhè ge shǒu jī sān qiān kuài qián.",
+          "vi": "Chiếc điện thoại này 3000 đồng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-051",
+      "hanzi": "穿",
+      "pinyin": "chuān",
+      "hanViet": "xuyên",
+      "meaningVi": "mặc, đi (giày)",
+      "lessonId": "hsk2-l05",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天很冷，多穿一点吧。",
+          "pinyin": "jīn tiān hěn lěng, duō chuān yì diǎn ba.",
+          "vi": "Hôm nay lạnh lắm, mặc nhiều vào."
+        },
+        {
+          "hanzi": "不要了。我能穿一下吗？",
+          "pinyin": "bú yào le. wǒ néng chuān yí xià ma?",
+          "vi": "Không ạ. Tôi mặc thử một chút được không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-052",
+      "hanzi": "羊肉",
+      "pinyin": "yáng ròu",
+      "hanViet": "dương nhục",
+      "meaningVi": "thịt cừu, thịt dê",
+      "lessonId": "hsk2-l06",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "北京的羊肉很好吃。",
+          "pinyin": "Běi jīng de yáng ròu hěn hǎo chī.",
+          "vi": "Thịt cừu Bắc Kinh rất ngon."
+        },
+        {
+          "hanzi": "你怎么不吃羊肉？",
+          "pinyin": "nǐ zěn me bù chī yáng ròu?",
+          "vi": "Sao bạn không ăn thịt cừu?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-053",
+      "hanzi": "好吃",
+      "pinyin": "hǎo chī",
+      "hanViet": "hảo ngật",
+      "meaningVi": "ngon",
+      "lessonId": "hsk2-l06",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "妈妈做的菜最好吃。",
+          "pinyin": "mā ma zuò de cài zuì hǎo chī.",
+          "vi": "Món mẹ nấu ngon nhất."
+        },
+        {
+          "hanzi": "北京的羊肉很好吃。",
+          "pinyin": "Běi jīng de yáng ròu hěn hǎo chī.",
+          "vi": "Thịt cừu Bắc Kinh rất ngon."
+        },
+        {
+          "hanzi": "这儿的鱼也很好吃。",
+          "pinyin": "zhèr de yú yě hěn hǎo chī.",
+          "vi": "Cá ở đây cũng ngon lắm."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-054",
+      "hanzi": "面条",
+      "pinyin": "miàn tiáo",
+      "hanViet": "diện điều",
+      "meaningVi": "mì sợi",
+      "lessonId": "hsk2-l06",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我想吃面条。",
+          "pinyin": "wǒ xiǎng chī miàn tiáo.",
+          "vi": "Tôi muốn ăn mì."
+        },
+        {
+          "hanzi": "我想吃鸡蛋面条。",
+          "pinyin": "wǒ xiǎng chī jī dàn miàn tiáo.",
+          "vi": "Tôi muốn ăn mì trứng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-055",
+      "hanzi": "鱼",
+      "pinyin": "yú",
+      "hanViet": "ngư",
+      "meaningVi": "cá",
+      "lessonId": "hsk2-l06",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "猫喜欢吃鱼。",
+          "pinyin": "māo xǐ huan chī yú.",
+          "vi": "Mèo thích ăn cá."
+        },
+        {
+          "hanzi": "这儿的鱼也很好吃。",
+          "pinyin": "zhèr de yú yě hěn hǎo chī.",
+          "vi": "Cá ở đây cũng ngon lắm."
+        },
+        {
+          "hanzi": "好，那我们再要一条鱼。",
+          "pinyin": "hǎo, nà wǒ men zài yào yì tiáo yú.",
+          "vi": "Được, chúng ta gọi thêm một món cá."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-056",
+      "hanzi": "鸡蛋",
+      "pinyin": "jī dàn",
+      "hanViet": "kê đản",
+      "meaningVi": "trứng gà",
+      "lessonId": "hsk2-l06",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我早上吃两个鸡蛋。",
+          "pinyin": "wǒ zǎo shang chī liǎng ge jī dàn.",
+          "vi": "Buổi sáng tôi ăn hai quả trứng."
+        },
+        {
+          "hanzi": "我想吃鸡蛋面条。",
+          "pinyin": "wǒ xiǎng chī jī dàn miàn tiáo.",
+          "vi": "Tôi muốn ăn mì trứng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-057",
+      "hanzi": "牛奶",
+      "pinyin": "niú nǎi",
+      "hanViet": "ngưu nãi",
+      "meaningVi": "sữa bò",
+      "lessonId": "hsk2-l06",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "孩子每天喝牛奶。",
+          "pinyin": "hái zi měi tiān hē niú nǎi.",
+          "vi": "Trẻ con ngày nào cũng uống sữa."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-058",
+      "hanzi": "西瓜",
+      "pinyin": "xī guā",
+      "hanViet": "tây qua",
+      "meaningVi": "dưa hấu",
+      "lessonId": "hsk2-l06",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "天气热，吃西瓜吧。",
+          "pinyin": "tiān qì rè, chī xī guā ba.",
+          "vi": "Trời nóng, ăn dưa hấu đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-059",
+      "hanzi": "因为",
+      "pinyin": "yīn wèi",
+      "hanViet": "nhân vị",
+      "meaningVi": "bởi vì",
+      "lessonId": "hsk2-l06",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "因为下雨，他没来。",
+          "pinyin": "yīn wèi xià yǔ, tā méi lái.",
+          "vi": "Vì trời mưa nên anh ấy không đến."
+        },
+        {
+          "hanzi": "因为太贵了，我没买。",
+          "pinyin": "yīn wèi tài guì le, wǒ méi mǎi.",
+          "vi": "Vì đắt quá nên tôi không mua."
+        },
+        {
+          "hanzi": "因为他生病了，所以没来。",
+          "pinyin": "yīn wèi tā shēng bìng le, suǒ yǐ méi lái.",
+          "vi": "Vì anh ấy ốm nên không đến."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-060",
+      "hanzi": "所以",
+      "pinyin": "suǒ yǐ",
+      "hanViet": "sở dĩ",
+      "meaningVi": "cho nên",
+      "lessonId": "hsk2-l06",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我病了，所以没去学校。",
+          "pinyin": "wǒ bìng le, suǒ yǐ méi qù xué xiào.",
+          "vi": "Tôi ốm nên không đến trường."
+        },
+        {
+          "hanzi": "因为他生病了，所以没来。",
+          "pinyin": "yīn wèi tā shēng bìng le, suǒ yǐ méi lái.",
+          "vi": "Vì anh ấy ốm nên không đến."
+        },
+        {
+          "hanzi": "因为我昨天吃了很多，所以今天不想吃了。",
+          "pinyin": "yīn wèi wǒ zuó tiān chī le hěn duō, suǒ yǐ jīn tiān bù xiǎng chī le.",
+          "vi": "Vì hôm qua tôi ăn nhiều quá, nên hôm nay không muốn ăn nữa."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-061",
+      "hanzi": "咖啡",
+      "pinyin": "kā fēi",
+      "hanViet": "ca phê",
+      "meaningVi": "cà phê",
+      "lessonId": "hsk2-l06",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你喝咖啡还是喝茶？",
+          "pinyin": "nǐ hē kā fēi hái shi hē chá?",
+          "vi": "Bạn uống cà phê hay uống trà?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-062",
+      "hanzi": "离",
+      "pinyin": "lí",
+      "hanViet": "ly",
+      "meaningVi": "cách (khoảng cách)",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我家离学校很近。",
+          "pinyin": "wǒ jiā lí xué xiào hěn jìn.",
+          "vi": "Nhà tôi cách trường rất gần."
+        },
+        {
+          "hanzi": "商店离这儿很近。",
+          "pinyin": "shāng diàn lí zhèr hěn jìn.",
+          "vi": "Cửa hàng rất gần đây."
+        },
+        {
+          "hanzi": "公司离我家不远。",
+          "pinyin": "gōng sī lí wǒ jiā bù yuǎn.",
+          "vi": "Công ty không xa nhà tôi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-063",
+      "hanzi": "远",
+      "pinyin": "yuǎn",
+      "hanViet": "viễn",
+      "meaningVi": "xa",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "机场很远。",
+          "pinyin": "jī chǎng hěn yuǎn.",
+          "vi": "Sân bay rất xa."
+        },
+        {
+          "hanzi": "公司离我家不远。",
+          "pinyin": "gōng sī lí wǒ jiā bù yuǎn.",
+          "vi": "Công ty không xa nhà tôi."
+        },
+        {
+          "hanzi": "你家离公司远吗？",
+          "pinyin": "nǐ jiā lí gōng sī yuǎn ma?",
+          "vi": "Nhà bạn có xa công ty không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-064",
+      "hanzi": "近",
+      "pinyin": "jìn",
+      "hanViet": "cận",
+      "meaningVi": "gần",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "商店离这儿很近。",
+          "pinyin": "shāng diàn lí zhèr hěn jìn.",
+          "vi": "Cửa hàng rất gần đây."
+        },
+        {
+          "hanzi": "我家离学校很近。",
+          "pinyin": "wǒ jiā lí xué xiào hěn jìn.",
+          "vi": "Nhà tôi cách trường rất gần."
+        },
+        {
+          "hanzi": "我家离公司很近，走十分钟就到了。",
+          "pinyin": "wǒ jiā lí gōng sī hěn jìn, zǒu shí fēn zhōng jiù dào le.",
+          "vi": "Nhà tôi rất gần công ty, đi bộ 10 phút là tới."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-065",
+      "hanzi": "公司",
+      "pinyin": "gōng sī",
+      "hanViet": "công ty",
+      "meaningVi": "công ty",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "她在公司工作。",
+          "pinyin": "tā zài gōng sī gōng zuò.",
+          "vi": "Cô ấy làm việc ở công ty."
+        },
+        {
+          "hanzi": "公司离我家不远。",
+          "pinyin": "gōng sī lí wǒ jiā bù yuǎn.",
+          "vi": "Công ty không xa nhà tôi."
+        },
+        {
+          "hanzi": "你家离公司远吗？",
+          "pinyin": "nǐ jiā lí gōng sī yuǎn ma?",
+          "vi": "Nhà bạn có xa công ty không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-066",
+      "hanzi": "公共汽车",
+      "pinyin": "gōng gòng qì chē",
+      "hanViet": "công cộng khí xa",
+      "meaningVi": "xe buýt",
+      "lessonId": "hsk2-l07",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我坐公共汽车去学校。",
+          "pinyin": "wǒ zuò gōng gòng qì chē qù xué xiào.",
+          "vi": "Tôi đi xe buýt đến trường."
+        },
+        {
+          "hanzi": "很远，坐公共汽车要一个小时。",
+          "pinyin": "hěn yuǎn, zuò gōng gòng qì chē yào yí ge xiǎo shí.",
+          "vi": "Xa lắm, đi xe buýt mất một tiếng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-067",
+      "hanzi": "上班",
+      "pinyin": "shàng bān",
+      "hanViet": "thượng ban",
+      "meaningVi": "đi làm",
+      "lessonId": "hsk2-l07",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "爸爸八点上班。",
+          "pinyin": "bà ba bā diǎn shàng bān.",
+          "vi": "Bố đi làm lúc 8 giờ."
+        },
+        {
+          "hanzi": "他怎么没来上班？",
+          "pinyin": "tā zěn me méi lái shàng bān?",
+          "vi": "Sao anh ấy không đi làm?"
+        },
+        {
+          "hanzi": "我从八点到五点上班。",
+          "pinyin": "wǒ cóng bā diǎn dào wǔ diǎn shàng bān.",
+          "vi": "Tôi làm việc từ 8 giờ đến 5 giờ."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-068",
+      "hanzi": "从",
+      "pinyin": "cóng",
+      "hanViet": "tòng",
+      "meaningVi": "từ",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我从家走到学校。",
+          "pinyin": "wǒ cóng jiā zǒu dào xué xiào.",
+          "vi": "Tôi đi bộ từ nhà đến trường."
+        },
+        {
+          "hanzi": "你每天几点从家走？",
+          "pinyin": "nǐ měi tiān jǐ diǎn cóng jiā zǒu?",
+          "vi": "Mỗi ngày mấy giờ bạn rời nhà?"
+        },
+        {
+          "hanzi": "我从八点到五点上班。",
+          "pinyin": "wǒ cóng bā diǎn dào wǔ diǎn shàng bān.",
+          "vi": "Tôi làm việc từ 8 giờ đến 5 giờ."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-069",
+      "hanzi": "到",
+      "pinyin": "dào",
+      "hanViet": "đáo",
+      "meaningVi": "đến, tới",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我们到北京了。",
+          "pinyin": "wǒ men dào Běi jīng le.",
+          "vi": "Chúng tôi đến Bắc Kinh rồi."
+        },
+        {
+          "hanzi": "我从家走到学校。",
+          "pinyin": "wǒ cóng jiā zǒu dào xué xiào.",
+          "vi": "Tôi đi bộ từ nhà đến trường."
+        },
+        {
+          "hanzi": "我从八点到五点上班。",
+          "pinyin": "wǒ cóng bā diǎn dào wǔ diǎn shàng bān.",
+          "vi": "Tôi làm việc từ 8 giờ đến 5 giờ."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-070",
+      "hanzi": "小时",
+      "pinyin": "xiǎo shí",
+      "hanViet": "tiểu thời",
+      "meaningVi": "tiếng, giờ đồng hồ",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "坐飞机要三个小时。",
+          "pinyin": "zuò fēi jī yào sān ge xiǎo shí.",
+          "vi": "Đi máy bay mất ba tiếng."
+        },
+        {
+          "hanzi": "我每天学习两个小时。",
+          "pinyin": "wǒ měi tiān xué xí liǎng ge xiǎo shí.",
+          "vi": "Mỗi ngày tôi học hai tiếng."
+        },
+        {
+          "hanzi": "从这儿到机场要一个小时。",
+          "pinyin": "cóng zhèr dào jī chǎng yào yí ge xiǎo shí.",
+          "vi": "Từ đây đến sân bay mất một tiếng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-071",
+      "hanzi": "走",
+      "pinyin": "zǒu",
+      "hanViet": "tẩu",
+      "meaningVi": "đi bộ; rời đi",
+      "lessonId": "hsk2-l07",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我们走吧。",
+          "pinyin": "wǒ men zǒu ba.",
+          "vi": "Chúng ta đi thôi."
+        },
+        {
+          "hanzi": "他已经走了。",
+          "pinyin": "tā yǐ jīng zǒu le.",
+          "vi": "Anh ấy đã đi rồi."
+        },
+        {
+          "hanzi": "我从家走到学校。",
+          "pinyin": "wǒ cóng jiā zǒu dào xué xiào.",
+          "vi": "Tôi đi bộ từ nhà đến trường."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-072",
+      "hanzi": "让",
+      "pinyin": "ràng",
+      "hanViet": "nhượng",
+      "meaningVi": "để, bảo, khiến",
+      "lessonId": "hsk2-l08",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "妈妈让我早点睡觉。",
+          "pinyin": "mā ma ràng wǒ zǎo diǎn shuì jiào.",
+          "vi": "Mẹ bảo tôi ngủ sớm."
+        },
+        {
+          "hanzi": "让我再想想。",
+          "pinyin": "ràng wǒ zài xiǎng xiǎng.",
+          "vi": "Để tôi nghĩ thêm đã."
+        },
+        {
+          "hanzi": "老师让我们读书。",
+          "pinyin": "lǎo shī ràng wǒ men dú shū.",
+          "vi": "Thầy bảo chúng tôi đọc sách."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-073",
+      "hanzi": "告诉",
+      "pinyin": "gào su",
+      "hanViet": "cáo tố",
+      "meaningVi": "nói cho biết",
+      "lessonId": "hsk2-l08",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "请告诉我你的名字。",
+          "pinyin": "qǐng gào su wǒ nǐ de míng zi.",
+          "vi": "Hãy cho tôi biết tên bạn."
+        },
+        {
+          "hanzi": "请您告诉他，我明天再来。",
+          "pinyin": "qǐng nín gào su tā, wǒ míng tiān zài lái.",
+          "vi": "Nhờ cô nói với ông ấy ngày mai tôi lại đến."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-074",
+      "hanzi": "等",
+      "pinyin": "děng",
+      "hanViet": "đẳng",
+      "meaningVi": "đợi",
+      "lessonId": "hsk2-l08",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我在学校等你。",
+          "pinyin": "wǒ zài xué xiào děng nǐ.",
+          "vi": "Tôi đợi bạn ở trường."
+        },
+        {
+          "hanzi": "请等一下。",
+          "pinyin": "qǐng děng yí xià.",
+          "vi": "Xin đợi một lát."
+        },
+        {
+          "hanzi": "不等了，谢谢。",
+          "pinyin": "bù děng le, xiè xie.",
+          "vi": "Tôi không đợi đâu, cảm ơn."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-075",
+      "hanzi": "找",
+      "pinyin": "zhǎo",
+      "hanViet": "trảo",
+      "meaningVi": "tìm",
+      "lessonId": "hsk2-l08",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "你找谁？",
+          "pinyin": "nǐ zhǎo shéi?",
+          "vi": "Bạn tìm ai?"
+        },
+        {
+          "hanzi": "您好，请问您找谁？",
+          "pinyin": "nín hǎo, qǐng wèn nín zhǎo shéi?",
+          "vi": "Chào ông, xin hỏi ông tìm ai?"
+        },
+        {
+          "hanzi": "我找王先生，我姓李。",
+          "pinyin": "wǒ zhǎo Wáng xiān sheng, wǒ xìng Lǐ.",
+          "vi": "Tôi tìm ông Vương, tôi họ Lý."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-076",
+      "hanzi": "事情",
+      "pinyin": "shì qing",
+      "hanViet": "sự tình",
+      "meaningVi": "việc, chuyện",
+      "lessonId": "hsk2-l08",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你有什么事情？",
+          "pinyin": "nǐ yǒu shén me shì qing?",
+          "vi": "Bạn có việc gì?"
+        },
+        {
+          "hanzi": "他现在不在，您有什么事情？",
+          "pinyin": "tā xiàn zài bú zài, nín yǒu shén me shì qing?",
+          "vi": "Ông ấy hiện không có ở đây, ông có việc gì ạ?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-077",
+      "hanzi": "服务员",
+      "pinyin": "fú wù yuán",
+      "hanViet": "phục vụ viên",
+      "meaningVi": "nhân viên phục vụ",
+      "lessonId": "hsk2-l08",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "服务员，请给我一杯水。",
+          "pinyin": "fú wù yuán, qǐng gěi wǒ yì bēi shuǐ.",
+          "vi": "Em ơi, cho tôi một cốc nước."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-078",
+      "hanzi": "再",
+      "pinyin": "zài",
+      "hanViet": "tái",
+      "meaningVi": "lại, nữa (chưa xảy ra)",
+      "lessonId": "hsk2-l08",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "请再说一次。",
+          "pinyin": "qǐng zài shuō yí cì.",
+          "vi": "Xin nói lại một lần nữa."
+        },
+        {
+          "hanzi": "让我再想想。",
+          "pinyin": "ràng wǒ zài xiǎng xiǎng.",
+          "vi": "Để tôi nghĩ thêm đã."
+        },
+        {
+          "hanzi": "你明天再来吧。",
+          "pinyin": "nǐ míng tiān zài lái ba.",
+          "vi": "Ngày mai bạn lại đến nhé."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-079",
+      "hanzi": "吧",
+      "pinyin": "ba",
+      "hanViet": "ba",
+      "meaningVi": "(trợ từ rủ, đoán) nhé, đi, chứ",
+      "lessonId": "hsk2-l08",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我们回家吧。",
+          "pinyin": "wǒ men huí jiā ba.",
+          "vi": "Chúng ta về nhà đi."
+        },
+        {
+          "hanzi": "我们走吧。",
+          "pinyin": "wǒ men zǒu ba.",
+          "vi": "Chúng ta đi thôi."
+        },
+        {
+          "hanzi": "便宜一点吧。",
+          "pinyin": "pián yi yì diǎn ba.",
+          "vi": "Rẻ hơn chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-080",
+      "hanzi": "姓",
+      "pinyin": "xìng",
+      "hanViet": "tính",
+      "meaningVi": "họ; mang họ",
+      "lessonId": "hsk2-l08",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "您贵姓？",
+          "pinyin": "nín guì xìng?",
+          "vi": "Quý danh của ngài là gì?"
+        },
+        {
+          "hanzi": "我找王先生，我姓李。",
+          "pinyin": "wǒ zhǎo Wáng xiān sheng, wǒ xìng Lǐ.",
+          "vi": "Tôi tìm ông Vương, tôi họ Lý."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-081",
+      "hanzi": "您",
+      "pinyin": "nín",
+      "hanViet": "nhẫm",
+      "meaningVi": "ngài, ông, bà (kính trọng)",
+      "lessonId": "hsk2-l08",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "您好！",
+          "pinyin": "nín hǎo!",
+          "vi": "Chào ông/bà ạ!"
+        },
+        {
+          "hanzi": "您好，请问您找谁？",
+          "pinyin": "nín hǎo, qǐng wèn nín zhǎo shéi?",
+          "vi": "Chào ông, xin hỏi ông tìm ai?"
+        },
+        {
+          "hanzi": "请您告诉他，我明天再来。",
+          "pinyin": "qǐng nín gào su tā, wǒ míng tiān zài lái.",
+          "vi": "Nhờ cô nói với ông ấy ngày mai tôi lại đến."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-082",
+      "hanzi": "题",
+      "pinyin": "tí",
+      "hanViet": "đề",
+      "meaningVi": "câu hỏi, đề bài",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "这个题我不会做。",
+          "pinyin": "zhè ge tí wǒ bú huì zuò.",
+          "vi": "Bài này tôi không biết làm."
+        },
+        {
+          "hanzi": "没做完，题太多了。",
+          "pinyin": "méi zuò wán, tí tài duō le.",
+          "vi": "Chưa xong, nhiều câu quá."
+        },
+        {
+          "hanzi": "第五个题你做对了吗？",
+          "pinyin": "dì wǔ ge tí nǐ zuò duì le ma?",
+          "vi": "Câu thứ 5 bạn làm đúng không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-083",
+      "hanzi": "问题",
+      "pinyin": "wèn tí",
+      "hanViet": "vấn đề",
+      "meaningVi": "câu hỏi, vấn đề",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我没有问题了。",
+          "pinyin": "wǒ méi yǒu wèn tí le.",
+          "vi": "Tôi hết câu hỏi rồi."
+        },
+        {
+          "hanzi": "我想问老师一个问题。",
+          "pinyin": "wǒ xiǎng wèn lǎo shī yí ge wèn tí.",
+          "vi": "Tôi muốn hỏi thầy một câu hỏi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-084",
+      "hanzi": "考试",
+      "pinyin": "kǎo shì",
+      "hanViet": "khảo thí",
+      "meaningVi": "thi, kỳ thi",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我们明天考试。",
+          "pinyin": "wǒ men míng tiān kǎo shì.",
+          "vi": "Ngày mai chúng tôi thi."
+        },
+        {
+          "hanzi": "考试你都做完了吗？",
+          "pinyin": "kǎo shì nǐ dōu zuò wán le ma?",
+          "vi": "Bài thi bạn làm xong hết chưa?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-085",
+      "hanzi": "懂",
+      "pinyin": "dǒng",
+      "hanViet": "đổng",
+      "meaningVi": "hiểu",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我听懂了。",
+          "pinyin": "wǒ tīng dǒng le.",
+          "vi": "Tôi nghe hiểu rồi."
+        },
+        {
+          "hanzi": "我没听懂老师说的话。",
+          "pinyin": "wǒ méi tīng dǒng lǎo shī shuō de huà.",
+          "vi": "Tôi không nghe hiểu lời thầy nói."
+        },
+        {
+          "hanzi": "做错了，我没看懂。你呢？",
+          "pinyin": "zuò cuò le, wǒ méi kàn dǒng. nǐ ne?",
+          "vi": "Làm sai rồi, tôi đọc không hiểu. Còn bạn?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-086",
+      "hanzi": "完",
+      "pinyin": "wán",
+      "hanViet": "hoàn",
+      "meaningVi": "xong, hết",
+      "lessonId": "hsk2-l09",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我做完了。",
+          "pinyin": "wǒ zuò wán le.",
+          "vi": "Tôi làm xong rồi."
+        },
+        {
+          "hanzi": "没做完，题太多了。",
+          "pinyin": "méi zuò wán, tí tài duō le.",
+          "vi": "Chưa xong, nhiều câu quá."
+        },
+        {
+          "hanzi": "考试你都做完了吗？",
+          "pinyin": "kǎo shì nǐ dōu zuò wán le ma?",
+          "vi": "Bài thi bạn làm xong hết chưa?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-087",
+      "hanzi": "错",
+      "pinyin": "cuò",
+      "hanViet": "thác",
+      "meaningVi": "sai, nhầm",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "对不起，我写错了。",
+          "pinyin": "duì bu qǐ, wǒ xiě cuò le.",
+          "vi": "Xin lỗi, tôi viết sai rồi."
+        },
+        {
+          "hanzi": "你写错了一个字。",
+          "pinyin": "nǐ xiě cuò le yí ge zì.",
+          "vi": "Bạn viết sai một chữ."
+        },
+        {
+          "hanzi": "做错了，我没看懂。你呢？",
+          "pinyin": "zuò cuò le, wǒ méi kàn dǒng. nǐ ne?",
+          "vi": "Làm sai rồi, tôi đọc không hiểu. Còn bạn?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-088",
+      "hanzi": "对",
+      "pinyin": "duì",
+      "hanViet": "đối",
+      "meaningVi": "đúng; đối với",
+      "lessonId": "hsk2-l09",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "你说得对。",
+          "pinyin": "nǐ shuō de duì.",
+          "vi": "Bạn nói đúng."
+        },
+        {
+          "hanzi": "我也没做对。",
+          "pinyin": "wǒ yě méi zuò duì.",
+          "vi": "Tôi cũng không làm đúng."
+        },
+        {
+          "hanzi": "第五个题你做对了吗？",
+          "pinyin": "dì wǔ ge tí nǐ zuò duì le ma?",
+          "vi": "Câu thứ 5 bạn làm đúng không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-089",
+      "hanzi": "第一",
+      "pinyin": "dì yī",
+      "hanViet": "đệ nhất",
+      "meaningVi": "thứ nhất, đầu tiên",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "这是我第一次来中国。",
+          "pinyin": "zhè shì wǒ dì yī cì lái Zhōng guó.",
+          "vi": "Đây là lần đầu tôi đến Trung Quốc."
+        },
+        {
+          "hanzi": "他是第一个到学校的。",
+          "pinyin": "tā shì dì yī ge dào xué xiào de.",
+          "vi": "Anh ấy là người đầu tiên đến trường."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-090",
+      "hanzi": "准备",
+      "pinyin": "zhǔn bèi",
+      "hanViet": "chuẩn bị",
+      "meaningVi": "chuẩn bị",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你准备好了吗？",
+          "pinyin": "nǐ zhǔn bèi hǎo le ma?",
+          "vi": "Bạn chuẩn bị xong chưa?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-091",
+      "hanzi": "教室",
+      "pinyin": "jiào shì",
+      "hanViet": "giáo thất",
+      "meaningVi": "lớp học, phòng học",
+      "lessonId": "hsk2-l09",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "学生都在教室里。",
+          "pinyin": "xué sheng dōu zài jiào shì lǐ.",
+          "vi": "Học sinh đều ở trong lớp."
+        },
+        {
+          "hanzi": "我们去教室问老师吧。",
+          "pinyin": "wǒ men qù jiào shì wèn lǎo shī ba.",
+          "vi": "Chúng ta vào lớp hỏi thầy đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-092",
+      "hanzi": "别",
+      "pinyin": "bié",
+      "hanViet": "biệt",
+      "meaningVi": "đừng",
+      "lessonId": "hsk2-l10",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "别说话了，上课了。",
+          "pinyin": "bié shuō huà le, shàng kè le.",
+          "vi": "Đừng nói chuyện nữa, vào học rồi."
+        },
+        {
+          "hanzi": "太好了，别找了。",
+          "pinyin": "tài hǎo le, bié zhǎo le.",
+          "vi": "Tốt quá, đừng tìm nữa."
+        },
+        {
+          "hanzi": "上课的时候别玩手机。",
+          "pinyin": "shàng kè de shí hou bié wán shǒu jī.",
+          "vi": "Trong giờ học đừng chơi điện thoại."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-093",
+      "hanzi": "课",
+      "pinyin": "kè",
+      "hanViet": "khóa",
+      "meaningVi": "bài học, tiết học",
+      "lessonId": "hsk2-l10",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天我有四节课。",
+          "pinyin": "jīn tiān wǒ yǒu sì jié kè.",
+          "vi": "Hôm nay tôi có bốn tiết học."
+        },
+        {
+          "hanzi": "今天学习第三课。",
+          "pinyin": "jīn tiān xué xí dì sān kè.",
+          "vi": "Hôm nay học bài 3."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-094",
+      "hanzi": "帮助",
+      "pinyin": "bāng zhù",
+      "hanViet": "bang trợ",
+      "meaningVi": "giúp đỡ",
+      "lessonId": "hsk2-l10",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "谢谢你帮助我。",
+          "pinyin": "xiè xie nǐ bāng zhù wǒ.",
+          "vi": "Cảm ơn bạn đã giúp tôi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-095",
+      "hanzi": "哥哥",
+      "pinyin": "gē ge",
+      "hanViet": "ca ca",
+      "meaningVi": "anh trai",
+      "lessonId": "hsk2-l10",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我哥哥在医院工作。",
+          "pinyin": "wǒ gē ge zài yī yuàn gōng zuò.",
+          "vi": "Anh trai tôi làm việc ở bệnh viện."
+        },
+        {
+          "hanzi": "哥哥正在打电话呢。",
+          "pinyin": "gē ge zhèng zài dǎ diàn huà ne.",
+          "vi": "Anh trai đang gọi điện thoại."
+        },
+        {
+          "hanzi": "哥哥，手机在桌子上！",
+          "pinyin": "gē ge, shǒu jī zài zhuō zi shàng!",
+          "vi": "Anh ơi, điện thoại ở trên bàn này!"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-096",
+      "hanzi": "弟弟",
+      "pinyin": "dì di",
+      "hanViet": "đệ đệ",
+      "meaningVi": "em trai",
+      "lessonId": "hsk2-l10",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "弟弟今年六岁。",
+          "pinyin": "dì di jīn nián liù suì.",
+          "vi": "Em trai tôi năm nay 6 tuổi."
+        },
+        {
+          "hanzi": "不在。弟弟呢？",
+          "pinyin": "bú zài. dì di ne?",
+          "vi": "Không có. Em trai đâu rồi?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-097",
+      "hanzi": "洗",
+      "pinyin": "xǐ",
+      "hanViet": "tẩy",
+      "meaningVi": "rửa, giặt",
+      "lessonId": "hsk2-l10",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "吃饭前要洗手。",
+          "pinyin": "chī fàn qián yào xǐ shǒu.",
+          "vi": "Trước khi ăn cơm phải rửa tay."
+        },
+        {
+          "hanzi": "他正在洗衣服呢。",
+          "pinyin": "tā zhèng zài xǐ yī fu ne.",
+          "vi": "Nó đang giặt quần áo."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-098",
+      "hanzi": "房间",
+      "pinyin": "fáng jiān",
+      "hanViet": "phòng gian",
+      "meaningVi": "căn phòng",
+      "lessonId": "hsk2-l10",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我的房间不大。",
+          "pinyin": "wǒ de fáng jiān bú dà.",
+          "vi": "Phòng của tôi không lớn."
+        },
+        {
+          "hanzi": "手机不在你的房间吗？",
+          "pinyin": "shǒu jī bú zài nǐ de fáng jiān ma?",
+          "vi": "Điện thoại không ở trong phòng em à?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-099",
+      "hanzi": "报纸",
+      "pinyin": "bào zhǐ",
+      "hanViet": "báo chỉ",
+      "meaningVi": "báo giấy",
+      "lessonId": "hsk2-l10",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "爸爸在看报纸。",
+          "pinyin": "bà ba zài kàn bào zhǐ.",
+          "vi": "Bố đang đọc báo."
+        },
+        {
+          "hanzi": "别看报纸了，帮我找一下手机。",
+          "pinyin": "bié kàn bào zhǐ le, bāng wǒ zhǎo yí xià shǒu jī.",
+          "vi": "Đừng đọc báo nữa, giúp em tìm điện thoại với."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-100",
+      "hanzi": "门",
+      "pinyin": "mén",
+      "hanViet": "môn",
+      "meaningVi": "cửa",
+      "lessonId": "hsk2-l10",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "请开一下门。",
+          "pinyin": "qǐng kāi yí xià mén.",
+          "vi": "Làm ơn mở cửa."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-101",
+      "hanzi": "正在",
+      "pinyin": "zhèng zài",
+      "hanViet": "chính tại",
+      "meaningVi": "đang",
+      "lessonId": "hsk2-l10",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他正在睡觉。",
+          "pinyin": "tā zhèng zài shuì jiào.",
+          "vi": "Anh ấy đang ngủ."
+        },
+        {
+          "hanzi": "他正在洗衣服呢。",
+          "pinyin": "tā zhèng zài xǐ yī fu ne.",
+          "vi": "Nó đang giặt quần áo."
+        },
+        {
+          "hanzi": "哥哥正在打电话呢。",
+          "pinyin": "gē ge zhèng zài dǎ diàn huà ne.",
+          "vi": "Anh trai đang gọi điện thoại."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-102",
+      "hanzi": "比",
+      "pinyin": "bǐ",
+      "hanViet": "tỷ",
+      "meaningVi": "so với, hơn",
+      "lessonId": "hsk2-l11",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他比我高。",
+          "pinyin": "tā bǐ wǒ gāo.",
+          "vi": "Anh ấy cao hơn tôi."
+        },
+        {
+          "hanzi": "今天比昨天冷。",
+          "pinyin": "jīn tiān bǐ zuó tiān lěng.",
+          "vi": "Hôm nay lạnh hơn hôm qua."
+        },
+        {
+          "hanzi": "对，比她大两岁。",
+          "pinyin": "duì, bǐ tā dà liǎng suì.",
+          "vi": "Đúng, lớn hơn nó hai tuổi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-103",
+      "hanzi": "妹妹",
+      "pinyin": "mèi mei",
+      "hanViet": "muội muội",
+      "meaningVi": "em gái",
+      "lessonId": "hsk2-l11",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我妹妹很漂亮。",
+          "pinyin": "wǒ mèi mei hěn piào liang.",
+          "vi": "Em gái tôi rất xinh."
+        },
+        {
+          "hanzi": "是我妹妹。",
+          "pinyin": "shì wǒ mèi mei.",
+          "vi": "Là em gái tôi."
+        },
+        {
+          "hanzi": "妹妹很会唱歌。",
+          "pinyin": "mèi mei hěn huì chàng gē.",
+          "vi": "Em gái hát rất hay."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-104",
+      "hanzi": "姐姐",
+      "pinyin": "jiě jie",
+      "hanViet": "tỷ tỷ",
+      "meaningVi": "chị gái",
+      "lessonId": "hsk2-l11",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "姐姐比我大两岁。",
+          "pinyin": "jiě jie bǐ wǒ dà liǎng suì.",
+          "vi": "Chị gái lớn hơn tôi hai tuổi."
+        },
+        {
+          "hanzi": "我有两个姐姐。",
+          "pinyin": "wǒ yǒu liǎng ge jiě jie.",
+          "vi": "Tôi có hai chị gái."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-105",
+      "hanzi": "男",
+      "pinyin": "nán",
+      "hanViet": "nam",
+      "meaningVi": "nam",
+      "lessonId": "hsk2-l11",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "那个男人是谁？",
+          "pinyin": "nà ge nán rén shì shéi?",
+          "vi": "Người đàn ông kia là ai?"
+        },
+        {
+          "hanzi": "旁边笑的男孩子呢？",
+          "pinyin": "páng biān xiào de nán hái zi ne?",
+          "vi": "Còn cậu con trai đang cười bên cạnh?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-106",
+      "hanzi": "女",
+      "pinyin": "nǚ",
+      "hanViet": "nữ",
+      "meaningVi": "nữ",
+      "lessonId": "hsk2-l11",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "她是我的女朋友。",
+          "pinyin": "tā shì wǒ de nǚ péng you.",
+          "vi": "Cô ấy là bạn gái của tôi."
+        },
+        {
+          "hanzi": "那个正在唱歌的女孩子是谁？",
+          "pinyin": "nà ge zhèng zài chàng gē de nǚ hái zi shì shéi?",
+          "vi": "Cô gái đang hát kia là ai?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-107",
+      "hanzi": "孩子",
+      "pinyin": "hái zi",
+      "hanViet": "hài tử",
+      "meaningVi": "đứa trẻ, con cái",
+      "lessonId": "hsk2-l11",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "他们有两个孩子。",
+          "pinyin": "tā men yǒu liǎng ge hái zi.",
+          "vi": "Họ có hai đứa con."
+        },
+        {
+          "hanzi": "孩子笑了。",
+          "pinyin": "hái zi xiào le.",
+          "vi": "Đứa trẻ cười rồi."
+        },
+        {
+          "hanzi": "孩子在外面玩。",
+          "pinyin": "hái zi zài wài miàn wán.",
+          "vi": "Đứa trẻ đang chơi ở bên ngoài."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-108",
+      "hanzi": "唱歌",
+      "pinyin": "chàng gē",
+      "hanViet": "xướng ca",
+      "meaningVi": "hát",
+      "lessonId": "hsk2-l11",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "妹妹很会唱歌。",
+          "pinyin": "mèi mei hěn huì chàng gē.",
+          "vi": "Em gái hát rất hay."
+        },
+        {
+          "hanzi": "他小的时候很喜欢唱歌。",
+          "pinyin": "tā xiǎo de shí hou hěn xǐ huan chàng gē.",
+          "vi": "Hồi nhỏ anh ấy rất thích hát."
+        },
+        {
+          "hanzi": "那个正在唱歌的女孩子是谁？",
+          "pinyin": "nà ge zhèng zài chàng gē de nǚ hái zi shì shéi?",
+          "vi": "Cô gái đang hát kia là ai?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-109",
+      "hanzi": "可能",
+      "pinyin": "kě néng",
+      "hanViet": "khả năng",
+      "meaningVi": "có lẽ, có thể",
+      "lessonId": "hsk2-l11",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "明天可能下雨。",
+          "pinyin": "míng tiān kě néng xià yǔ.",
+          "vi": "Ngày mai có lẽ sẽ mưa."
+        },
+        {
+          "hanzi": "他可能在家。",
+          "pinyin": "tā kě néng zài jiā.",
+          "vi": "Có lẽ anh ấy ở nhà."
+        },
+        {
+          "hanzi": "她可能不来了。",
+          "pinyin": "tā kě néng bù lái le.",
+          "vi": "Có lẽ cô ấy không đến nữa."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-110",
+      "hanzi": "去年",
+      "pinyin": "qù nián",
+      "hanViet": "khứ niên",
+      "meaningVi": "năm ngoái",
+      "lessonId": "hsk2-l11",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我是去年来的。",
+          "pinyin": "wǒ shì qù nián lái de.",
+          "vi": "Tôi đến từ năm ngoái."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-111",
+      "hanzi": "笑",
+      "pinyin": "xiào",
+      "hanViet": "tiếu",
+      "meaningVi": "cười",
+      "lessonId": "hsk2-l11",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "孩子笑了。",
+          "pinyin": "hái zi xiào le.",
+          "vi": "Đứa trẻ cười rồi."
+        },
+        {
+          "hanzi": "旁边笑的男孩子呢？",
+          "pinyin": "páng biān xiào de nán hái zi ne?",
+          "vi": "Còn cậu con trai đang cười bên cạnh?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-112",
+      "hanzi": "得",
+      "pinyin": "de",
+      "hanViet": "đắc",
+      "meaningVi": "(trợ từ nối động từ với bổ ngữ)",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他跑得很快。",
+          "pinyin": "tā pǎo de hěn kuài.",
+          "vi": "Anh ấy chạy rất nhanh."
+        },
+        {
+          "hanzi": "你说得对。",
+          "pinyin": "nǐ shuō de duì.",
+          "vi": "Bạn nói đúng."
+        },
+        {
+          "hanzi": "你说得很好。",
+          "pinyin": "nǐ shuō de hěn hǎo.",
+          "vi": "Bạn nói rất tốt."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-113",
+      "hanzi": "雪",
+      "pinyin": "xuě",
+      "hanViet": "tuyết",
+      "meaningVi": "tuyết",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "昨天下雪了。",
+          "pinyin": "zuó tiān xià xuě le.",
+          "vi": "Hôm qua tuyết rơi."
+        },
+        {
+          "hanzi": "外面下雪了，你穿得太少了。",
+          "pinyin": "wài miàn xià xuě le, nǐ chuān de tài shǎo le.",
+          "vi": "Bên ngoài tuyết rơi rồi, bạn mặc ít quá."
+        },
+        {
+          "hanzi": "路上有雪，让她走得慢一点。",
+          "pinyin": "lù shàng yǒu xuě, ràng tā zǒu de màn yì diǎn.",
+          "vi": "Trên đường có tuyết, bảo cô ấy đi chậm một chút."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-114",
+      "hanzi": "阴",
+      "pinyin": "yīn",
+      "hanViet": "âm",
+      "meaningVi": "âm u, nhiều mây",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天是阴天。",
+          "pinyin": "jīn tiān shì yīn tiān.",
+          "vi": "Hôm nay trời âm u."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-115",
+      "hanzi": "晴",
+      "pinyin": "qíng",
+      "hanViet": "tình",
+      "meaningVi": "nắng, quang đãng",
+      "lessonId": "hsk2-l12",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "明天是晴天。",
+          "pinyin": "míng tiān shì qíng tiān.",
+          "vi": "Ngày mai trời nắng."
+        },
+        {
+          "hanzi": "早上是晴天，我没想到会下雪。",
+          "pinyin": "zǎo shang shì qíng tiān, wǒ méi xiǎng dào huì xià xuě.",
+          "vi": "Buổi sáng trời nắng, tôi không ngờ lại có tuyết."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-116",
+      "hanzi": "快",
+      "pinyin": "kuài",
+      "hanViet": "khoái",
+      "meaningVi": "nhanh",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "你说得太快了。",
+          "pinyin": "nǐ shuō de tài kuài le.",
+          "vi": "Bạn nói nhanh quá."
+        },
+        {
+          "hanzi": "他跑得很快。",
+          "pinyin": "tā pǎo de hěn kuài.",
+          "vi": "Anh ấy chạy rất nhanh."
+        },
+        {
+          "hanzi": "他比我跑得快。",
+          "pinyin": "tā bǐ wǒ pǎo de kuài.",
+          "vi": "Anh ấy chạy nhanh hơn tôi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-117",
+      "hanzi": "慢",
+      "pinyin": "màn",
+      "hanViet": "mạn",
+      "meaningVi": "chậm",
+      "lessonId": "hsk2-l12",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "请说慢一点。",
+          "pinyin": "qǐng shuō màn yì diǎn.",
+          "vi": "Xin nói chậm một chút."
+        },
+        {
+          "hanzi": "路上有雪，让她走得慢一点。",
+          "pinyin": "lù shàng yǒu xuě, ràng tā zǒu de màn yì diǎn.",
+          "vi": "Trên đường có tuyết, bảo cô ấy đi chậm một chút."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-118",
+      "hanzi": "妻子",
+      "pinyin": "qī zi",
+      "hanViet": "thê tử",
+      "meaningVi": "vợ",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他的妻子是老师。",
+          "pinyin": "tā de qī zi shì lǎo shī.",
+          "vi": "Vợ anh ấy là giáo viên."
+        },
+        {
+          "hanzi": "谢谢。你妻子呢？",
+          "pinyin": "xiè xie. nǐ qī zi ne?",
+          "vi": "Cảm ơn. Vợ bạn đâu?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-119",
+      "hanzi": "进",
+      "pinyin": "jìn",
+      "hanViet": "tiến",
+      "meaningVi": "vào",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "请进！",
+          "pinyin": "qǐng jìn!",
+          "vi": "Mời vào!"
+        },
+        {
+          "hanzi": "快进来吧，喝一杯热茶。",
+          "pinyin": "kuài jìn lái ba, hē yì bēi rè chá.",
+          "vi": "Mau vào đi, uống cốc trà nóng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-120",
+      "hanzi": "出",
+      "pinyin": "chū",
+      "hanViet": "xuất",
+      "meaningVi": "ra",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "他从房间里出来了。",
+          "pinyin": "tā cóng fáng jiān lǐ chū lái le.",
+          "vi": "Anh ấy từ trong phòng đi ra."
+        },
+        {
+          "hanzi": "她出去买菜了。",
+          "pinyin": "tā chū qù mǎi cài le.",
+          "vi": "Cô ấy ra ngoài mua thức ăn rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-121",
+      "hanzi": "外",
+      "pinyin": "wài",
+      "hanViet": "ngoại",
+      "meaningVi": "ngoài",
+      "lessonId": "hsk2-l12",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "门外有一个人。",
+          "pinyin": "mén wài yǒu yí ge rén.",
+          "vi": "Ngoài cửa có một người."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-122",
+      "hanzi": "着",
+      "pinyin": "zhe",
+      "hanViet": "trước",
+      "meaningVi": "(trợ từ chỉ trạng thái kéo dài) đang",
+      "lessonId": "hsk2-l13",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "门开着呢。",
+          "pinyin": "mén kāi zhe ne.",
+          "vi": "Cửa đang mở."
+        },
+        {
+          "hanzi": "门没开着。",
+          "pinyin": "mén méi kāi zhe.",
+          "vi": "Cửa không mở."
+        },
+        {
+          "hanzi": "他在门外站着。",
+          "pinyin": "tā zài mén wài zhàn zhe.",
+          "vi": "Anh ấy đang đứng ngoài cửa."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-123",
+      "hanzi": "往",
+      "pinyin": "wǎng",
+      "hanViet": "vãng",
+      "meaningVi": "về phía",
+      "lessonId": "hsk2-l13",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "往前走。",
+          "pinyin": "wǎng qián zǒu.",
+          "vi": "Đi về phía trước."
+        },
+        {
+          "hanzi": "请往里走。",
+          "pinyin": "qǐng wǎng lǐ zǒu.",
+          "vi": "Mời đi vào trong."
+        },
+        {
+          "hanzi": "往右走就到了。",
+          "pinyin": "wǎng yòu zǒu jiù dào le.",
+          "vi": "Đi về bên phải là đến."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-124",
+      "hanzi": "路",
+      "pinyin": "lù",
+      "hanViet": "lộ",
+      "meaningVi": "đường, con đường",
+      "lessonId": "hsk2-l13",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "这条路很长。",
+          "pinyin": "zhè tiáo lù hěn cháng.",
+          "vi": "Con đường này rất dài."
+        },
+        {
+          "hanzi": "路上有雪，让她走得慢一点。",
+          "pinyin": "lù shàng yǒu xuě, ràng tā zǒu de màn yì diǎn.",
+          "vi": "Trên đường có tuyết, bảo cô ấy đi chậm một chút."
+        },
+        {
+          "hanzi": "不远。宾馆在路的右边，门开着。",
+          "pinyin": "bù yuǎn. bīn guǎn zài lù de yòu bian, mén kāi zhe.",
+          "vi": "Không xa. Khách sạn ở bên phải đường, cửa đang mở."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-125",
+      "hanzi": "左边",
+      "pinyin": "zuǒ bian",
+      "hanViet": "tả biên",
+      "meaningVi": "bên trái",
+      "lessonId": "hsk2-l13",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "商店在左边。",
+          "pinyin": "shāng diàn zài zuǒ bian.",
+          "vi": "Cửa hàng ở bên trái."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-126",
+      "hanzi": "右边",
+      "pinyin": "yòu bian",
+      "hanViet": "hữu biên",
+      "meaningVi": "bên phải",
+      "lessonId": "hsk2-l13",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "右边是医院。",
+          "pinyin": "yòu bian shì yī yuàn.",
+          "vi": "Bên phải là bệnh viện."
+        },
+        {
+          "hanzi": "不远。宾馆在路的右边，门开着。",
+          "pinyin": "bù yuǎn. bīn guǎn zài lù de yòu bian, mén kāi zhe.",
+          "vi": "Không xa. Khách sạn ở bên phải đường, cửa đang mở."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-127",
+      "hanzi": "宾馆",
+      "pinyin": "bīn guǎn",
+      "hanViet": "tân quán",
+      "meaningVi": "khách sạn",
+      "lessonId": "hsk2-l13",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我们住在宾馆里。",
+          "pinyin": "wǒ men zhù zài bīn guǎn lǐ.",
+          "vi": "Chúng tôi ở khách sạn."
+        },
+        {
+          "hanzi": "请问，您知道北京宾馆在哪儿吗？",
+          "pinyin": "qǐng wèn, nín zhī dào Běi jīng bīn guǎn zài nǎr ma?",
+          "vi": "Xin hỏi, ông có biết khách sạn Bắc Kinh ở đâu không?"
+        },
+        {
+          "hanzi": "不远。宾馆在路的右边，门开着。",
+          "pinyin": "bù yuǎn. bīn guǎn zài lù de yòu bian, mén kāi zhe.",
+          "vi": "Không xa. Khách sạn ở bên phải đường, cửa đang mở."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-128",
+      "hanzi": "机场",
+      "pinyin": "jī chǎng",
+      "hanViet": "cơ trường",
+      "meaningVi": "sân bay",
+      "lessonId": "hsk2-l13",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我去机场等朋友。",
+          "pinyin": "wǒ qù jī chǎng děng péng you.",
+          "vi": "Tôi ra sân bay đợi bạn."
+        },
+        {
+          "hanzi": "机场很远。",
+          "pinyin": "jī chǎng hěn yuǎn.",
+          "vi": "Sân bay rất xa."
+        },
+        {
+          "hanzi": "从这儿到机场要一个小时。",
+          "pinyin": "cóng zhèr dào jī chǎng yào yí ge xiǎo shí.",
+          "vi": "Từ đây đến sân bay mất một tiếng."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-129",
+      "hanzi": "知道",
+      "pinyin": "zhī dào",
+      "hanViet": "tri đạo",
+      "meaningVi": "biết",
+      "lessonId": "hsk2-l13",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我不知道他是谁。",
+          "pinyin": "wǒ bù zhī dào tā shì shéi.",
+          "vi": "Tôi không biết anh ấy là ai."
+        },
+        {
+          "hanzi": "请问，您知道北京宾馆在哪儿吗？",
+          "pinyin": "qǐng wèn, nín zhī dào Běi jīng bīn guǎn zài nǎr ma?",
+          "vi": "Xin hỏi, ông có biết khách sạn Bắc Kinh ở đâu không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-130",
+      "hanzi": "眼睛",
+      "pinyin": "yǎn jing",
+      "hanViet": "nhãn tình",
+      "meaningVi": "mắt",
+      "lessonId": "hsk2-l13",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "她的眼睛很大。",
+          "pinyin": "tā de yǎn jing hěn dà.",
+          "vi": "Mắt cô ấy rất to."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-131",
+      "hanzi": "真",
+      "pinyin": "zhēn",
+      "hanViet": "chân",
+      "meaningVi": "thật, thật là",
+      "lessonId": "hsk2-l13",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天真热！",
+          "pinyin": "jīn tiān zhēn rè!",
+          "vi": "Hôm nay nóng thật!"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-132",
+      "hanzi": "过",
+      "pinyin": "guò",
+      "hanViet": "quá",
+      "meaningVi": "(trợ từ) đã từng; đi qua, trải qua",
+      "lessonId": "hsk2-l14",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我去过北京。",
+          "pinyin": "wǒ qù guo Běi jīng.",
+          "vi": "Tôi từng đi Bắc Kinh."
+        },
+        {
+          "hanzi": "我看过两次。",
+          "pinyin": "wǒ kàn guo liǎng cì.",
+          "vi": "Tôi đã xem hai lần."
+        },
+        {
+          "hanzi": "我没坐过飞机。",
+          "pinyin": "wǒ méi zuò guo fēi jī.",
+          "vi": "Tôi chưa từng đi máy bay."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-133",
+      "hanzi": "次",
+      "pinyin": "cì",
+      "hanViet": "thứ",
+      "meaningVi": "lần",
+      "lessonId": "hsk2-l14",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我看过两次。",
+          "pinyin": "wǒ kàn guo liǎng cì.",
+          "vi": "Tôi đã xem hai lần."
+        },
+        {
+          "hanzi": "请再说一次。",
+          "pinyin": "qǐng zài shuō yí cì.",
+          "vi": "Xin nói lại một lần nữa."
+        },
+        {
+          "hanzi": "这是我第一次来中国。",
+          "pinyin": "zhè shì wǒ dì yī cì lái Zhōng guó.",
+          "vi": "Đây là lần đầu tôi đến Trung Quốc."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-134",
+      "hanzi": "虽然",
+      "pinyin": "suī rán",
+      "hanViet": "tuy nhiên",
+      "meaningVi": "tuy, mặc dù",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "虽然很累，但是我很高兴。",
+          "pinyin": "suī rán hěn lèi, dàn shì wǒ hěn gāo xìng.",
+          "vi": "Tuy rất mệt nhưng tôi rất vui."
+        },
+        {
+          "hanzi": "虽然下雨，但是他来了。",
+          "pinyin": "suī rán xià yǔ, dàn shì tā lái le.",
+          "vi": "Tuy trời mưa nhưng anh ấy vẫn đến."
+        },
+        {
+          "hanzi": "汉字虽然很难，但是很有意思。",
+          "pinyin": "hàn zì suī rán hěn nán, dàn shì hěn yǒu yì si.",
+          "vi": "Chữ Hán tuy khó nhưng rất thú vị."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-135",
+      "hanzi": "但是",
+      "pinyin": "dàn shì",
+      "hanViet": "đãn thị",
+      "meaningVi": "nhưng",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "他很忙，但是每天都运动。",
+          "pinyin": "tā hěn máng, dàn shì měi tiān dōu yùn dòng.",
+          "vi": "Anh ấy rất bận nhưng ngày nào cũng tập thể thao."
+        },
+        {
+          "hanzi": "虽然下雨，但是他来了。",
+          "pinyin": "suī rán xià yǔ, dàn shì tā lái le.",
+          "vi": "Tuy trời mưa nhưng anh ấy vẫn đến."
+        },
+        {
+          "hanzi": "虽然很累，但是我很高兴。",
+          "pinyin": "suī rán hěn lèi, dàn shì wǒ hěn gāo xìng.",
+          "vi": "Tuy rất mệt nhưng tôi rất vui."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-136",
+      "hanzi": "意思",
+      "pinyin": "yì si",
+      "hanViet": "ý tứ",
+      "meaningVi": "ý nghĩa",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "这个字是什么意思？",
+          "pinyin": "zhè ge zì shì shén me yì si?",
+          "vi": "Chữ này nghĩa là gì?"
+        },
+        {
+          "hanzi": "汉字虽然很难，但是很有意思。",
+          "pinyin": "hàn zì suī rán hěn nán, dàn shì hěn yǒu yì si.",
+          "vi": "Chữ Hán tuy khó nhưng rất thú vị."
+        },
+        {
+          "hanzi": "看过一次。虽然有点长，但是很有意思。",
+          "pinyin": "kàn guo yí cì. suī rán yǒu diǎn cháng, dàn shì hěn yǒu yì si.",
+          "vi": "Xem một lần rồi. Tuy hơi dài nhưng rất thú vị."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-137",
+      "hanzi": "跳舞",
+      "pinyin": "tiào wǔ",
+      "hanViet": "khiêu vũ",
+      "meaningVi": "nhảy múa",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "姐姐喜欢跳舞。",
+          "pinyin": "jiě jie xǐ huan tiào wǔ.",
+          "vi": "Chị gái thích nhảy múa."
+        },
+        {
+          "hanzi": "你学过跳舞吗？",
+          "pinyin": "nǐ xué guo tiào wǔ ma?",
+          "vi": "Bạn từng học nhảy chưa?"
+        },
+        {
+          "hanzi": "电影里大家一起学习跳舞。",
+          "pinyin": "diàn yǐng lǐ dà jiā yì qǐ xué xí tiào wǔ.",
+          "vi": "Trong phim mọi người cùng nhau học nhảy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-138",
+      "hanzi": "游泳",
+      "pinyin": "yóu yǒng",
+      "hanViet": "du vịnh",
+      "meaningVi": "bơi",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "夏天我常去游泳。",
+          "pinyin": "xià tiān wǒ cháng qù yóu yǒng.",
+          "vi": "Mùa hè tôi thường đi bơi."
+        },
+        {
+          "hanzi": "没学过，我喜欢打篮球和游泳。",
+          "pinyin": "méi xué guo, wǒ xǐ huan dǎ lán qiú hé yóu yǒng.",
+          "vi": "Chưa, tôi thích bóng rổ và bơi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-139",
+      "hanzi": "打篮球",
+      "pinyin": "dǎ lán qiú",
+      "hanViet": "đả lam cầu",
+      "meaningVi": "chơi bóng rổ",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "他们正在打篮球。",
+          "pinyin": "tā men zhèng zài dǎ lán qiú.",
+          "vi": "Họ đang chơi bóng rổ."
+        },
+        {
+          "hanzi": "没学过，我喜欢打篮球和游泳。",
+          "pinyin": "méi xué guo, wǒ xǐ huan dǎ lán qiú hé yóu yǒng.",
+          "vi": "Chưa, tôi thích bóng rổ và bơi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-140",
+      "hanzi": "介绍",
+      "pinyin": "jiè shào",
+      "hanViet": "giới thiệu",
+      "meaningVi": "giới thiệu",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我来介绍一下。",
+          "pinyin": "wǒ lái jiè shào yí xià.",
+          "vi": "Để tôi giới thiệu một chút."
+        },
+        {
+          "hanzi": "我没看过，你介绍一下吧。",
+          "pinyin": "wǒ méi kàn guo, nǐ jiè shào yí xià ba.",
+          "vi": "Tôi chưa xem, bạn giới thiệu một chút đi."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-141",
+      "hanzi": "大家",
+      "pinyin": "dà jiā",
+      "hanViet": "đại gia",
+      "meaningVi": "mọi người",
+      "lessonId": "hsk2-l14",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "大家好！",
+          "pinyin": "dà jiā hǎo!",
+          "vi": "Chào mọi người!"
+        },
+        {
+          "hanzi": "电影里大家一起学习跳舞。",
+          "pinyin": "diàn yǐng lǐ dà jiā yì qǐ xué xí tiào wǔ.",
+          "vi": "Trong phim mọi người cùng nhau học nhảy."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-142",
+      "hanzi": "新",
+      "pinyin": "xīn",
+      "hanViet": "tân",
+      "meaningVi": "mới",
+      "lessonId": "hsk2-l15",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我买了一个新手机。",
+          "pinyin": "wǒ mǎi le yí ge xīn shǒu jī.",
+          "vi": "Tôi mua một chiếc điện thoại mới."
+        },
+        {
+          "hanzi": "新年要到了，你准备回家吗？",
+          "pinyin": "xīn nián yào dào le, nǐ zhǔn bèi huí jiā ma?",
+          "vi": "Sắp đến năm mới rồi, bạn định về nhà không?"
+        }
+      ]
+    },
+    {
+      "id": "hsk2-143",
+      "hanzi": "希望",
+      "pinyin": "xī wàng",
+      "hanViet": "hy vọng",
+      "meaningVi": "hy vọng, mong",
+      "lessonId": "hsk2-l15",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我希望你能来。",
+          "pinyin": "wǒ xī wàng nǐ néng lái.",
+          "vi": "Tôi mong bạn có thể đến."
+        },
+        {
+          "hanzi": "太谢谢你了！希望十号能回来。",
+          "pinyin": "tài xiè xie nǐ le! xī wàng shí hào néng huí lái.",
+          "vi": "Cảm ơn bạn nhiều! Hy vọng ngày 10 về lại được."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-144",
+      "hanzi": "票",
+      "pinyin": "piào",
+      "hanViet": "phiếu",
+      "meaningVi": "vé",
+      "lessonId": "hsk2-l15",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "我买了两张电影票。",
+          "pinyin": "wǒ mǎi le liǎng zhāng diàn yǐng piào.",
+          "vi": "Tôi mua hai tấm vé xem phim."
+        },
+        {
+          "hanzi": "要回，但是我还没买票。",
+          "pinyin": "yào huí, dàn shì wǒ hái méi mǎi piào.",
+          "vi": "Có, nhưng tôi còn chưa mua vé."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-145",
+      "hanzi": "时间",
+      "pinyin": "shí jiān",
+      "hanViet": "thời gian",
+      "meaningVi": "thời gian",
+      "lessonId": "hsk2-l15",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "你明天有时间吗？",
+          "pinyin": "nǐ míng tiān yǒu shí jiān ma?",
+          "vi": "Ngày mai bạn có thời gian không?"
+        },
+        {
+          "hanzi": "这两天太忙了，没有时间。",
+          "pinyin": "zhè liǎng tiān tài máng le, méi yǒu shí jiān.",
+          "vi": "Mấy ngày này bận quá, không có thời gian."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-146",
+      "hanzi": "忙",
+      "pinyin": "máng",
+      "hanViet": "mang",
+      "meaningVi": "bận",
+      "lessonId": "hsk2-l15",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这两天我很忙。",
+          "pinyin": "zhè liǎng tiān wǒ hěn máng.",
+          "vi": "Mấy ngày này tôi rất bận."
+        },
+        {
+          "hanzi": "他很忙，但是每天都运动。",
+          "pinyin": "tā hěn máng, dàn shì měi tiān dōu yùn dòng.",
+          "vi": "Anh ấy rất bận nhưng ngày nào cũng tập thể thao."
+        },
+        {
+          "hanzi": "这两天太忙了，没有时间。",
+          "pinyin": "zhè liǎng tiān tài máng le, méi yǒu shí jiān.",
+          "vi": "Mấy ngày này bận quá, không có thời gian."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-147",
+      "hanzi": "它",
+      "pinyin": "tā",
+      "hanViet": "tha",
+      "meaningVi": "nó (vật, con vật)",
+      "lessonId": "hsk2-l15",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "这是我的狗，它叫小白。",
+          "pinyin": "zhè shì wǒ de gǒu, tā jiào xiǎo bái.",
+          "vi": "Đây là chó của tôi, nó tên là Tiểu Bạch."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-148",
+      "hanzi": "日子",
+      "pinyin": "rì zi",
+      "hanViet": "nhật tử",
+      "meaningVi": "ngày; cuộc sống",
+      "lessonId": "hsk2-l15",
+      "mustWrite": true,
+      "examples": [
+        {
+          "hanzi": "今天是个好日子。",
+          "pinyin": "jīn tiān shì ge hǎo rì zi.",
+          "vi": "Hôm nay là một ngày đẹp."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-149",
+      "hanzi": "回来",
+      "pinyin": "huí lái",
+      "hanViet": "hồi lai",
+      "meaningVi": "quay về, trở lại",
+      "lessonId": "hsk2-l15",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "爸爸几点回来？",
+          "pinyin": "bà ba jǐ diǎn huí lái?",
+          "vi": "Mấy giờ bố về?"
+        },
+        {
+          "hanzi": "我帮你买吧。你什么时候回来？",
+          "pinyin": "wǒ bāng nǐ mǎi ba. nǐ shén me shí hou huí lái?",
+          "vi": "Để tôi mua giúp bạn. Khi nào bạn quay lại?"
+        },
+        {
+          "hanzi": "太谢谢你了！希望十号能回来。",
+          "pinyin": "tài xiè xie nǐ le! xī wàng shí hào néng huí lái.",
+          "vi": "Cảm ơn bạn nhiều! Hy vọng ngày 10 về lại được."
+        }
+      ]
+    },
+    {
+      "id": "hsk2-150",
+      "hanzi": "上课",
+      "pinyin": "shàng kè",
+      "hanViet": "thượng khóa",
+      "meaningVi": "lên lớp, vào học",
+      "lessonId": "hsk2-l15",
+      "mustWrite": false,
+      "examples": [
+        {
+          "hanzi": "我们八点上课。",
+          "pinyin": "wǒ men bā diǎn shàng kè.",
+          "vi": "Chúng tôi vào học lúc 8 giờ."
+        },
+        {
+          "hanzi": "别说话了，上课了。",
+          "pinyin": "bié shuō huà le, shàng kè le.",
+          "vi": "Đừng nói chuyện nữa, vào học rồi."
+        },
+        {
+          "hanzi": "离上课还有十分钟。",
+          "pinyin": "lí shàng kè hái yǒu shí fēn zhōng.",
+          "vi": "Còn 10 phút nữa là vào học."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1382 @@
+{
+  "contentVersion": 1,
+  "level": 3,
+  "items": [
+    {
+      "id": "hsk3-l01",
+      "order": 1,
+      "title": "Cuối tuần này",
+      "subtitle": "Kế hoạch, chuẩn bị",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "周末你有什么打算？",
+          "pinyin": "zhōu mò nǐ yǒu shén me dǎ suàn?",
+          "vi": "Cuối tuần bạn định làm gì?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我打算跟朋友去南方玩。",
+          "pinyin": "wǒ dǎ suàn gēn péng you qù nán fāng wán.",
+          "vi": "Tôi định đi miền Nam chơi với bạn."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "作业写完了吗？",
+          "pinyin": "zuò yè xiě wán le ma?",
+          "vi": "Bài tập làm xong chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "没问题，都写好了。",
+          "pinyin": "méi wèn tí, dōu xiě hǎo le.",
+          "vi": "Không vấn đề gì, xong hết rồi."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "东西呢？地图带了吗？",
+          "pinyin": "dōng xi ne? dì tú dài le ma?",
+          "vi": "Còn đồ đạc? Mang bản đồ chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "别着急，我早就准备好了。你呢？",
+          "pinyin": "bié zháo jí, wǒ zǎo jiù zhǔn bèi hǎo le. nǐ ne?",
+          "vi": "Đừng lo, tôi chuẩn bị xong từ lâu rồi. Còn bạn?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我要在家复习，一点时间也没有。",
+          "pinyin": "wǒ yào zài jiā fù xí, yì diǎn shí jiān yě méi yǒu.",
+          "vi": "Tôi phải ở nhà ôn bài, chẳng có chút thời gian nào."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "打算",
+            "周末",
+            "在",
+            "家",
+            "复习"
+          ],
+          "vi": "Tôi định cuối tuần ở nhà ôn bài."
+        },
+        {
+          "tokens": [
+            "我",
+            "一",
+            "个",
+            "面包",
+            "也",
+            "没",
+            "吃"
+          ],
+          "vi": "Tôi chẳng ăn một cái bánh mì nào."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l02",
+      "order": 2,
+      "title": "Chờ giám đốc",
+      "subtitle": "Lên xuống, ra vào",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "经理什么时候回来？",
+          "pinyin": "jīng lǐ shén me shí hou huí lái?",
+          "vi": "Khi nào giám đốc về?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "他出去了，下了班才回来。",
+          "pinyin": "tā chū qù le, xià le bān cái huí lái.",
+          "vi": "Ông ấy ra ngoài rồi, tan làm mới về."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那我上楼去等他，可以吗？",
+          "pinyin": "nà wǒ shàng lóu qù děng tā, kě yǐ ma?",
+          "vi": "Vậy tôi lên lầu đợi ông ấy, được không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "可以，办公室在五楼。",
+          "pinyin": "kě yǐ, bàn gōng shì zài wǔ lóu.",
+          "vi": "Được, văn phòng ở tầng 5."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "五楼？其实我的腿有点疼。",
+          "pinyin": "wǔ lóu? qí shí wǒ de tuǐ yǒu diǎn téng.",
+          "vi": "Tầng 5 à? Thật ra chân tôi hơi đau."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那您坐这儿等吧，我去拿一杯水来。",
+          "pinyin": "nà nín zuò zhèr děng ba, wǒ qù ná yì bēi shuǐ lái.",
+          "vi": "Vậy ông ngồi đây đợi, tôi đi lấy cốc nước."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "下",
+            "了",
+            "课",
+            "就",
+            "回",
+            "家"
+          ],
+          "vi": "Tan học là tôi về nhà ngay."
+        },
+        {
+          "tokens": [
+            "经理",
+            "从",
+            "办公室",
+            "出",
+            "来",
+            "了"
+          ],
+          "vi": "Giám đốc từ văn phòng đi ra rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l03",
+      "order": 3,
+      "title": "Đi leo núi",
+      "subtitle": "Lựa chọn, mô tả sự tồn tại",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "明天去爬山，我穿裙子还是裤子？",
+          "pinyin": "míng tiān qù pá shān, wǒ chuān qún zi hái shi kù zi?",
+          "vi": "Mai đi leo núi, tôi mặc váy hay quần?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "穿裤子吧，舒服。",
+          "pinyin": "chuān kù zi ba, shū fu.",
+          "vi": "Mặc quần đi, thoải mái."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "要带什么饮料？",
+          "pinyin": "yào dài shén me yǐn liào?",
+          "vi": "Cần mang đồ uống gì?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "水或者茶都可以。桌子上放着呢。",
+          "pinyin": "shuǐ huò zhě chá dōu kě yǐ. zhuō zi shàng fàng zhe ne.",
+          "vi": "Nước hoặc trà đều được. Đang để trên bàn ấy."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这些苹果真新鲜，也带几个吧。",
+          "pinyin": "zhè xiē píng guǒ zhēn xīn xiān, yě dài jǐ ge ba.",
+          "vi": "Mấy quả táo này tươi thật, mang vài quả đi."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好。山上的路不好走，你小心点。",
+          "pinyin": "hǎo. shān shàng de lù bù hǎo zǒu, nǐ xiǎo xīn diǎn.",
+          "vi": "Được. Đường trên núi khó đi, bạn cẩn thận nhé."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "你",
+            "喝",
+            "茶",
+            "还是",
+            "喝",
+            "饮料"
+          ],
+          "vi": "Bạn uống trà hay uống nước ngọt?"
+        },
+        {
+          "tokens": [
+            "桌子",
+            "上",
+            "放",
+            "着",
+            "一",
+            "件",
+            "衬衫"
+          ],
+          "vi": "Trên bàn để một chiếc áo sơ mi."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l04",
+      "order": 4,
+      "title": "Cô bạn giỏi",
+      "subtitle": "Tính cách, vừa… vừa…",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "照片上这个女孩子是谁？",
+          "pinyin": "zhào piàn shàng zhè ge nǚ hái zi shì shéi?",
+          "vi": "Cô gái trong ảnh này là ai?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是我同学，我们一起参加过比赛。",
+          "pinyin": "shì wǒ tóng xué, wǒ men yì qǐ cān jiā guo bǐ sài.",
+          "vi": "Là bạn học của tôi, chúng tôi từng cùng thi đấu."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "她总是笑着说话吗？",
+          "pinyin": "tā zǒng shì xiào zhe shuō huà ma?",
+          "vi": "Lúc nào cô ấy cũng cười khi nói à?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对，她又聪明又热情，大家都喜欢她。",
+          "pinyin": "duì, tā yòu cōng ming yòu rè qíng, dà jiā dōu xǐ huan tā.",
+          "vi": "Đúng, cô ấy vừa thông minh vừa nhiệt tình, ai cũng quý."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "学习怎么样？",
+          "pinyin": "xué xí zěn me yàng?",
+          "vi": "Học hành thế nào?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "非常努力，上课总是认真回答问题。",
+          "pinyin": "fēi cháng nǔ lì, shàng kè zǒng shì rèn zhēn huí dá wèn tí.",
+          "vi": "Rất chăm chỉ, giờ học luôn nghiêm túc trả lời câu hỏi."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "她",
+            "又",
+            "聪明",
+            "又",
+            "努力"
+          ],
+          "vi": "Cô ấy vừa thông minh vừa chăm chỉ."
+        },
+        {
+          "tokens": [
+            "他",
+            "站",
+            "着",
+            "回答",
+            "老师",
+            "的",
+            "问题"
+          ],
+          "vi": "Anh ấy đứng trả lời câu hỏi của thầy."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l05",
+      "order": 5,
+      "title": "Đổi mùa",
+      "subtitle": "Thay đổi, sức khỏe",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你最近怎么样？感冒好了吗？",
+          "pinyin": "nǐ zuì jìn zěn me yàng? gǎn mào hǎo le ma?",
+          "vi": "Dạo này bạn sao rồi? Hết cảm chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好多了，已经不发烧了。",
+          "pinyin": "hǎo duō le, yǐ jīng bù fā shāo le.",
+          "vi": "Đỡ nhiều rồi, không còn sốt nữa."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你好像瘦了。",
+          "pinyin": "nǐ hǎo xiàng shòu le.",
+          "vi": "Hình như bạn gầy đi."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "哪儿啊，我越来越胖，这条裤子不能穿了。",
+          "pinyin": "nǎr a, wǒ yuè lái yuè pàng, zhè tiáo kù zi bù néng chuān le.",
+          "vi": "Đâu có, tôi ngày càng béo, chiếc quần này không mặc được nữa."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "春天来了，我们多出去运动吧。",
+          "pinyin": "chūn tiān lái le, wǒ men duō chū qù yùn dòng ba.",
+          "vi": "Mùa xuân đến rồi, chúng ta ra ngoài vận động nhiều hơn đi."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "当然好！春天是我最喜欢的季节。",
+          "pinyin": "dāng rán hǎo! chūn tiān shì wǒ zuì xǐ huan de jì jié.",
+          "vi": "Tất nhiên rồi! Mùa xuân là mùa tôi thích nhất."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "天气",
+            "越来越",
+            "热",
+            "了"
+          ],
+          "vi": "Trời ngày càng nóng."
+        },
+        {
+          "tokens": [
+            "我",
+            "现在",
+            "不",
+            "感冒",
+            "了"
+          ],
+          "vi": "Giờ tôi hết cảm rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l06",
+      "order": 6,
+      "title": "Kính đâu rồi?",
+      "subtitle": "Làm được hay không",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "我的眼镜呢？怎么突然找不到了？",
+          "pinyin": "wǒ de yǎn jìng ne? zěn me tū rán zhǎo bu dào le?",
+          "vi": "Kính của tôi đâu? Sao tự nhiên không tìm thấy nữa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你刚才在哪儿看书？",
+          "pinyin": "nǐ gāng cái zài nǎr kàn shū?",
+          "vi": "Vừa nãy bạn đọc sách ở đâu?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "在房间里。没有眼镜我看不清楚，你帮忙找找吧。",
+          "pinyin": "zài fáng jiān lǐ. méi yǒu yǎn jìng wǒ kàn bu qīng chu, nǐ bāng máng zhǎo zhǎo ba.",
+          "vi": "Trong phòng. Không có kính tôi nhìn không rõ, bạn tìm giúp với."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "别着急。啊，在你的头上呢！",
+          "pinyin": "bié zháo jí. a, zài nǐ de tóu shàng ne!",
+          "vi": "Đừng cuống. A, ở trên đầu bạn kìa!"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "太好了！现在特别清楚。",
+          "pinyin": "tài hǎo le! xiàn zài tè bié qīng chu.",
+          "vi": "Tốt quá! Giờ nhìn rõ hẳn."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "那我们去公园锻炼吧。",
+          "pinyin": "nà wǒ men qù gōng yuán duàn liàn ba.",
+          "vi": "Vậy chúng ta ra công viên tập thể dục đi."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "找",
+            "不",
+            "到",
+            "我",
+            "的",
+            "眼镜",
+            "了"
+          ],
+          "vi": "Tôi không tìm thấy kính của mình nữa."
+        },
+        {
+          "tokens": [
+            "作业",
+            "太",
+            "多",
+            "我",
+            "做",
+            "不",
+            "完"
+          ],
+          "vi": "Bài tập nhiều quá, tôi làm không xong."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l07",
+      "order": 7,
+      "title": "Quen nhau 5 năm",
+      "subtitle": "Khoảng thời gian, sở thích",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你跟她认识多久了？",
+          "pinyin": "nǐ gēn tā rèn shi duō jiǔ le?",
+          "vi": "Bạn quen cô ấy bao lâu rồi?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "认识五年了，我们以前是同事。",
+          "pinyin": "rèn shi wǔ nián le, wǒ men yǐ qián shì tóng shì.",
+          "vi": "Quen được 5 năm rồi, trước đây chúng tôi là đồng nghiệp."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "在哪儿工作？",
+          "pinyin": "zài nǎr gōng zuò?",
+          "vi": "Làm việc ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "在银行。我们都对音乐感兴趣，常常聊天。",
+          "pinyin": "zài yín háng. wǒ men dōu duì yīn yuè gǎn xìng qù, cháng cháng liáo tiān.",
+          "vi": "Ở ngân hàng. Cả hai đều mê âm nhạc nên hay trò chuyện."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "后来呢？",
+          "pinyin": "hòu lái ne?",
+          "vi": "Rồi sao nữa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "后来我们就结婚了！",
+          "pinyin": "hòu lái wǒ men jiù jié hūn le!",
+          "vi": "Sau đó chúng tôi cưới nhau luôn!"
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "对",
+            "历史",
+            "很",
+            "感兴趣"
+          ],
+          "vi": "Tôi rất có hứng thú với lịch sử."
+        },
+        {
+          "tokens": [
+            "我们",
+            "认识",
+            "五",
+            "年",
+            "了"
+          ],
+          "vi": "Chúng tôi quen nhau 5 năm rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l08",
+      "order": 8,
+      "title": "Xem gấu trúc",
+      "subtitle": "Lặp lại, bất kỳ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "熊猫真可爱，我想再看一会儿。",
+          "pinyin": "xióng māo zhēn kě ài, wǒ xiǎng zài kàn yí huìr.",
+          "vi": "Gấu trúc đáng yêu quá, tôi muốn xem thêm một lát."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你昨天看了，今天又来看，还没看够吗？",
+          "pinyin": "nǐ zuó tiān kàn le, jīn tiān yòu lái kàn, hái méi kàn gòu ma?",
+          "vi": "Hôm qua xem rồi, hôm nay lại đến xem, vẫn chưa đã à?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "没有！一会儿我们去哪儿？",
+          "pinyin": "méi yǒu! yí huìr wǒ men qù nǎr?",
+          "vi": "Chưa! Lát nữa mình đi đâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你去哪儿我就去哪儿。",
+          "pinyin": "nǐ qù nǎr wǒ jiù qù nǎr.",
+          "vi": "Bạn đi đâu tôi đi đó."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "那先去洗手间，再坐电梯去三层吃饭。",
+          "pinyin": "nà xiān qù xǐ shǒu jiān, zài zuò diàn tī qù sān céng chī fàn.",
+          "vi": "Vậy đi vệ sinh trước, rồi đi thang máy lên tầng 3 ăn cơm."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我马上来。",
+          "pinyin": "hǎo, wǒ mǎ shàng lái.",
+          "vi": "Được, tôi tới ngay."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "你",
+            "想",
+            "吃",
+            "什么",
+            "就",
+            "吃",
+            "什么"
+          ],
+          "vi": "Bạn muốn ăn gì thì ăn nấy."
+        },
+        {
+          "tokens": [
+            "他",
+            "今天",
+            "又",
+            "迟到",
+            "了"
+          ],
+          "vi": "Hôm nay anh ấy lại đến muộn."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l09",
+      "order": 9,
+      "title": "Càng nói càng hay",
+      "subtitle": "Giống nhau, càng… càng…",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你的汉语说得跟中国人一样！",
+          "pinyin": "nǐ de hàn yǔ shuō de gēn Zhōng guó rén yí yàng!",
+          "vi": "Bạn nói tiếng Trung y như người Trung Quốc!"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "哪里，我的水平还要提高。",
+          "pinyin": "nǎ lǐ, wǒ de shuǐ píng hái yào tí gāo.",
+          "vi": "Đâu có, trình độ tôi còn phải nâng cao."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你是怎么练习的？",
+          "pinyin": "nǐ shì zěn me liàn xí de?",
+          "vi": "Bạn luyện tập thế nào vậy?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "每天跟中国朋友聊天，越说越好。",
+          "pinyin": "měi tiān gēn Zhōng guó péng you liáo tiān, yuè shuō yuè hǎo.",
+          "vi": "Mỗi ngày trò chuyện với bạn Trung Quốc, càng nói càng tốt."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我担心说错。",
+          "pinyin": "wǒ dān xīn shuō cuò.",
+          "vi": "Tôi lo nói sai."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "放心，说错了也没关系。越怕错越说不好。",
+          "pinyin": "fàng xīn, shuō cuò le yě méi guān xi. yuè pà cuò yuè shuō bu hǎo.",
+          "vi": "Yên tâm, nói sai cũng không sao. Càng sợ sai càng nói không tốt."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "他",
+            "的",
+            "汉语",
+            "越",
+            "说",
+            "越",
+            "好"
+          ],
+          "vi": "Tiếng Trung của anh ấy càng nói càng hay."
+        },
+        {
+          "tokens": [
+            "我",
+            "的",
+            "手机",
+            "跟",
+            "你",
+            "的",
+            "一样"
+          ],
+          "vi": "Điện thoại của tôi giống của bạn."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l10",
+      "order": 10,
+      "title": "Chuyển nhà",
+      "subtitle": "So sánh mức chênh, ước lượng",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你搬家了？新家怎么样？",
+          "pinyin": "nǐ bān jiā le? xīn jiā zěn me yàng?",
+          "vi": "Bạn chuyển nhà rồi à? Nhà mới thế nào?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "比旧的大得多，附近的环境也好。",
+          "pinyin": "bǐ jiù de dà de duō, fù jìn de huán jìng yě hǎo.",
+          "vi": "Rộng hơn nhà cũ nhiều, môi trường xung quanh cũng tốt."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "离公司远吗？",
+          "pinyin": "lí gōng sī yuǎn ma?",
+          "vi": "Có xa công ty không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "比以前远一点，但是有地铁，很方便。",
+          "pinyin": "bǐ yǐ qián yuǎn yì diǎn, dàn shì yǒu dì tiě, hěn fāng biàn.",
+          "vi": "Xa hơn trước một chút, nhưng có tàu điện ngầm, rất tiện."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "走到地铁站要多久？",
+          "pinyin": "zǒu dào dì tiě zhàn yào duō jiǔ?",
+          "vi": "Đi bộ đến ga mất bao lâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "七八分钟。骑自行车两三分钟就到。",
+          "pinyin": "qī bā fēn zhōng. qí zì xíng chē liǎng sān fēn zhōng jiù dào.",
+          "vi": "Bảy tám phút. Đi xe đạp hai ba phút là tới."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "坐",
+            "地铁",
+            "比",
+            "坐",
+            "出租车",
+            "便宜",
+            "得",
+            "多"
+          ],
+          "vi": "Đi tàu điện ngầm rẻ hơn đi taxi nhiều."
+        },
+        {
+          "tokens": [
+            "新",
+            "家",
+            "比",
+            "以前",
+            "大",
+            "一点"
+          ],
+          "vi": "Nhà mới lớn hơn trước một chút."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l11",
+      "order": 11,
+      "title": "Nhớ tắt đèn nhé",
+      "subtitle": "Câu chữ 把 (phần 1)",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "会议结束了，记得把空调关了。",
+          "pinyin": "huì yì jié shù le, jì de bǎ kōng tiáo guān le.",
+          "vi": "Họp xong rồi, nhớ tắt điều hòa nhé."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，灯呢？",
+          "pinyin": "hǎo, dēng ne?",
+          "vi": "Vâng, còn đèn?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "也把灯关了吧。你去哪儿？",
+          "pinyin": "yě bǎ dēng guān le ba. nǐ qù nǎr?",
+          "vi": "Tắt đèn luôn đi. Bạn đi đâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我去图书馆还书。",
+          "pinyin": "wǒ qù tú shū guǎn huán shū.",
+          "vi": "Tôi đến thư viện trả sách."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "别忘记把笔记本带走。",
+          "pinyin": "bié wàng jì bǎ bǐ jì běn dài zǒu.",
+          "vi": "Đừng quên mang sổ theo."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "已经放在包里了，谢谢！",
+          "pinyin": "yǐ jīng fàng zài bāo lǐ le, xiè xie!",
+          "vi": "Để trong túi rồi, cảm ơn!"
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "请",
+            "把",
+            "空调",
+            "关",
+            "了"
+          ],
+          "vi": "Làm ơn tắt điều hòa đi."
+        },
+        {
+          "tokens": [
+            "他",
+            "高兴",
+            "地",
+            "回答",
+            "了",
+            "问题"
+          ],
+          "vi": "Anh ấy vui vẻ trả lời câu hỏi."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l12",
+      "order": 12,
+      "title": "Ra sân bay",
+      "subtitle": "Câu chữ 把 (phần 2), sân bay",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "飞机十点起飞，你怎么八点半才来？",
+          "pinyin": "fēi jī shí diǎn qǐ fēi, nǐ zěn me bā diǎn bàn cái lái?",
+          "vi": "Máy bay 10 giờ cất cánh, sao 8 rưỡi bạn mới tới?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "别生气，路上车太多了，司机开得很慢。",
+          "pinyin": "bié shēng qì, lù shàng chē tài duō le, sī jī kāi de hěn màn.",
+          "vi": "Đừng giận, đường đông xe quá, tài xế lái chậm."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你把护照放在哪儿了？",
+          "pinyin": "nǐ bǎ hù zhào fàng zài nǎr le?",
+          "vi": "Bạn để hộ chiếu ở đâu?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "放在行李箱里了。",
+          "pinyin": "fàng zài xíng li xiāng lǐ le.",
+          "vi": "Để trong vali."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "重要的东西要自己拿着，快把护照拿出来。",
+          "pinyin": "zhòng yào de dōng xi yào zì jǐ ná zhe, kuài bǎ hù zhào ná chū lái.",
+          "vi": "Đồ quan trọng phải tự cầm, mau lấy hộ chiếu ra."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我把它放到包里。",
+          "pinyin": "hǎo, wǒ bǎ tā fàng dào bāo lǐ.",
+          "vi": "Được, tôi để nó vào túi xách."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "把",
+            "护照",
+            "放",
+            "在",
+            "包",
+            "里",
+            "了"
+          ],
+          "vi": "Tôi để hộ chiếu trong túi rồi."
+        },
+        {
+          "tokens": [
+            "他",
+            "十",
+            "点",
+            "才",
+            "起床"
+          ],
+          "vi": "10 giờ anh ấy mới dậy."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l13",
+      "order": 13,
+      "title": "Đi bộ về nhà",
+      "subtitle": "Hướng di chuyển, làm song song",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你终于回来了！怎么这么晚？",
+          "pinyin": "nǐ zhōng yú huí lái le! zěn me zhè me wǎn?",
+          "vi": "Cuối cùng bạn cũng về! Sao muộn thế?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我的自行车坏了，是走回来的。",
+          "pinyin": "wǒ de zì xíng chē huài le, shì zǒu huí lái de.",
+          "vi": "Xe đạp tôi hỏng, tôi đi bộ về."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你应该给我打电话。",
+          "pinyin": "nǐ yīng gāi gěi wǒ dǎ diàn huà.",
+          "vi": "Bạn nên gọi điện cho tôi chứ."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "没关系，路上遇到了爷爷，我们一边走一边聊天。",
+          "pinyin": "méi guān xi, lù shàng yù dào le yé ye, wǒ men yì biān zǒu yì biān liáo tiān.",
+          "vi": "Không sao, trên đường gặp ông, hai ông cháu vừa đi vừa nói chuyện."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "你手里拿着什么？",
+          "pinyin": "nǐ shǒu lǐ ná zhe shén me?",
+          "vi": "Tay bạn cầm gì thế?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是爷爷送我的礼物。",
+          "pinyin": "shì yé ye sòng wǒ de lǐ wù.",
+          "vi": "Quà ông tặng tôi."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "一边",
+            "听",
+            "音乐",
+            "一边",
+            "做",
+            "饭"
+          ],
+          "vi": "Tôi vừa nghe nhạc vừa nấu cơm."
+        },
+        {
+          "tokens": [
+            "他",
+            "从",
+            "楼",
+            "上",
+            "跑",
+            "下来",
+            "了"
+          ],
+          "vi": "Anh ấy từ trên lầu chạy xuống."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l14",
+      "order": 14,
+      "title": "Dọn nhà đón khách",
+      "subtitle": "Trình tự, việc nhà",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "叔叔和阿姨一会儿就来，我们先打扫房间吧。",
+          "pinyin": "shū shu hé ā yí yí huìr jiù lái, wǒ men xiān dǎ sǎo fáng jiān ba.",
+          "vi": "Chú và cô lát nữa đến, mình dọn phòng trước đi."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，然后呢？",
+          "pinyin": "hǎo, rán hòu ne?",
+          "vi": "Được, rồi sao nữa?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "然后你把冰箱里的水果拿出来。",
+          "pinyin": "rán hòu nǐ bǎ bīng xiāng lǐ de shuǐ guǒ ná chū lái.",
+          "vi": "Sau đó bạn lấy hoa quả trong tủ lạnh ra."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "香蕉放在哪儿？",
+          "pinyin": "xiāng jiāo fàng zài nǎr?",
+          "vi": "Chuối để đâu?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "放在盘子里。碗和筷子洗干净了吗？",
+          "pinyin": "fàng zài pán zi lǐ. wǎn hé kuài zi xǐ gān jìng le ma?",
+          "vi": "Để vào đĩa. Bát đũa rửa sạch chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "都洗干净了，你放心吧。",
+          "pinyin": "dōu xǐ gān jìng le, nǐ fàng xīn ba.",
+          "vi": "Rửa sạch hết rồi, bạn yên tâm."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "先",
+            "洗澡",
+            "然后",
+            "睡觉"
+          ],
+          "vi": "Tôi tắm trước rồi đi ngủ."
+        },
+        {
+          "tokens": [
+            "她",
+            "把",
+            "房间",
+            "打扫",
+            "干净",
+            "了"
+          ],
+          "vi": "Cô ấy dọn sạch phòng rồi."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l15",
+      "order": 15,
+      "title": "Đi du học",
+      "subtitle": "Bao gồm, loại trừ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你为什么来中国留学？",
+          "pinyin": "nǐ wèi shén me lái Zhōng guó liú xué?",
+          "vi": "Sao bạn đến Trung Quốc du học?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我对中国文化感兴趣，也喜欢听历史故事。",
+          "pinyin": "wǒ duì Zhōng guó wén huà gǎn xìng qù, yě xǐ huan tīng lì shǐ gù shi.",
+          "vi": "Tôi mê văn hóa Trung Quốc, cũng thích nghe chuyện lịch sử."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "除了中文以外，你还学什么？",
+          "pinyin": "chú le zhōng wén yǐ wài, nǐ hái xué shén me?",
+          "vi": "Ngoài tiếng Trung ra, bạn còn học gì?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "还学画画。你看菜单了吗？想吃什么？",
+          "pinyin": "hái xué huà huà. nǐ kàn cài dān le ma? xiǎng chī shén me?",
+          "vi": "Còn học vẽ. Bạn xem thực đơn chưa? Muốn ăn gì?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "这种鱼很有名，好吃极了。",
+          "pinyin": "zhè zhǒng yú hěn yǒu míng, hǎo chī jí le.",
+          "vi": "Loại cá này nổi tiếng lắm, ngon cực kỳ."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，除了啤酒，其他的你点吧。",
+          "pinyin": "hǎo, chú le pí jiǔ, qí tā de nǐ diǎn ba.",
+          "vi": "Được, trừ bia ra, còn lại bạn gọi đi."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "除了",
+            "他",
+            "大家",
+            "都",
+            "来",
+            "了"
+          ],
+          "vi": "Trừ anh ấy, mọi người đều đến."
+        },
+        {
+          "tokens": [
+            "这个",
+            "菜",
+            "好吃",
+            "极",
+            "了"
+          ],
+          "vi": "Món này ngon cực kỳ."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l16",
+      "order": 16,
+      "title": "Bị ốm rồi",
+      "subtitle": "Điều kiện, mức độ",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你的脸怎么这么红？",
+          "pinyin": "nǐ de liǎn zěn me zhè me hóng?",
+          "vi": "Sao mặt bạn đỏ thế?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我可能发烧了，头疼得睡不着。",
+          "pinyin": "wǒ kě néng fā shāo le, tóu téng de shuì bu zháo.",
+          "vi": "Chắc tôi sốt rồi, đau đầu đến không ngủ được."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "如果不舒服，就去医院检查一下。",
+          "pinyin": "rú guǒ bù shū fu, jiù qù yī yuàn jiǎn chá yí xià.",
+          "vi": "Nếu khó chịu thì đi viện kiểm tra xem."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "可是今天还要上班。",
+          "pinyin": "kě shì jīn tiān hái yào shàng bān.",
+          "vi": "Nhưng hôm nay còn phải đi làm."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我认为你应该请假，身体最重要。",
+          "pinyin": "wǒ rèn wéi nǐ yīng gāi qǐng jià, shēn tǐ zuì zhòng yào.",
+          "vi": "Tôi cho rằng bạn nên xin nghỉ, sức khỏe là quan trọng nhất."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "好，我刷完牙就去。",
+          "pinyin": "hǎo, wǒ shuā wán yá jiù qù.",
+          "vi": "Được, đánh răng xong tôi đi ngay."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "如果",
+            "你",
+            "渴",
+            "就",
+            "喝",
+            "水"
+          ],
+          "vi": "Nếu bạn khát thì uống nước."
+        },
+        {
+          "tokens": [
+            "他",
+            "累",
+            "得",
+            "不",
+            "想",
+            "吃",
+            "饭"
+          ],
+          "vi": "Anh ấy mệt đến nỗi không muốn ăn cơm."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l17",
+      "order": 17,
+      "title": "Đi khám bệnh",
+      "subtitle": "Lặp từ, ý bao trùm",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "医生，我最近什么都不想吃。",
+          "pinyin": "yī shēng, wǒ zuì jìn shén me dōu bù xiǎng chī.",
+          "vi": "Bác sĩ, dạo này tôi chẳng muốn ăn gì."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "你平时有什么爱好？锻炼身体吗？",
+          "pinyin": "nǐ píng shí yǒu shén me ài hào? duàn liàn shēn tǐ ma?",
+          "vi": "Bình thường bạn có sở thích gì? Có tập thể dục không?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "我只喜欢玩游戏。",
+          "pinyin": "wǒ zhǐ xǐ huan wán yóu xì.",
+          "vi": "Tôi chỉ thích chơi game."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "这个病谁都有办法。你必须每天出去走走。",
+          "pinyin": "zhè ge bìng shéi dōu yǒu bàn fǎ. nǐ bì xū měi tiān chū qù zǒu zǒu.",
+          "vi": "Bệnh này ai cũng có cách trị. Bạn phải ra ngoài đi dạo mỗi ngày."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "就这么简单？那我试试。",
+          "pinyin": "jiù zhè me jiǎn dān? nà wǒ shì shì.",
+          "vi": "Đơn giản vậy thôi à? Vậy để tôi thử."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对，一定要注意身体，多锻炼锻炼。",
+          "pinyin": "duì, yí dìng yào zhù yì shēn tǐ, duō duàn liàn duàn liàn.",
+          "vi": "Đúng, nhất định phải chú ý sức khỏe, tập luyện nhiều vào."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "今天",
+            "什么",
+            "都",
+            "不",
+            "想",
+            "买"
+          ],
+          "vi": "Hôm nay tôi chẳng muốn mua gì."
+        },
+        {
+          "tokens": [
+            "你",
+            "必须",
+            "注意",
+            "身体"
+          ],
+          "vi": "Bạn phải chú ý sức khỏe."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l18",
+      "order": 18,
+      "title": "Xin phép bố mẹ",
+      "subtitle": "Điều kiện đủ, đề cập",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "关于去中国留学的事，你爸爸妈妈同意吗？",
+          "pinyin": "guān yú qù Zhōng guó liú xué de shì, nǐ bà ba mā ma tóng yì ma?",
+          "vi": "Về chuyện đi Trung Quốc du học, bố mẹ bạn đồng ý chưa?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "还没说。我相信他们会同意的。",
+          "pinyin": "hái méi shuō. wǒ xiāng xìn tā men huì tóng yì de.",
+          "vi": "Còn chưa nói. Tôi tin họ sẽ đồng ý."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "一共要花多少钱？",
+          "pinyin": "yí gòng yào huā duō shao qián?",
+          "vi": "Tổng cộng tốn bao nhiêu tiền?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "一年五六万块。",
+          "pinyin": "yì nián wǔ liù wàn kuài.",
+          "vi": "Mỗi năm khoảng năm sáu vạn."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "不便宜啊，但是机会很好。",
+          "pinyin": "bù pián yi a, dàn shì jī huì hěn hǎo.",
+          "vi": "Không rẻ nhỉ, nhưng cơ hội rất tốt."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "对，只要有机会，我就想去试试。",
+          "pinyin": "duì, zhǐ yào yǒu jī huì, wǒ jiù xiǎng qù shì shì.",
+          "vi": "Đúng, chỉ cần có cơ hội là tôi muốn đi thử."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "只要",
+            "努力",
+            "就",
+            "会",
+            "有",
+            "机会"
+          ],
+          "vi": "Chỉ cần cố gắng thì sẽ có cơ hội."
+        },
+        {
+          "tokens": [
+            "这",
+            "是",
+            "一",
+            "本",
+            "关于",
+            "文化",
+            "的",
+            "书"
+          ],
+          "vi": "Đây là một quyển sách về văn hóa."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l19",
+      "order": 19,
+      "title": "Bức ảnh cũ",
+      "subtitle": "Cảm nhận, khiến cho",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "这张照片上的人是你吗？我没认出来。",
+          "pinyin": "zhè zhāng zhào piàn shàng de rén shì nǐ ma? wǒ méi rèn chū lái.",
+          "vi": "Người trong ảnh này là bạn à? Tôi không nhận ra."
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是啊，那时候我个子比较矮，也很胖。",
+          "pinyin": "shì a, nà shí hou wǒ gè zi bǐ jiào ǎi, yě hěn pàng.",
+          "vi": "Đúng rồi, hồi đó tôi khá thấp, lại mập nữa."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "后来怎么瘦了？",
+          "pinyin": "hòu lái zěn me shòu le?",
+          "vi": "Về sau sao gầy đi vậy?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "后来我每天锻炼。看起来变化很大吧？",
+          "pinyin": "hòu lái wǒ měi tiān duàn liàn. kàn qǐ lái biàn huà hěn dà ba?",
+          "vi": "Sau đó ngày nào tôi cũng tập. Trông thay đổi nhiều nhỉ?"
+        },
+        {
+          "speaker": "A",
+          "hanzi": "旁边这个人是谁？",
+          "pinyin": "páng biān zhè ge rén shì shéi?",
+          "vi": "Người bên cạnh là ai?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "是我们班的同学，她很关心我，让我很高兴。",
+          "pinyin": "shì wǒ men bān de tóng xué, tā hěn guān xīn wǒ, ràng wǒ hěn gāo xìng.",
+          "vi": "Bạn cùng lớp tôi, cô ấy rất quan tâm tôi, làm tôi rất vui."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "你",
+            "看",
+            "起来",
+            "很",
+            "高兴"
+          ],
+          "vi": "Trông bạn rất vui."
+        },
+        {
+          "tokens": [
+            "他",
+            "的",
+            "故事",
+            "让",
+            "我",
+            "很",
+            "难过"
+          ],
+          "vi": "Câu chuyện của anh ấy làm tôi rất buồn."
+        }
+      ]
+    },
+    {
+      "id": "hsk3-l20",
+      "order": 20,
+      "title": "Bí quyết học",
+      "subtitle": "Câu bị động, điều kiện cần",
+      "dialogue": [
+        {
+          "speaker": "A",
+          "hanzi": "你的汉语怎么学得这么好？",
+          "pinyin": "nǐ de hàn yǔ zěn me xué de zhè me hǎo?",
+          "vi": "Sao bạn học tiếng Trung giỏi thế?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "我是被我姐姐影响的，她特别喜欢中国文化。",
+          "pinyin": "wǒ shì bèi wǒ jiě jie yǐng xiǎng de, tā tè bié xǐ huan Zhōng guó wén huà.",
+          "vi": "Tôi bị ảnh hưởng từ chị gái, chị ấy cực thích văn hóa Trung Quốc."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "难不难？",
+          "pinyin": "nán bu nán?",
+          "vi": "Có khó không?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不容易，但是只有每天练习，才能学好。",
+          "pinyin": "bù róng yì, dàn shì zhǐ yǒu měi tiān liàn xí, cái néng xué hǎo.",
+          "vi": "Không dễ, nhưng chỉ có luyện tập mỗi ngày mới học giỏi được."
+        },
+        {
+          "speaker": "A",
+          "hanzi": "为了练习，你都做什么？",
+          "pinyin": "wèi le liàn xí, nǐ dōu zuò shén me?",
+          "vi": "Để luyện tập, bạn thường làm gì?"
+        },
+        {
+          "speaker": "B",
+          "hanzi": "不但上网看节目，而且经常给中国朋友发电子邮件。",
+          "pinyin": "bú dàn shàng wǎng kàn jié mù, ér qiě jīng cháng gěi Zhōng guó péng you fā diàn zǐ yóu jiàn.",
+          "vi": "Tôi không những lên mạng xem chương trình mà còn thường xuyên gửi email cho bạn Trung Quốc."
+        }
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "我",
+            "的",
+            "蛋糕",
+            "被",
+            "弟弟",
+            "吃",
+            "完",
+            "了"
+          ],
+          "vi": "Bánh của tôi bị em trai ăn hết rồi."
+        },
+        {
+          "tokens": [
+            "只有",
+            "努力",
+            "才",
+            "能",
+            "学",
+            "好",
+            "汉语"
+          ],
+          "vi": "Chỉ có cố gắng mới học giỏi tiếng Trung."
+        }
+      ]
+    }
+  ]
+}
