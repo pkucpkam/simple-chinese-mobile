@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/widgets/centered_page.dart';
+import '../data/models/sentence.dart';
+import '../features/daily/daily_screen.dart';
 import '../features/dictionary/dictionary_screen.dart';
 import '../features/dictionary/word_detail_screen.dart';
 import '../features/lesson/lesson_screen.dart';
@@ -18,9 +20,14 @@ import '../features/pronunciation/drill/drill_screen.dart';
 import '../features/pronunciation/pinyin_chart_screen.dart';
 import '../features/pronunciation/pronunciation_screen.dart';
 import '../features/pronunciation/record_compare_screen.dart';
+import '../features/reflex/reflex_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/review/review_session_screen.dart';
 import '../features/review/session/session_builder.dart';
+import '../features/sentence/sentence_session_screen.dart';
+import '../features/sentence/sentence_task.dart';
+import '../features/shadowing/shadowing_list_screen.dart';
+import '../features/shadowing/shadowing_screen.dart';
 import '../features/writing/writing_screen.dart';
 import 'routes.dart';
 import 'strings.dart';
@@ -70,6 +77,7 @@ GoRouter router(Ref ref) {
         path: Routes.sessionPattern,
         builder: (_, state) => CenteredPage(child: ReviewSessionScreen(
           mode: SessionMode.values.byName(state.pathParameters['mode']!),
+          limit: int.tryParse(state.uri.queryParameters['limit'] ?? ''),
         )),
       ),
       GoRoute(
@@ -81,6 +89,37 @@ GoRouter router(Ref ref) {
         parentNavigatorKey: _rootKey,
         path: Routes.writePattern,
         builder: (_, state) => CenteredPage(child: WritingScreen(wordId: state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.daily,
+        builder: (_, _) => const CenteredPage(child: DailyScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.reflex,
+        builder: (_, _) => const CenteredPage(child: ReflexScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.sentencesPattern,
+        builder: (_, state) => CenteredPage(child: SentenceSessionScreen(
+          skill: SentenceSkill.values.byName(state.pathParameters['skill']!),
+          level: SentenceLevel.values.asNameMap()[state.uri.queryParameters['level']] ??
+              SentenceLevel.auto,
+          size: int.tryParse(state.uri.queryParameters['size'] ?? '') ??
+              SentenceSessionScreen.defaultSize,
+        )),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.shadowing,
+        builder: (_, _) => const CenteredPage(child: ShadowingListScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: Routes.shadowingPattern,
+        builder: (_, state) => CenteredPage(child: ShadowingScreen(lessonId: state.pathParameters['id']!)),
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,

@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import '../models/daily_plan.dart';
+import 'settings_repository.dart';
+
 typedef ProgressRow = Map<String, dynamic>;
 typedef ProgressTables = Map<String, dynamic>;
 
@@ -9,7 +12,8 @@ typedef ProgressTables = Map<String, dynamic>;
 /// - Thẻ: cùng từ + kỹ năng thì giữ bản được ôn GẦN NHẤT.
 /// - Lịch sử ôn: lấy hợp của hai bên, bỏ dòng trùng.
 /// - Bài học: giữ điểm cao nhất. Thống kê ngày: lấy số lớn hơn.
-/// - Cài đặt: ưu tiên bản trên mây.
+/// - Lịch ôn câu, thống kê phản xạ: giữ bản mới nhất.
+/// - Cài đặt: ưu tiên bản trên mây, riêng kỷ lục lấy số cao hơn.
 ///
 /// Id thẻ của máy này được giữ nguyên, vì phiên ôn đang mở tham chiếu thẻ
 /// theo id; chỉ thẻ mới từ mây mới được cấp id mới.
@@ -36,12 +40,26 @@ ProgressTables mergeProgress({required ProgressTables local, required ProgressTa
     'review_logs': _mergeLogs(local, localCardIds, cloud, cloudCardIds),
     'lesson_progress': _mergeBy(local, cloud, 'lesson_progress', (r) => '${r['lessonId']}', _bestLesson),
     'daily_stats': _mergeBy(local, cloud, 'daily_stats', (r) => '${r['date']}', _maxDay),
-    'settings': _mergeBy(local, cloud, 'settings', (r) => '${r['key']}', (_, theirs) => theirs),
+    'settings': _mergeBy(local, cloud, 'settings', (r) => '${r['key']}', _pickSetting),
     'custom_word_stats': _mergeBy(
       local,
       cloud,
       'custom_word_stats',
       (r) => '${r['deckId']}|${r['wordId']}',
+      (mine, theirs) => _time(theirs['lastSeen']) > _time(mine['lastSeen']) ? theirs : mine,
+    ),
+    'sentence_cards': _mergeBy(
+      local,
+      cloud,
+      'sentence_cards',
+      (r) => '${r['sentenceKey']}|${r['skill']}',
+      (mine, theirs) => _isNewer(theirs, mine) ? theirs : mine,
+    ),
+    'word_reflexes': _mergeBy(
+      local,
+      cloud,
+      'word_reflexes',
+      (r) => '${r['wordId']}',
       (mine, theirs) => _time(theirs['lastSeen']) > _time(mine['lastSeen']) ? theirs : mine,
     ),
   };
@@ -99,6 +117,20 @@ List<ProgressRow> _mergeBy(
     merged.update(keyOf(row), (mine) => pick(mine, row), ifAbsent: () => row);
   }
   return merged.values.toList();
+}
+
+ProgressRow _pickSetting(ProgressRow mine, ProgressRow theirs) {
+  final key = mine['key'] as String;
+  if (key.startsWith(SettingsRepository.reflexBestPrefix)) {
+    int score(ProgressRow r) => int.tryParse('${r['value']}') ?? 0;
+    return score(mine) > score(theirs) ? mine : theirs;
+  }
+  if (key == SettingsRepository.dailyPlanKey) {
+    final merged = DailyPlan.parse(mine['value'] as String?)
+        .merge(DailyPlan.parse(theirs['value'] as String?));
+    return {...theirs, 'value': merged.encode()};
+  }
+  return theirs;
 }
 
 ProgressRow _bestLesson(ProgressRow mine, ProgressRow theirs) {

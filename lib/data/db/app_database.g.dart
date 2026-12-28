@@ -4780,6 +4780,975 @@ class CustomWordStatsCompanion extends UpdateCompanion<CustomWordStatRow> {
   }
 }
 
+class $SentenceCardsTable extends SentenceCards
+    with TableInfo<$SentenceCardsTable, SentenceCardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SentenceCardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _sentenceKeyMeta = const VerificationMeta(
+    'sentenceKey',
+  );
+  @override
+  late final GeneratedColumn<String> sentenceKey = GeneratedColumn<String>(
+    'sentence_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SentenceSkill, String> skill =
+      GeneratedColumn<String>(
+        'skill',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<SentenceSkill>($SentenceCardsTable.$converterskill);
+  static const VerificationMeta _stabilityMeta = const VerificationMeta(
+    'stability',
+  );
+  @override
+  late final GeneratedColumn<double> stability = GeneratedColumn<double>(
+    'stability',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta(
+    'difficulty',
+  );
+  @override
+  late final GeneratedColumn<double> difficulty = GeneratedColumn<double>(
+    'difficulty',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _dueMeta = const VerificationMeta('due');
+  @override
+  late final GeneratedColumn<DateTime> due = GeneratedColumn<DateTime>(
+    'due',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<int> state = GeneratedColumn<int>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _stepMeta = const VerificationMeta('step');
+  @override
+  late final GeneratedColumn<int> step = GeneratedColumn<int>(
+    'step',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _repsMeta = const VerificationMeta('reps');
+  @override
+  late final GeneratedColumn<int> reps = GeneratedColumn<int>(
+    'reps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lapsesMeta = const VerificationMeta('lapses');
+  @override
+  late final GeneratedColumn<int> lapses = GeneratedColumn<int>(
+    'lapses',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastReviewMeta = const VerificationMeta(
+    'lastReview',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastReview = GeneratedColumn<DateTime>(
+    'last_review',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    sentenceKey,
+    skill,
+    stability,
+    difficulty,
+    due,
+    state,
+    step,
+    reps,
+    lapses,
+    lastReview,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sentence_cards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SentenceCardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('sentence_key')) {
+      context.handle(
+        _sentenceKeyMeta,
+        sentenceKey.isAcceptableOrUnknown(
+          data['sentence_key']!,
+          _sentenceKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sentenceKeyMeta);
+    }
+    if (data.containsKey('stability')) {
+      context.handle(
+        _stabilityMeta,
+        stability.isAcceptableOrUnknown(data['stability']!, _stabilityMeta),
+      );
+    }
+    if (data.containsKey('difficulty')) {
+      context.handle(
+        _difficultyMeta,
+        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
+      );
+    }
+    if (data.containsKey('due')) {
+      context.handle(
+        _dueMeta,
+        due.isAcceptableOrUnknown(data['due']!, _dueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dueMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    }
+    if (data.containsKey('step')) {
+      context.handle(
+        _stepMeta,
+        step.isAcceptableOrUnknown(data['step']!, _stepMeta),
+      );
+    }
+    if (data.containsKey('reps')) {
+      context.handle(
+        _repsMeta,
+        reps.isAcceptableOrUnknown(data['reps']!, _repsMeta),
+      );
+    }
+    if (data.containsKey('lapses')) {
+      context.handle(
+        _lapsesMeta,
+        lapses.isAcceptableOrUnknown(data['lapses']!, _lapsesMeta),
+      );
+    }
+    if (data.containsKey('last_review')) {
+      context.handle(
+        _lastReviewMeta,
+        lastReview.isAcceptableOrUnknown(data['last_review']!, _lastReviewMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {sentenceKey, skill};
+  @override
+  SentenceCardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SentenceCardRow(
+      sentenceKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sentence_key'],
+      )!,
+      skill: $SentenceCardsTable.$converterskill.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}skill'],
+        )!,
+      ),
+      stability: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}stability'],
+      )!,
+      difficulty: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}difficulty'],
+      )!,
+      due: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}due'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}state'],
+      )!,
+      step: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}step'],
+      ),
+      reps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reps'],
+      )!,
+      lapses: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lapses'],
+      )!,
+      lastReview: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_review'],
+      ),
+    );
+  }
+
+  @override
+  $SentenceCardsTable createAlias(String alias) {
+    return $SentenceCardsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SentenceSkill, String, String> $converterskill =
+      const EnumNameConverter<SentenceSkill>(SentenceSkill.values);
+}
+
+class SentenceCardRow extends DataClass implements Insertable<SentenceCardRow> {
+  /// Câu đã bỏ dấu câu (xem `normalizeHanzi`). Nội dung không có id cho câu,
+  /// nên dùng chính câu làm khoá: import lại nội dung vẫn khớp lịch cũ.
+  final String sentenceKey;
+  final SentenceSkill skill;
+  final double stability;
+  final double difficulty;
+  final DateTime due;
+  final int state;
+  final int? step;
+  final int reps;
+  final int lapses;
+  final DateTime? lastReview;
+  const SentenceCardRow({
+    required this.sentenceKey,
+    required this.skill,
+    required this.stability,
+    required this.difficulty,
+    required this.due,
+    required this.state,
+    this.step,
+    required this.reps,
+    required this.lapses,
+    this.lastReview,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['sentence_key'] = Variable<String>(sentenceKey);
+    {
+      map['skill'] = Variable<String>(
+        $SentenceCardsTable.$converterskill.toSql(skill),
+      );
+    }
+    map['stability'] = Variable<double>(stability);
+    map['difficulty'] = Variable<double>(difficulty);
+    map['due'] = Variable<DateTime>(due);
+    map['state'] = Variable<int>(state);
+    if (!nullToAbsent || step != null) {
+      map['step'] = Variable<int>(step);
+    }
+    map['reps'] = Variable<int>(reps);
+    map['lapses'] = Variable<int>(lapses);
+    if (!nullToAbsent || lastReview != null) {
+      map['last_review'] = Variable<DateTime>(lastReview);
+    }
+    return map;
+  }
+
+  SentenceCardsCompanion toCompanion(bool nullToAbsent) {
+    return SentenceCardsCompanion(
+      sentenceKey: Value(sentenceKey),
+      skill: Value(skill),
+      stability: Value(stability),
+      difficulty: Value(difficulty),
+      due: Value(due),
+      state: Value(state),
+      step: step == null && nullToAbsent ? const Value.absent() : Value(step),
+      reps: Value(reps),
+      lapses: Value(lapses),
+      lastReview: lastReview == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastReview),
+    );
+  }
+
+  factory SentenceCardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SentenceCardRow(
+      sentenceKey: serializer.fromJson<String>(json['sentenceKey']),
+      skill: $SentenceCardsTable.$converterskill.fromJson(
+        serializer.fromJson<String>(json['skill']),
+      ),
+      stability: serializer.fromJson<double>(json['stability']),
+      difficulty: serializer.fromJson<double>(json['difficulty']),
+      due: serializer.fromJson<DateTime>(json['due']),
+      state: serializer.fromJson<int>(json['state']),
+      step: serializer.fromJson<int?>(json['step']),
+      reps: serializer.fromJson<int>(json['reps']),
+      lapses: serializer.fromJson<int>(json['lapses']),
+      lastReview: serializer.fromJson<DateTime?>(json['lastReview']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'sentenceKey': serializer.toJson<String>(sentenceKey),
+      'skill': serializer.toJson<String>(
+        $SentenceCardsTable.$converterskill.toJson(skill),
+      ),
+      'stability': serializer.toJson<double>(stability),
+      'difficulty': serializer.toJson<double>(difficulty),
+      'due': serializer.toJson<DateTime>(due),
+      'state': serializer.toJson<int>(state),
+      'step': serializer.toJson<int?>(step),
+      'reps': serializer.toJson<int>(reps),
+      'lapses': serializer.toJson<int>(lapses),
+      'lastReview': serializer.toJson<DateTime?>(lastReview),
+    };
+  }
+
+  SentenceCardRow copyWith({
+    String? sentenceKey,
+    SentenceSkill? skill,
+    double? stability,
+    double? difficulty,
+    DateTime? due,
+    int? state,
+    Value<int?> step = const Value.absent(),
+    int? reps,
+    int? lapses,
+    Value<DateTime?> lastReview = const Value.absent(),
+  }) => SentenceCardRow(
+    sentenceKey: sentenceKey ?? this.sentenceKey,
+    skill: skill ?? this.skill,
+    stability: stability ?? this.stability,
+    difficulty: difficulty ?? this.difficulty,
+    due: due ?? this.due,
+    state: state ?? this.state,
+    step: step.present ? step.value : this.step,
+    reps: reps ?? this.reps,
+    lapses: lapses ?? this.lapses,
+    lastReview: lastReview.present ? lastReview.value : this.lastReview,
+  );
+  SentenceCardRow copyWithCompanion(SentenceCardsCompanion data) {
+    return SentenceCardRow(
+      sentenceKey: data.sentenceKey.present
+          ? data.sentenceKey.value
+          : this.sentenceKey,
+      skill: data.skill.present ? data.skill.value : this.skill,
+      stability: data.stability.present ? data.stability.value : this.stability,
+      difficulty: data.difficulty.present
+          ? data.difficulty.value
+          : this.difficulty,
+      due: data.due.present ? data.due.value : this.due,
+      state: data.state.present ? data.state.value : this.state,
+      step: data.step.present ? data.step.value : this.step,
+      reps: data.reps.present ? data.reps.value : this.reps,
+      lapses: data.lapses.present ? data.lapses.value : this.lapses,
+      lastReview: data.lastReview.present
+          ? data.lastReview.value
+          : this.lastReview,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SentenceCardRow(')
+          ..write('sentenceKey: $sentenceKey, ')
+          ..write('skill: $skill, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('due: $due, ')
+          ..write('state: $state, ')
+          ..write('step: $step, ')
+          ..write('reps: $reps, ')
+          ..write('lapses: $lapses, ')
+          ..write('lastReview: $lastReview')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    sentenceKey,
+    skill,
+    stability,
+    difficulty,
+    due,
+    state,
+    step,
+    reps,
+    lapses,
+    lastReview,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SentenceCardRow &&
+          other.sentenceKey == this.sentenceKey &&
+          other.skill == this.skill &&
+          other.stability == this.stability &&
+          other.difficulty == this.difficulty &&
+          other.due == this.due &&
+          other.state == this.state &&
+          other.step == this.step &&
+          other.reps == this.reps &&
+          other.lapses == this.lapses &&
+          other.lastReview == this.lastReview);
+}
+
+class SentenceCardsCompanion extends UpdateCompanion<SentenceCardRow> {
+  final Value<String> sentenceKey;
+  final Value<SentenceSkill> skill;
+  final Value<double> stability;
+  final Value<double> difficulty;
+  final Value<DateTime> due;
+  final Value<int> state;
+  final Value<int?> step;
+  final Value<int> reps;
+  final Value<int> lapses;
+  final Value<DateTime?> lastReview;
+  final Value<int> rowid;
+  const SentenceCardsCompanion({
+    this.sentenceKey = const Value.absent(),
+    this.skill = const Value.absent(),
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    this.due = const Value.absent(),
+    this.state = const Value.absent(),
+    this.step = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.lapses = const Value.absent(),
+    this.lastReview = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SentenceCardsCompanion.insert({
+    required String sentenceKey,
+    required SentenceSkill skill,
+    this.stability = const Value.absent(),
+    this.difficulty = const Value.absent(),
+    required DateTime due,
+    this.state = const Value.absent(),
+    this.step = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.lapses = const Value.absent(),
+    this.lastReview = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : sentenceKey = Value(sentenceKey),
+       skill = Value(skill),
+       due = Value(due);
+  static Insertable<SentenceCardRow> custom({
+    Expression<String>? sentenceKey,
+    Expression<String>? skill,
+    Expression<double>? stability,
+    Expression<double>? difficulty,
+    Expression<DateTime>? due,
+    Expression<int>? state,
+    Expression<int>? step,
+    Expression<int>? reps,
+    Expression<int>? lapses,
+    Expression<DateTime>? lastReview,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (sentenceKey != null) 'sentence_key': sentenceKey,
+      if (skill != null) 'skill': skill,
+      if (stability != null) 'stability': stability,
+      if (difficulty != null) 'difficulty': difficulty,
+      if (due != null) 'due': due,
+      if (state != null) 'state': state,
+      if (step != null) 'step': step,
+      if (reps != null) 'reps': reps,
+      if (lapses != null) 'lapses': lapses,
+      if (lastReview != null) 'last_review': lastReview,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SentenceCardsCompanion copyWith({
+    Value<String>? sentenceKey,
+    Value<SentenceSkill>? skill,
+    Value<double>? stability,
+    Value<double>? difficulty,
+    Value<DateTime>? due,
+    Value<int>? state,
+    Value<int?>? step,
+    Value<int>? reps,
+    Value<int>? lapses,
+    Value<DateTime?>? lastReview,
+    Value<int>? rowid,
+  }) {
+    return SentenceCardsCompanion(
+      sentenceKey: sentenceKey ?? this.sentenceKey,
+      skill: skill ?? this.skill,
+      stability: stability ?? this.stability,
+      difficulty: difficulty ?? this.difficulty,
+      due: due ?? this.due,
+      state: state ?? this.state,
+      step: step ?? this.step,
+      reps: reps ?? this.reps,
+      lapses: lapses ?? this.lapses,
+      lastReview: lastReview ?? this.lastReview,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (sentenceKey.present) {
+      map['sentence_key'] = Variable<String>(sentenceKey.value);
+    }
+    if (skill.present) {
+      map['skill'] = Variable<String>(
+        $SentenceCardsTable.$converterskill.toSql(skill.value),
+      );
+    }
+    if (stability.present) {
+      map['stability'] = Variable<double>(stability.value);
+    }
+    if (difficulty.present) {
+      map['difficulty'] = Variable<double>(difficulty.value);
+    }
+    if (due.present) {
+      map['due'] = Variable<DateTime>(due.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<int>(state.value);
+    }
+    if (step.present) {
+      map['step'] = Variable<int>(step.value);
+    }
+    if (reps.present) {
+      map['reps'] = Variable<int>(reps.value);
+    }
+    if (lapses.present) {
+      map['lapses'] = Variable<int>(lapses.value);
+    }
+    if (lastReview.present) {
+      map['last_review'] = Variable<DateTime>(lastReview.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SentenceCardsCompanion(')
+          ..write('sentenceKey: $sentenceKey, ')
+          ..write('skill: $skill, ')
+          ..write('stability: $stability, ')
+          ..write('difficulty: $difficulty, ')
+          ..write('due: $due, ')
+          ..write('state: $state, ')
+          ..write('step: $step, ')
+          ..write('reps: $reps, ')
+          ..write('lapses: $lapses, ')
+          ..write('lastReview: $lastReview, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WordReflexesTable extends WordReflexes
+    with TableInfo<$WordReflexesTable, WordReflexRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WordReflexesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _wordIdMeta = const VerificationMeta('wordId');
+  @override
+  late final GeneratedColumn<String> wordId = GeneratedColumn<String>(
+    'word_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctMeta = const VerificationMeta(
+    'correct',
+  );
+  @override
+  late final GeneratedColumn<int> correct = GeneratedColumn<int>(
+    'correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _wrongMeta = const VerificationMeta('wrong');
+  @override
+  late final GeneratedColumn<int> wrong = GeneratedColumn<int>(
+    'wrong',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _averageMsMeta = const VerificationMeta(
+    'averageMs',
+  );
+  @override
+  late final GeneratedColumn<int> averageMs = GeneratedColumn<int>(
+    'average_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastSeenMeta = const VerificationMeta(
+    'lastSeen',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSeen = GeneratedColumn<DateTime>(
+    'last_seen',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    wordId,
+    correct,
+    wrong,
+    averageMs,
+    lastSeen,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'word_reflexes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WordReflexRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('word_id')) {
+      context.handle(
+        _wordIdMeta,
+        wordId.isAcceptableOrUnknown(data['word_id']!, _wordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_wordIdMeta);
+    }
+    if (data.containsKey('correct')) {
+      context.handle(
+        _correctMeta,
+        correct.isAcceptableOrUnknown(data['correct']!, _correctMeta),
+      );
+    }
+    if (data.containsKey('wrong')) {
+      context.handle(
+        _wrongMeta,
+        wrong.isAcceptableOrUnknown(data['wrong']!, _wrongMeta),
+      );
+    }
+    if (data.containsKey('average_ms')) {
+      context.handle(
+        _averageMsMeta,
+        averageMs.isAcceptableOrUnknown(data['average_ms']!, _averageMsMeta),
+      );
+    }
+    if (data.containsKey('last_seen')) {
+      context.handle(
+        _lastSeenMeta,
+        lastSeen.isAcceptableOrUnknown(data['last_seen']!, _lastSeenMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {wordId};
+  @override
+  WordReflexRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WordReflexRow(
+      wordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}word_id'],
+      )!,
+      correct: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}correct'],
+      )!,
+      wrong: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}wrong'],
+      )!,
+      averageMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}average_ms'],
+      )!,
+      lastSeen: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_seen'],
+      ),
+    );
+  }
+
+  @override
+  $WordReflexesTable createAlias(String alias) {
+    return $WordReflexesTable(attachedDatabase, alias);
+  }
+}
+
+class WordReflexRow extends DataClass implements Insertable<WordReflexRow> {
+  final String wordId;
+  final int correct;
+  final int wrong;
+
+  /// Thời gian trả lời đúng trung bình (0 = chưa đúng lần nào).
+  final int averageMs;
+  final DateTime? lastSeen;
+  const WordReflexRow({
+    required this.wordId,
+    required this.correct,
+    required this.wrong,
+    required this.averageMs,
+    this.lastSeen,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['word_id'] = Variable<String>(wordId);
+    map['correct'] = Variable<int>(correct);
+    map['wrong'] = Variable<int>(wrong);
+    map['average_ms'] = Variable<int>(averageMs);
+    if (!nullToAbsent || lastSeen != null) {
+      map['last_seen'] = Variable<DateTime>(lastSeen);
+    }
+    return map;
+  }
+
+  WordReflexesCompanion toCompanion(bool nullToAbsent) {
+    return WordReflexesCompanion(
+      wordId: Value(wordId),
+      correct: Value(correct),
+      wrong: Value(wrong),
+      averageMs: Value(averageMs),
+      lastSeen: lastSeen == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSeen),
+    );
+  }
+
+  factory WordReflexRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WordReflexRow(
+      wordId: serializer.fromJson<String>(json['wordId']),
+      correct: serializer.fromJson<int>(json['correct']),
+      wrong: serializer.fromJson<int>(json['wrong']),
+      averageMs: serializer.fromJson<int>(json['averageMs']),
+      lastSeen: serializer.fromJson<DateTime?>(json['lastSeen']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'wordId': serializer.toJson<String>(wordId),
+      'correct': serializer.toJson<int>(correct),
+      'wrong': serializer.toJson<int>(wrong),
+      'averageMs': serializer.toJson<int>(averageMs),
+      'lastSeen': serializer.toJson<DateTime?>(lastSeen),
+    };
+  }
+
+  WordReflexRow copyWith({
+    String? wordId,
+    int? correct,
+    int? wrong,
+    int? averageMs,
+    Value<DateTime?> lastSeen = const Value.absent(),
+  }) => WordReflexRow(
+    wordId: wordId ?? this.wordId,
+    correct: correct ?? this.correct,
+    wrong: wrong ?? this.wrong,
+    averageMs: averageMs ?? this.averageMs,
+    lastSeen: lastSeen.present ? lastSeen.value : this.lastSeen,
+  );
+  WordReflexRow copyWithCompanion(WordReflexesCompanion data) {
+    return WordReflexRow(
+      wordId: data.wordId.present ? data.wordId.value : this.wordId,
+      correct: data.correct.present ? data.correct.value : this.correct,
+      wrong: data.wrong.present ? data.wrong.value : this.wrong,
+      averageMs: data.averageMs.present ? data.averageMs.value : this.averageMs,
+      lastSeen: data.lastSeen.present ? data.lastSeen.value : this.lastSeen,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordReflexRow(')
+          ..write('wordId: $wordId, ')
+          ..write('correct: $correct, ')
+          ..write('wrong: $wrong, ')
+          ..write('averageMs: $averageMs, ')
+          ..write('lastSeen: $lastSeen')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(wordId, correct, wrong, averageMs, lastSeen);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WordReflexRow &&
+          other.wordId == this.wordId &&
+          other.correct == this.correct &&
+          other.wrong == this.wrong &&
+          other.averageMs == this.averageMs &&
+          other.lastSeen == this.lastSeen);
+}
+
+class WordReflexesCompanion extends UpdateCompanion<WordReflexRow> {
+  final Value<String> wordId;
+  final Value<int> correct;
+  final Value<int> wrong;
+  final Value<int> averageMs;
+  final Value<DateTime?> lastSeen;
+  final Value<int> rowid;
+  const WordReflexesCompanion({
+    this.wordId = const Value.absent(),
+    this.correct = const Value.absent(),
+    this.wrong = const Value.absent(),
+    this.averageMs = const Value.absent(),
+    this.lastSeen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WordReflexesCompanion.insert({
+    required String wordId,
+    this.correct = const Value.absent(),
+    this.wrong = const Value.absent(),
+    this.averageMs = const Value.absent(),
+    this.lastSeen = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : wordId = Value(wordId);
+  static Insertable<WordReflexRow> custom({
+    Expression<String>? wordId,
+    Expression<int>? correct,
+    Expression<int>? wrong,
+    Expression<int>? averageMs,
+    Expression<DateTime>? lastSeen,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (wordId != null) 'word_id': wordId,
+      if (correct != null) 'correct': correct,
+      if (wrong != null) 'wrong': wrong,
+      if (averageMs != null) 'average_ms': averageMs,
+      if (lastSeen != null) 'last_seen': lastSeen,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WordReflexesCompanion copyWith({
+    Value<String>? wordId,
+    Value<int>? correct,
+    Value<int>? wrong,
+    Value<int>? averageMs,
+    Value<DateTime?>? lastSeen,
+    Value<int>? rowid,
+  }) {
+    return WordReflexesCompanion(
+      wordId: wordId ?? this.wordId,
+      correct: correct ?? this.correct,
+      wrong: wrong ?? this.wrong,
+      averageMs: averageMs ?? this.averageMs,
+      lastSeen: lastSeen ?? this.lastSeen,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (wordId.present) {
+      map['word_id'] = Variable<String>(wordId.value);
+    }
+    if (correct.present) {
+      map['correct'] = Variable<int>(correct.value);
+    }
+    if (wrong.present) {
+      map['wrong'] = Variable<int>(wrong.value);
+    }
+    if (averageMs.present) {
+      map['average_ms'] = Variable<int>(averageMs.value);
+    }
+    if (lastSeen.present) {
+      map['last_seen'] = Variable<DateTime>(lastSeen.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WordReflexesCompanion(')
+          ..write('wordId: $wordId, ')
+          ..write('correct: $correct, ')
+          ..write('wrong: $wrong, ')
+          ..write('averageMs: $averageMs, ')
+          ..write('lastSeen: $lastSeen, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4799,6 +5768,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CustomWordStatsTable customWordStats = $CustomWordStatsTable(
     this,
   );
+  late final $SentenceCardsTable sentenceCards = $SentenceCardsTable(this);
+  late final $WordReflexesTable wordReflexes = $WordReflexesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4816,6 +5787,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     customDecks,
     customWords,
     customWordStats,
+    sentenceCards,
+    wordReflexes,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7640,6 +8613,508 @@ typedef $$CustomWordStatsTableProcessedTableManager =
       CustomWordStatRow,
       PrefetchHooks Function()
     >;
+typedef $$SentenceCardsTableCreateCompanionBuilder =
+    SentenceCardsCompanion Function({
+      required String sentenceKey,
+      required SentenceSkill skill,
+      Value<double> stability,
+      Value<double> difficulty,
+      required DateTime due,
+      Value<int> state,
+      Value<int?> step,
+      Value<int> reps,
+      Value<int> lapses,
+      Value<DateTime?> lastReview,
+      Value<int> rowid,
+    });
+typedef $$SentenceCardsTableUpdateCompanionBuilder =
+    SentenceCardsCompanion Function({
+      Value<String> sentenceKey,
+      Value<SentenceSkill> skill,
+      Value<double> stability,
+      Value<double> difficulty,
+      Value<DateTime> due,
+      Value<int> state,
+      Value<int?> step,
+      Value<int> reps,
+      Value<int> lapses,
+      Value<DateTime?> lastReview,
+      Value<int> rowid,
+    });
+
+class $$SentenceCardsTableFilterComposer
+    extends Composer<_$AppDatabase, $SentenceCardsTable> {
+  $$SentenceCardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get sentenceKey => $composableBuilder(
+    column: $table.sentenceKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<SentenceSkill, SentenceSkill, String>
+  get skill => $composableBuilder(
+    column: $table.skill,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get due => $composableBuilder(
+    column: $table.due,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get step => $composableBuilder(
+    column: $table.step,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lapses => $composableBuilder(
+    column: $table.lapses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastReview => $composableBuilder(
+    column: $table.lastReview,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SentenceCardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SentenceCardsTable> {
+  $$SentenceCardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get sentenceKey => $composableBuilder(
+    column: $table.sentenceKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get skill => $composableBuilder(
+    column: $table.skill,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get stability => $composableBuilder(
+    column: $table.stability,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get due => $composableBuilder(
+    column: $table.due,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get step => $composableBuilder(
+    column: $table.step,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reps => $composableBuilder(
+    column: $table.reps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lapses => $composableBuilder(
+    column: $table.lapses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastReview => $composableBuilder(
+    column: $table.lastReview,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SentenceCardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SentenceCardsTable> {
+  $$SentenceCardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get sentenceKey => $composableBuilder(
+    column: $table.sentenceKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<SentenceSkill, String> get skill =>
+      $composableBuilder(column: $table.skill, builder: (column) => column);
+
+  GeneratedColumn<double> get stability =>
+      $composableBuilder(column: $table.stability, builder: (column) => column);
+
+  GeneratedColumn<double> get difficulty => $composableBuilder(
+    column: $table.difficulty,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get due =>
+      $composableBuilder(column: $table.due, builder: (column) => column);
+
+  GeneratedColumn<int> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<int> get step =>
+      $composableBuilder(column: $table.step, builder: (column) => column);
+
+  GeneratedColumn<int> get reps =>
+      $composableBuilder(column: $table.reps, builder: (column) => column);
+
+  GeneratedColumn<int> get lapses =>
+      $composableBuilder(column: $table.lapses, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastReview => $composableBuilder(
+    column: $table.lastReview,
+    builder: (column) => column,
+  );
+}
+
+class $$SentenceCardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SentenceCardsTable,
+          SentenceCardRow,
+          $$SentenceCardsTableFilterComposer,
+          $$SentenceCardsTableOrderingComposer,
+          $$SentenceCardsTableAnnotationComposer,
+          $$SentenceCardsTableCreateCompanionBuilder,
+          $$SentenceCardsTableUpdateCompanionBuilder,
+          (
+            SentenceCardRow,
+            BaseReferences<_$AppDatabase, $SentenceCardsTable, SentenceCardRow>,
+          ),
+          SentenceCardRow,
+          PrefetchHooks Function()
+        > {
+  $$SentenceCardsTableTableManager(_$AppDatabase db, $SentenceCardsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SentenceCardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SentenceCardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SentenceCardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> sentenceKey = const Value.absent(),
+                Value<SentenceSkill> skill = const Value.absent(),
+                Value<double> stability = const Value.absent(),
+                Value<double> difficulty = const Value.absent(),
+                Value<DateTime> due = const Value.absent(),
+                Value<int> state = const Value.absent(),
+                Value<int?> step = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<int> lapses = const Value.absent(),
+                Value<DateTime?> lastReview = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SentenceCardsCompanion(
+                sentenceKey: sentenceKey,
+                skill: skill,
+                stability: stability,
+                difficulty: difficulty,
+                due: due,
+                state: state,
+                step: step,
+                reps: reps,
+                lapses: lapses,
+                lastReview: lastReview,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String sentenceKey,
+                required SentenceSkill skill,
+                Value<double> stability = const Value.absent(),
+                Value<double> difficulty = const Value.absent(),
+                required DateTime due,
+                Value<int> state = const Value.absent(),
+                Value<int?> step = const Value.absent(),
+                Value<int> reps = const Value.absent(),
+                Value<int> lapses = const Value.absent(),
+                Value<DateTime?> lastReview = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SentenceCardsCompanion.insert(
+                sentenceKey: sentenceKey,
+                skill: skill,
+                stability: stability,
+                difficulty: difficulty,
+                due: due,
+                state: state,
+                step: step,
+                reps: reps,
+                lapses: lapses,
+                lastReview: lastReview,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SentenceCardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SentenceCardsTable,
+      SentenceCardRow,
+      $$SentenceCardsTableFilterComposer,
+      $$SentenceCardsTableOrderingComposer,
+      $$SentenceCardsTableAnnotationComposer,
+      $$SentenceCardsTableCreateCompanionBuilder,
+      $$SentenceCardsTableUpdateCompanionBuilder,
+      (
+        SentenceCardRow,
+        BaseReferences<_$AppDatabase, $SentenceCardsTable, SentenceCardRow>,
+      ),
+      SentenceCardRow,
+      PrefetchHooks Function()
+    >;
+typedef $$WordReflexesTableCreateCompanionBuilder =
+    WordReflexesCompanion Function({
+      required String wordId,
+      Value<int> correct,
+      Value<int> wrong,
+      Value<int> averageMs,
+      Value<DateTime?> lastSeen,
+      Value<int> rowid,
+    });
+typedef $$WordReflexesTableUpdateCompanionBuilder =
+    WordReflexesCompanion Function({
+      Value<String> wordId,
+      Value<int> correct,
+      Value<int> wrong,
+      Value<int> averageMs,
+      Value<DateTime?> lastSeen,
+      Value<int> rowid,
+    });
+
+class $$WordReflexesTableFilterComposer
+    extends Composer<_$AppDatabase, $WordReflexesTable> {
+  $$WordReflexesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get wordId => $composableBuilder(
+    column: $table.wordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get wrong => $composableBuilder(
+    column: $table.wrong,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get averageMs => $composableBuilder(
+    column: $table.averageMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSeen => $composableBuilder(
+    column: $table.lastSeen,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WordReflexesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WordReflexesTable> {
+  $$WordReflexesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get wordId => $composableBuilder(
+    column: $table.wordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get wrong => $composableBuilder(
+    column: $table.wrong,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get averageMs => $composableBuilder(
+    column: $table.averageMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSeen => $composableBuilder(
+    column: $table.lastSeen,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WordReflexesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WordReflexesTable> {
+  $$WordReflexesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get wordId =>
+      $composableBuilder(column: $table.wordId, builder: (column) => column);
+
+  GeneratedColumn<int> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => column);
+
+  GeneratedColumn<int> get wrong =>
+      $composableBuilder(column: $table.wrong, builder: (column) => column);
+
+  GeneratedColumn<int> get averageMs =>
+      $composableBuilder(column: $table.averageMs, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastSeen =>
+      $composableBuilder(column: $table.lastSeen, builder: (column) => column);
+}
+
+class $$WordReflexesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WordReflexesTable,
+          WordReflexRow,
+          $$WordReflexesTableFilterComposer,
+          $$WordReflexesTableOrderingComposer,
+          $$WordReflexesTableAnnotationComposer,
+          $$WordReflexesTableCreateCompanionBuilder,
+          $$WordReflexesTableUpdateCompanionBuilder,
+          (
+            WordReflexRow,
+            BaseReferences<_$AppDatabase, $WordReflexesTable, WordReflexRow>,
+          ),
+          WordReflexRow,
+          PrefetchHooks Function()
+        > {
+  $$WordReflexesTableTableManager(_$AppDatabase db, $WordReflexesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WordReflexesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WordReflexesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WordReflexesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> wordId = const Value.absent(),
+                Value<int> correct = const Value.absent(),
+                Value<int> wrong = const Value.absent(),
+                Value<int> averageMs = const Value.absent(),
+                Value<DateTime?> lastSeen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WordReflexesCompanion(
+                wordId: wordId,
+                correct: correct,
+                wrong: wrong,
+                averageMs: averageMs,
+                lastSeen: lastSeen,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String wordId,
+                Value<int> correct = const Value.absent(),
+                Value<int> wrong = const Value.absent(),
+                Value<int> averageMs = const Value.absent(),
+                Value<DateTime?> lastSeen = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WordReflexesCompanion.insert(
+                wordId: wordId,
+                correct: correct,
+                wrong: wrong,
+                averageMs: averageMs,
+                lastSeen: lastSeen,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WordReflexesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WordReflexesTable,
+      WordReflexRow,
+      $$WordReflexesTableFilterComposer,
+      $$WordReflexesTableOrderingComposer,
+      $$WordReflexesTableAnnotationComposer,
+      $$WordReflexesTableCreateCompanionBuilder,
+      $$WordReflexesTableUpdateCompanionBuilder,
+      (
+        WordReflexRow,
+        BaseReferences<_$AppDatabase, $WordReflexesTable, WordReflexRow>,
+      ),
+      WordReflexRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7668,4 +9143,8 @@ class $AppDatabaseManager {
       $$CustomWordsTableTableManager(_db, _db.customWords);
   $$CustomWordStatsTableTableManager get customWordStats =>
       $$CustomWordStatsTableTableManager(_db, _db.customWordStats);
+  $$SentenceCardsTableTableManager get sentenceCards =>
+      $$SentenceCardsTableTableManager(_db, _db.sentenceCards);
+  $$WordReflexesTableTableManager get wordReflexes =>
+      $$WordReflexesTableTableManager(_db, _db.wordReflexes);
 }

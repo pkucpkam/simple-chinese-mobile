@@ -21,7 +21,7 @@ class BackupFormatException implements Exception {
 /// { "app": "simple_chinese", "format": 1, "schemaVersion": 1,
 ///   "exportedAt": "...", "tables": { "cards": [...], "review_logs": [...],
 ///   "lesson_progress": [...], "daily_stats": [...], "settings": [...],
-///   "custom_word_stats": [...] } }
+///   "custom_word_stats": [...], "sentence_cards": [...], "word_reflexes": [...] } }
 /// ```
 class BackupRepository {
   BackupRepository(this._db, {DateTime Function()? clock}) : _now = clock ?? AppClock.now;
@@ -49,6 +49,12 @@ class BackupRepository {
         'settings': [for (final r in await _db.select(_db.settings).get()) r.toJson()],
         'custom_word_stats': [
           for (final r in await _db.select(_db.customWordStats).get()) r.toJson(),
+        ],
+        'sentence_cards': [
+          for (final r in await _db.select(_db.sentenceCards).get()) r.toJson(),
+        ],
+        'word_reflexes': [
+          for (final r in await _db.select(_db.wordReflexes).get()) r.toJson(),
         ],
       },
     };
@@ -103,6 +109,12 @@ class BackupRepository {
       final customStats =
           rows('custom_word_stats').map(CustomWordStatRow.fromJson).toList();
 
+      // Tương tự với backup từ trước 1.5.0.
+      final hasSentences = tables.containsKey('sentence_cards');
+      final sentenceCards = rows('sentence_cards').map(SentenceCardRow.fromJson).toList();
+      final hasReflexes = tables.containsKey('word_reflexes');
+      final reflexes = rows('word_reflexes').map(WordReflexRow.fromJson).toList();
+
       await _db.transaction(() async {
         // Xoá con trước cha vì review_logs tham chiếu cards.
         await _db.delete(_db.reviewLogs).go();
@@ -111,6 +123,8 @@ class BackupRepository {
         await _db.delete(_db.dailyStats).go();
         await _db.delete(_db.settings).go();
         if (hasCustom) await _db.delete(_db.customWordStats).go();
+        if (hasSentences) await _db.delete(_db.sentenceCards).go();
+        if (hasReflexes) await _db.delete(_db.wordReflexes).go();
         await _db.batch((b) {
           b.insertAll(_db.cards, cards);
           b.insertAll(_db.reviewLogs, logs);
@@ -118,6 +132,8 @@ class BackupRepository {
           b.insertAll(_db.dailyStats, daily);
           b.insertAll(_db.settings, settings);
           b.insertAll(_db.customWordStats, customStats);
+          b.insertAll(_db.sentenceCards, sentenceCards);
+          b.insertAll(_db.wordReflexes, reflexes);
         });
       });
       return cards.length;

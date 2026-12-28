@@ -1,11 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../data/models/daily_plan.dart';
 import '../../../data/models/srs_card.dart';
 import '../../../data/models/word.dart';
 import '../../../data/providers.dart';
 import '../../../data/repositories/srs_repository.dart';
 import '../../../data/srs/srs_scheduler.dart';
+import '../../daily/daily_plan_controller.dart';
 import 'session_builder.dart';
 import 'session_task.dart';
 
@@ -47,8 +49,9 @@ class ReviewSession extends _$ReviewSession {
   SrsRepository get _repo => ref.read(srsRepositoryProvider);
 
   @override
-  Future<SessionState> build(SessionMode mode) async {
-    final queue = await _repo.buildQueue();
+  Future<SessionState> build(SessionMode mode, {int? limit}) async {
+    final all = await _repo.buildQueue();
+    final queue = limit == null ? all : all.take(limit).toList();
     // Nguồn đáp án nhiễu: toàn bộ từ của các cấp độ có trong phiên.
     final words = ref.read(wordRepositoryProvider);
     final levels = queue.map((i) => i.word.level).toSet();
@@ -97,9 +100,11 @@ class ReviewSession extends _$ReviewSession {
     final nextState = s.copyWith(index: s.index + 1);
     state = AsyncData(nextState);
     if (nextState.finished) {
+      final markDone = ref.read(dailyPlanControllerProvider.notifier).complete(DailyStep.words);
       final minutes =
           (DateTime.now().difference(s.startedAt).inSeconds / 60).ceil();
       await _repo.addStudyMinutes(minutes);
+      await markDone;
     }
   }
 }

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 
 import '../db/app_database.dart';
+import '../models/daily_plan.dart';
 
 /// Cài đặt người dùng, lưu key-value trong bảng `settings`.
 class SettingsRepository {
@@ -16,6 +17,8 @@ class SettingsRepository {
   static const _reminderTime = 'reminder_time';
   static const _onboardingDone = 'onboarding_done';
   static const _selectedLevel = 'selected_level';
+  static const dailyPlanKey = 'daily_plan';
+  static const reflexBestPrefix = 'reflex_best_';
   static const defaultReminder = TimeOfDay(hour: 20, minute: 0);
 
   Future<String?> _get(String key) async {
@@ -63,6 +66,17 @@ class SettingsRepository {
   Future<int> selectedLevel() async => int.tryParse(await _get(_selectedLevel) ?? '') ?? 1;
 
   Future<void> setSelectedLevel(int level) => _set(_selectedLevel, '$level');
+
+  /// Các phần đã xong của buổi "Học 10 phút".
+  Future<DailyPlan> dailyPlan() async => DailyPlan.parse(await _get(dailyPlanKey));
+
+  Future<void> setDailyPlan(DailyPlan plan) => _set(dailyPlanKey, plan.encode());
+
+  /// Điểm cao nhất của game phản xạ, tính riêng cho từng chế độ.
+  Future<int> reflexBest(String mode) async =>
+      int.tryParse(await _get('$reflexBestPrefix$mode') ?? '') ?? 0;
+
+  Future<void> setReflexBest(String mode, int score) => _set('$reflexBestPrefix$mode', '$score');
 
   /// Đã qua màn giới thiệu chưa. Người dùng cũ (đã có thẻ) coi như đã xong.
   Future<bool> onboardingDone() async {

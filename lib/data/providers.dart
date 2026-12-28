@@ -11,6 +11,8 @@ import 'repositories/backup_repository.dart';
 import 'repositories/deck_repository.dart';
 import 'repositories/lesson_repository.dart';
 import 'repositories/pronunciation_repository.dart';
+import 'repositories/reflex_repository.dart';
+import 'repositories/sentence_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/srs_repository.dart';
 import 'repositories/stats_repository.dart';
@@ -61,6 +63,19 @@ SettingsRepository settingsRepository(Ref ref) =>
 SrsRepository srsRepository(Ref ref) => SrsRepository(
       ref.watch(appDatabaseProvider),
       ref.watch(settingsRepositoryProvider),
+      stats: ref.watch(statsRepositoryProvider),
+    );
+
+@Riverpod(keepAlive: true)
+SentenceRepository sentenceRepository(Ref ref) => SentenceRepository(
+      ref.watch(appDatabaseProvider),
+      stats: ref.watch(statsRepositoryProvider),
+    );
+
+@Riverpod(keepAlive: true)
+ReflexRepository reflexRepository(Ref ref) => ReflexRepository(
+      ref.watch(appDatabaseProvider),
+      settings: ref.watch(settingsRepositoryProvider),
       stats: ref.watch(statsRepositoryProvider),
     );
 

@@ -4,13 +4,16 @@
 // - NỘI DUNG (chỉ đọc, import từ JSON, có thể bị ghi đè khi contentVersion tăng):
 //   words, lessons, grammar_points, content_versions.
 // - TIẾN ĐỘ người học (không bao giờ bị import ghi đè):
-//   cards, review_logs, lesson_progress, daily_stats, settings.
+//   cards, review_logs, lesson_progress, daily_stats, settings,
+//   sentence_cards, word_reflexes.
 // Tiến độ chỉ tham chiếu nội dung qua id dạng chuỗi ổn định ("hsk1-001"),
 // nên import lại nội dung không làm mất tiến độ.
 import 'package:drift/drift.dart';
 
+import '../models/sentence.dart' show SentenceSkill;
 import '../models/srs_card.dart' show CardSkill;
 
+export '../models/sentence.dart' show SentenceSkill;
 export '../models/srs_card.dart' show CardSkill;
 
 // ---------------------------------------------------------------- Nội dung
@@ -188,6 +191,43 @@ class CustomWordStats extends Table {
 
   @override
   Set<Column> get primaryKey => {deckId, wordId};
+}
+
+/// Lịch ôn từng câu theo FSRS. Tách khỏi [Cards] để số thẻ từ và giới hạn thẻ
+/// mới mỗi ngày không bị câu làm lẫn.
+@DataClassName('SentenceCardRow')
+class SentenceCards extends Table {
+  /// Câu đã bỏ dấu câu (xem `normalizeHanzi`). Nội dung không có id cho câu,
+  /// nên dùng chính câu làm khoá: import lại nội dung vẫn khớp lịch cũ.
+  TextColumn get sentenceKey => text()();
+  TextColumn get skill => textEnum<SentenceSkill>()();
+  RealColumn get stability => real().withDefault(const Constant(0))();
+  RealColumn get difficulty => real().withDefault(const Constant(0))();
+  DateTimeColumn get due => dateTime()();
+  IntColumn get state => integer().withDefault(const Constant(0))();
+  IntColumn get step => integer().nullable()();
+  IntColumn get reps => integer().withDefault(const Constant(0))();
+  IntColumn get lapses => integer().withDefault(const Constant(0))();
+  DateTimeColumn get lastReview => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {sentenceKey, skill};
+}
+
+/// Độ nhanh/đúng của từng từ trong game phản xạ, để ván sau ưu tiên từ yếu.
+/// Không đụng tới lịch FSRS: bấm vội trong game không có nghĩa là đã quên.
+@DataClassName('WordReflexRow')
+class WordReflexes extends Table {
+  TextColumn get wordId => text()();
+  IntColumn get correct => integer().withDefault(const Constant(0))();
+  IntColumn get wrong => integer().withDefault(const Constant(0))();
+
+  /// Thời gian trả lời đúng trung bình (0 = chưa đúng lần nào).
+  IntColumn get averageMs => integer().withDefault(const Constant(0))();
+  DateTimeColumn get lastSeen => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {wordId};
 }
 
 /// Cài đặt key-value (chủ đề, số thẻ mới/ngày, giờ nhắc...).

@@ -358,4 +358,90 @@ abstract final class S {
   static const noCloudBackup = 'Trên mây chưa có bản sao lưu nào';
   static const restoreCloudConfirm =
       'Tiến độ hiện tại trên máy sẽ được thay bằng bản trên mây. Tiếp tục?';
+
+  // Học 10 phút
+  static const dailyTitle = 'Học 10 phút';
+  static const dailyHint = 'Ôn từ, dịch câu, nghe câu, phản xạ — cứ bấm là học';
+  static const dailyIntro = 'Mỗi ngày một buổi ngắn. Làm lần lượt, nghỉ giữa chừng cũng được.';
+  static const dailyStart = 'Bắt đầu';
+  static String dailyNext(String step) => 'Tiếp: $step';
+  static const dailyDone = 'Xong buổi hôm nay rồi!';
+  static const dailyDoneBody = 'Mai quay lại nhé. Còn sức thì luyện thêm phần nào bên dưới cũng được.';
+  static String dailyProgress(int done, int total) => 'Hôm nay: $done/$total phần';
+  static const dailyWords = 'Ôn từ';
+  static const dailyWordsHint = 'Tối đa 15 thẻ đến hạn và thẻ mới';
+  static const dailyWordsNone = 'Hôm nay không còn thẻ nào cần ôn';
+  static const dailyTranslateHint = '6 câu Việt → Trung';
+  static const dailyListenHint = '4 câu nghe hiểu';
+  static const dailyReflexHint = 'Một ván 60 giây';
+
+  // Luyện câu
+  static const sentenceSection = 'Luyện câu & phản xạ';
+  static const translateSentences = 'Dịch câu';
+  static const translateSentencesHint = 'Đọc tiếng Việt, tự ra câu tiếng Trung';
+  static const listenSentences = 'Nghe câu';
+  static const listenSentencesHint = 'Nghe cả câu, chọn nghĩa hoặc chép lại';
+  static const levelAuto = 'Tự động';
+  static const levelEasy = 'Dễ';
+  static const levelMedium = 'Vừa';
+  static const levelHard = 'Khó';
+  static const translateLevelHints = [
+    'Câu mới thì ghép ô, câu đã quen thì điền từ, câu thuộc rồi thì tự gõ.',
+    'Ghép các ô từ thành câu, có vài ô thừa.',
+    'Gõ từ còn thiếu trong câu.',
+    'Tự gõ cả câu, bằng chữ Hán hoặc pinyin.',
+  ];
+  static const listenLevelHints = [
+    'Câu mới thì chọn nghĩa, câu đã quen thì ghép lại, câu thuộc rồi thì gõ lại.',
+    'Nghe rồi chọn nghĩa đúng.',
+    'Nghe rồi ghép lại câu bằng ô từ.',
+    'Nghe rồi gõ lại cả câu, bằng chữ Hán hoặc pinyin.',
+  ];
+  static String sentenceCounts(int unlocked, int due, int fresh) =>
+      '$unlocked câu đã mở · $due câu cần ôn · $fresh câu mới';
+  static const noSentencesYet = 'Chưa có câu nào. Học xong một bài ở tab Học là có câu để luyện.';
+  static const startPractice = 'Bắt đầu luyện';
+  static const sentenceBuildPrompt = 'Ghép thành câu tiếng Trung';
+  static const sentenceFillPrompt = 'Gõ từ còn thiếu';
+  static const sentenceTypePrompt = 'Dịch cả câu sang tiếng Trung';
+  static const sentenceListenChoosePrompt = 'Nghe và chọn nghĩa đúng';
+  static const sentenceListenBuildPrompt = 'Nghe và ghép lại câu';
+  static const sentenceListenTypePrompt = 'Nghe và gõ lại câu';
+  static const sentenceTypeHint = 'Chữ Hán, hoặc pinyin không cần dấu';
+  static const showSentenceHint = 'Không phát được âm — gợi ý:';
+  static const mineIsCorrectToo = 'Câu mình cũng đúng';
+  static const missedSentences = 'Câu cần ôn thêm';
+  static const quitPracticeTitle = 'Dừng luyện tập?';
+  static const quitPracticeBody = 'Phần đang làm dở sẽ không được tính là xong.';
+  static const speedSlow = 'Chậm';
+  static const speedNormal = 'Vừa';
+  static const speedFast = 'Nhanh';
+
+  // Game phản xạ
+  static const reflexGame = 'Phản xạ 60 giây';
+  static const reflexGameHint = 'Chọn nghĩa thật nhanh, từ yếu gặp lại nhiều hơn';
+  static const reflexRules =
+      'Trả lời càng nhiều càng tốt trong 60 giây.\n'
+      'Đúng liên tiếp được thưởng điểm, nhưng thời gian mỗi câu ngắn dần.';
+  static const reflexRead = 'Nhìn chữ → nghĩa';
+  static const reflexListen = 'Nghe → nghĩa';
+  static String reflexBest(int score) => 'Kỷ lục: $score điểm';
+  static const reflexNewRecord = 'Kỷ lục mới!';
+  static const reflexScore = 'Điểm';
+  static const reflexCombo = 'Chuỗi đúng';
+  static const reflexNeedWords = 'Cần ít nhất 8 từ đã học để chơi. Học xong một bài ở tab Học rồi quay lại nhé.';
+
+  // Nhại hội thoại
+  static const shadowing = 'Đóng vai hội thoại';
+  static const shadowingHint = 'App nói một vai, bạn nói vai còn lại rồi nghe lại';
+  static const shadowingEmpty = 'Chưa có hội thoại nào đã mở.';
+  static const chooseRole = 'Bạn muốn đóng vai nào?';
+  static String playRole(String speaker) => 'Vai $speaker';
+  static const yourTurn = 'Tới lượt bạn, nói câu này:';
+  static const theirTurn = 'Nghe bạn diễn nói:';
+  static const showLine = 'Xem chữ';
+  static const hideLine = 'Giấu chữ';
+  static const shadowingDone = 'Xong hội thoại!';
+  static const linesSpoken = 'Câu đã nói';
+  static const swapRole = 'Đổi vai';
 }

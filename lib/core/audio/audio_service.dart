@@ -29,11 +29,12 @@ class AudioService {
   ///
   /// Trả về false khi không phát được (vd máy/emulator không có engine TTS
   /// hoặc chưa cài giọng tiếng Trung) để UI báo cho người dùng.
-  Future<bool> play({required String text, String? assetPath}) async {
+  Future<bool> play({required String text, String? assetPath, double speed = 1}) async {
     await stop();
     if (assetPath != null && assetPath.isNotEmpty && await _hasAsset(assetPath)) {
       try {
         await _player.setAsset(assetPath);
+        await _player.setSpeed(speed);
         _player.play(); // Không await: play() chỉ hoàn tất khi phát xong.
         return true;
       } catch (e) {
@@ -41,7 +42,7 @@ class AudioService {
       }
     }
     try {
-      return await _speech.speak(text);
+      return await _speech.speak(text, speed: speed);
     } catch (e) {
       debugPrint('TTS lỗi: $e');
       return false;

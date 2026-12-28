@@ -399,6 +399,100 @@ final class SrsRepositoryProvider
 
 String _$srsRepositoryHash() => r'e4a78b682e3de1f3702752e64e9e207fc429eb46';
 
+@ProviderFor(sentenceRepository)
+final sentenceRepositoryProvider = SentenceRepositoryProvider._();
+
+final class SentenceRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SentenceRepository,
+          SentenceRepository,
+          SentenceRepository
+        >
+    with $Provider<SentenceRepository> {
+  SentenceRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sentenceRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sentenceRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SentenceRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SentenceRepository create(Ref ref) {
+    return sentenceRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SentenceRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SentenceRepository>(value),
+    );
+  }
+}
+
+String _$sentenceRepositoryHash() =>
+    r'00acb3b77a2bf5b8de7b16a9c7a947a0c91905ab';
+
+@ProviderFor(reflexRepository)
+final reflexRepositoryProvider = ReflexRepositoryProvider._();
+
+final class ReflexRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ReflexRepository,
+          ReflexRepository,
+          ReflexRepository
+        >
+    with $Provider<ReflexRepository> {
+  ReflexRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'reflexRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$reflexRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ReflexRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ReflexRepository create(Ref ref) {
+    return reflexRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ReflexRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ReflexRepository>(value),
+    );
+  }
+}
+
+String _$reflexRepositoryHash() => r'014542bde0e54bbb885b30b95f52a8e43ed65d60';
+
 @ProviderFor(pronunciationRepository)
 final pronunciationRepositoryProvider = PronunciationRepositoryProvider._();
 

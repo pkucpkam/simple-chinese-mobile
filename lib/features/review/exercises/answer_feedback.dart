@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../app/strings.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../core/widgets/hanzi_text.dart';
 import '../../../core/widgets/key_bindings.dart';
 import '../../../core/widgets/pinyin_text.dart';
@@ -10,7 +11,7 @@ import '../../../data/models/word.dart';
 import '../../../data/srs/srs_scheduler.dart';
 
 /// Màu "đúng" dùng chung cho các bài tập.
-const kCorrectColor = Color(0xFF1F9D55);
+const kCorrectColor = AppColors.correct;
 
 /// Thanh phản hồi sau khi trả lời: đúng/sai, đáp án, nút Tiếp tục.
 class AnswerFeedback extends StatelessWidget {
@@ -20,6 +21,7 @@ class AnswerFeedback extends StatelessWidget {
     required this.onContinue,
     this.word,
     this.title,
+    this.details,
   });
 
   final Rating rating;
@@ -28,6 +30,9 @@ class AnswerFeedback extends StatelessWidget {
   /// Từ đúng để hiển thị lại (null với ghép cặp).
   final Word? word;
   final String? title;
+
+  /// Phần chữa riêng của bài tập, hiện dưới dòng đúng/sai.
+  final Widget? details;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +77,7 @@ class AnswerFeedback extends StatelessWidget {
               ),
               Text(word!.meaningVi, style: theme.textTheme.bodyMedium),
             ],
+            if (details != null) ...[const SizedBox(height: 8), details!],
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,

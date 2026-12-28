@@ -12,7 +12,7 @@ class SilentAudio implements AudioService {
   int plays = 0;
 
   @override
-  Future<bool> play({required String text, String? assetPath}) async {
+  Future<bool> play({required String text, String? assetPath, double speed = 1}) async {
     plays++;
     return true;
   }

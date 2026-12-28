@@ -19,7 +19,7 @@ final class ReviewSessionProvider
   /// Điều khiển một phiên ôn. autoDispose: mỗi lần mở màn là một phiên mới.
   ReviewSessionProvider._({
     required ReviewSessionFamily super.from,
-    required SessionMode super.argument,
+    required (SessionMode, {int? limit}) super.argument,
   }) : super(
          retry: null,
          name: r'reviewSessionProvider',
@@ -35,7 +35,7 @@ final class ReviewSessionProvider
   String toString() {
     return r'reviewSessionProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -53,7 +53,7 @@ final class ReviewSessionProvider
   }
 }
 
-String _$reviewSessionHash() => r'9017ae4140404757aaf42b8e395d9e54c3efeb03';
+String _$reviewSessionHash() => r'b0596c1e5b6b1a704847f3d5e47547d6230884f6';
 
 /// Điều khiển một phiên ôn. autoDispose: mỗi lần mở màn là một phiên mới.
 
@@ -64,7 +64,7 @@ final class ReviewSessionFamily extends $Family
           AsyncValue<SessionState>,
           SessionState,
           FutureOr<SessionState>,
-          SessionMode
+          (SessionMode, {int? limit})
         > {
   ReviewSessionFamily._()
     : super(
@@ -77,8 +77,8 @@ final class ReviewSessionFamily extends $Family
 
   /// Điều khiển một phiên ôn. autoDispose: mỗi lần mở màn là một phiên mới.
 
-  ReviewSessionProvider call(SessionMode mode) =>
-      ReviewSessionProvider._(argument: mode, from: this);
+  ReviewSessionProvider call(SessionMode mode, {int? limit}) =>
+      ReviewSessionProvider._(argument: (mode, limit: limit), from: this);
 
   @override
   String toString() => r'reviewSessionProvider';
@@ -87,10 +87,11 @@ final class ReviewSessionFamily extends $Family
 /// Điều khiển một phiên ôn. autoDispose: mỗi lần mở màn là một phiên mới.
 
 abstract class _$ReviewSession extends $AsyncNotifier<SessionState> {
-  late final _$args = ref.$arg as SessionMode;
-  SessionMode get mode => _$args;
+  late final _$args = ref.$arg as (SessionMode, {int? limit});
+  SessionMode get mode => _$args.$1;
+  int? get limit => _$args.limit;
 
-  FutureOr<SessionState> build(SessionMode mode);
+  FutureOr<SessionState> build(SessionMode mode, {int? limit});
   @$mustCallSuper
   @override
   void runBuild() {
@@ -103,6 +104,6 @@ abstract class _$ReviewSession extends $AsyncNotifier<SessionState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    element.handleCreate(ref, () => build(_$args.$1, limit: _$args.limit));
   }
 }

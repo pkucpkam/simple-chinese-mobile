@@ -8,7 +8,10 @@ abstract final class Routes {
   static const wordPattern = '/word/:id';
 
   static const sessionPattern = '/session/:mode';
-  static String session(String mode) => '/session/$mode';
+  static String session(String mode, {int? limit}) => Uri(
+        path: '/session/$mode',
+        queryParameters: limit == null ? null : {'limit': '$limit'},
+      ).toString();
   static String word(String id) => '/word/$id';
 
   static const lessonPattern = '/lesson/:id';
@@ -24,6 +27,18 @@ abstract final class Routes {
   static String record({required String hanzi, required String pinyin}) =>
       Uri(path: recordPath, queryParameters: {'hanzi': hanzi, 'pinyin': pinyin})
           .toString();
+
+  static const daily = '/daily';
+  static const reflex = '/reflex';
+  static const sentencesPattern = '/sentences/:skill';
+  static String sentences(String skill, {String? level, int? size}) =>
+      Uri(path: '/sentences/$skill', queryParameters: {
+        'level': ?level,
+        if (size != null) 'size': '$size',
+      }).toString();
+  static const shadowing = '/shadowing';
+  static const shadowingPattern = '/shadowing/:id';
+  static String shadowingLesson(String lessonId) => '/shadowing/$lessonId';
 
   static const decks = '/decks';
   static const deckPattern = '/decks/:id';

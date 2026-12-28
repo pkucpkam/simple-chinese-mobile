@@ -46,14 +46,14 @@ class BrowserSpeechEngine implements SpeechEngine {
   }
 
   @override
-  Future<bool> speak(String text) async {
+  Future<bool> speak(String text, {double speed = 1}) async {
     final voice = _voice ??= await _waitForVoice();
     if (voice == null) return false;
     _synth.cancel();
     final utterance = web.SpeechSynthesisUtterance(text)
       ..voice = voice
       ..lang = voice.lang
-      ..rate = _rate;
+      ..rate = _rate * speed;
     _current = utterance;
     _synth.speak(_current!);
     return true;

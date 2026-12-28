@@ -15,6 +15,9 @@ abstract final class AppFonts {
 abstract final class AppColors {
   static const primary = Color(0xFFE5484D);
   static const secondary = Color(0xFFF5A524);
+
+  /// Màu "đúng" dùng chung cho các bài tập.
+  static const correct = Color(0xFF1F9D55);
 }
 
 abstract final class AppRadius {

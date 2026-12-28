@@ -21,6 +21,8 @@ part 'app_database.g.dart';
     CustomDecks,
     CustomWords,
     CustomWordStats,
+    SentenceCards,
+    WordReflexes,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -40,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
   /// [MigrationStrategy.onUpgrade]. Có thể dùng `dart run drift_dev
   /// make-migrations` để sinh snapshot schema và test migration tự động.
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,6 +57,11 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(customDecks);
             await m.createTable(customWords);
             await m.createTable(customWordStats);
+          }
+          if (from < 3) {
+            // Luyện câu + game phản xạ.
+            await m.createTable(sentenceCards);
+            await m.createTable(wordReflexes);
           }
         },
         beforeOpen: (details) async {

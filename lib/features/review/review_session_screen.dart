@@ -19,13 +19,16 @@ import 'session/session_task.dart';
 
 /// Màn chạy một phiên ôn (flashcard hoặc hỗn hợp).
 class ReviewSessionScreen extends ConsumerWidget {
-  const ReviewSessionScreen({super.key, required this.mode});
+  const ReviewSessionScreen({super.key, required this.mode, this.limit});
 
   final SessionMode mode;
 
+  /// Số thẻ tối đa của phiên (null = không giới hạn).
+  final int? limit;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final provider = reviewSessionProvider(mode);
+    final provider = reviewSessionProvider(mode, limit: limit);
     final session = ref.watch(provider);
     final s = session.value;
 

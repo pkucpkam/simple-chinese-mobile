@@ -6,7 +6,10 @@ import '../../app/routes.dart';
 import '../../app/strings.dart';
 import '../../app/theme/app_theme.dart';
 import '../../core/widgets/async_value_view.dart';
+import '../../data/models/sentence.dart';
 import '../../data/models/srs_card.dart';
+import '../daily/daily_entry.dart';
+import '../sentence/widgets/sentence_setup_sheet.dart';
 import 'review_providers.dart';
 import 'session/session_builder.dart';
 
@@ -65,6 +68,8 @@ class _Body extends StatelessWidget {
               ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 24),
+        const DailyEntry(),
+        const SizedBox(height: 12),
         _ModeButton(
           icon: Icons.style_rounded,
           title: S.startFlashcards,
@@ -85,6 +90,41 @@ class _Body extends StatelessWidget {
           Center(child: Text(S.allDoneBody, textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium)),
         ],
+        const SizedBox(height: 24),
+        Text(S.sentenceSection, style: theme.textTheme.titleMedium
+            ?.copyWith(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 12),
+        _ModeButton(
+          icon: Icons.translate_rounded,
+          title: S.translateSentences,
+          subtitle: S.translateSentencesHint,
+          enabled: true,
+          onTap: () => showSentenceSetup(context, SentenceSkill.translate),
+        ),
+        const SizedBox(height: 12),
+        _ModeButton(
+          icon: Icons.hearing_rounded,
+          title: S.listenSentences,
+          subtitle: S.listenSentencesHint,
+          enabled: true,
+          onTap: () => showSentenceSetup(context, SentenceSkill.listen),
+        ),
+        const SizedBox(height: 12),
+        _ModeButton(
+          icon: Icons.bolt_rounded,
+          title: S.reflexGame,
+          subtitle: S.reflexGameHint,
+          enabled: true,
+          onTap: () => context.push(Routes.reflex),
+        ),
+        const SizedBox(height: 12),
+        _ModeButton(
+          icon: Icons.record_voice_over_rounded,
+          title: S.shadowing,
+          subtitle: S.shadowingHint,
+          enabled: true,
+          onTap: () => context.push(Routes.shadowing),
+        ),
         const SizedBox(height: 24),
         const MyDecksEntry(),
       ],

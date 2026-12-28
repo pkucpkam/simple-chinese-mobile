@@ -41,7 +41,8 @@ thêm mỗi phút trong lúc học vì đóng tab có thể cắt ngang lần đ
 
 Trên mây chỉ có một bản. Máy nào thấy bản đó mới hơn lần đồng bộ trước của mình thì **gộp**
 về rồi mới đẩy lên (`lib/data/repositories/progress_merge.dart`): thẻ giữ bản ôn gần nhất,
-lịch sử ôn lấy hợp, bài học lấy điểm cao nhất, thống kê ngày lấy số lớn hơn.
+lịch sử ôn lấy hợp, bài học lấy điểm cao nhất, thống kê ngày lấy số lớn hơn, lịch ôn câu và
+thống kê phản xạ giữ bản mới nhất.
 Bản app cũ (1.2.0 trở về trước) chưa biết gộp và sẽ ghi đè → cần cập nhật app trên điện thoại.
 
 ## Kiến trúc
@@ -69,7 +70,8 @@ firestore.rules   quyền Firestore: ai cũng đọc, chỉ admin ghi
 
 - **Nội dung** (words, lessons, grammar_points) là chỉ đọc, được import từ JSON lần đầu mở app.
 - Mỗi file có `contentVersion`. Tăng số này → lần mở app sau sẽ import lại file đó.
-- **Tiến độ** (cards, review_logs, lesson_progress, daily_stats, settings) không bao giờ bị
+- **Tiến độ** (cards, review_logs, lesson_progress, daily_stats, settings,
+  sentence_cards, word_reflexes) không bao giờ bị
   importer đụng tới, và chỉ tham chiếu nội dung qua id chuỗi ổn định (`hsk1-001`), nên
   cập nhật nội dung không làm mất tiến độ.
 
@@ -108,6 +110,20 @@ trong sách giáo khoa (`bú shì`, `yí ge`).
   yếu → trắc nghiệm nghĩa, trung bình → ghép cặp, mạnh → gõ pinyin; thẻ nghe →
   nghe chọn chữ; thẻ thanh → chọn pinyin đúng thanh. Chấm tự động: sai = Again, đúng nhưng > 8 giây = Hard, đúng nhanh = Good.
 - Bản debug có mục **Công cụ dev** trong tab Tôi để tua thời gian, dùng để thử lịch ôn.
+
+## Luyện câu, phản xạ, đóng vai
+
+- **Kho câu** gom từ ví dụ, ngữ pháp, hội thoại và câu sắp xếp, dựng lúc chạy nên nội dung mới
+  tự có mặt (`lib/data/sentences/sentence_bank.dart`). Câu chỉ mở khi đã học tới bài chứa nó và
+  mọi từ trong câu đều đã gặp.
+- **Dịch câu** và **Nghe câu** có 3 độ khó; "Tự động" chọn theo stability, cùng ngưỡng với thẻ từ.
+  Bài gõ nhận chữ Hán hoặc pinyin không dấu. Đáp án mẫu chỉ có một, nên có nút "Câu mình cũng đúng".
+- Lịch ôn câu theo FSRS nằm ở bảng `sentence_cards`, khoá là câu đã bỏ dấu câu; sửa chữ trong câu
+  thì câu đó được tính là câu mới.
+- **Phản xạ 60 giây**: từ hay sai hoặc trả lời chậm được hỏi nhiều hơn (`word_reflexes`). Kết quả
+  không tính vào lịch FSRS vì bấm vội không có nghĩa là đã quên.
+- **Đóng vai hội thoại**: app đọc một vai, người học ghi âm vai còn lại. Chưa chấm phát âm.
+- **Học 10 phút**: ôn từ → dịch câu → nghe câu → phản xạ. Phần nào làm rồi trong ngày thì tự đánh dấu.
 
 ## Bài học & viết chữ
 

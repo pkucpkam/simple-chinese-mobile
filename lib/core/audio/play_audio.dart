@@ -15,8 +15,11 @@ Future<bool> playAudio(
   BuildContext context, {
   required String text,
   String? assetPath,
+  double speed = 1,
 }) async {
-  final ok = await ref.read(audioServiceProvider).play(text: text, assetPath: assetPath);
+  final ok = await ref
+      .read(audioServiceProvider)
+      .play(text: text, assetPath: assetPath, speed: speed);
   if (!ok && !_warnedThisRun && context.mounted) {
     _warnedThisRun = true;
     // Banner ở trên cùng thay vì SnackBar: SnackBar nằm dưới đáy sẽ che các
